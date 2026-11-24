@@ -181,7 +181,7 @@ nav { position: relative; z-index: 1; order: -1; }
 /* NPC list inside the structure pop-up */
 .count { display: inline-block; min-width: 1.4rem; margin-left: .3rem; padding: 0 .4rem; text-align: center; font-family: var(--font-body); font-size: .75rem; font-weight: 700; color: #2b2205; background: var(--honey); border-radius: 999px; }
 
-/* Writing style (boss notes + Mechanics cards): ==highlight==, *cursive*, and taped photos inside card text */
+/* Writing style (boss notes + Mechanics cards): ==highlight==, *cursive*, standard images and square image + text rows */
 .hl { padding: 0 .15em; color: inherit; line-height: inherit; background: linear-gradient(transparent 12%, rgba(240, 180, 41, .6) 12% 92%, transparent 92%); }
 :root[data-theme="dark"] .hl { color: #2b2205; background: linear-gradient(transparent 12%, rgba(240, 180, 41, .9) 12% 92%, transparent 92%); }
 .cursive { font-family: var(--font-script); font-style: italic; font-size: .95em; line-height: 0; }   /* line-height 0: a different font on one line must not make that line taller than the ruled-line spacing */
@@ -191,8 +191,39 @@ nav { position: relative; z-index: 1; order: -1; }
 .rich li { margin: .25rem 0; }
 .rich h4 { margin: 1.1rem 0 .3rem; }
 .pic { margin: 1.1rem 0 0; }
-.pic .photo { max-width: 440px; margin: 0 auto; }
-.pic-title { display: grid; place-items: center; margin: .9rem 0 0; }
+.pic-block { margin: 1.1rem 0 0; }
+.pic-block .pic { margin: 0; }
+.pic-block .pic-text + .pic,
+.pic-block .pic + .pic-text { margin-top: .65rem; }
+.pic-text > :first-child { margin-top: 0; }
+/* Divider line separating regular content and image+text blocks inside cards */
+.rich > :is(.pic, .pic-block, .pic-row):not(:first-child),
+.rich > :is(.pic, .pic-block, .pic-row) + :not(.pic):not(.pic-block):not(.pic-row) {
+  margin-top: 1.2rem;
+  padding-top: 1.2rem;
+  border-top: 1px dashed var(--ink-soft);
+}
+.pic-frame { position: relative; display: grid; place-items: center; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: var(--paper); border: 1px dashed var(--ink-soft); border-radius: 6px; }
+.pic-frame::after { content: "Image placeholder"; font-size: .85rem; color: var(--ink-soft); }
+.pic-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: transform .25s; }
+.pic-frame.has-img { display: block; aspect-ratio: auto; border: 0; background: none; }
+.pic-frame.has-img::after { display: none; }
+.pic-frame.has-img img { position: static; display: block; width: 100%; height: auto; opacity: 1; }
+.zoom:not(:disabled):hover .pic-frame img { transform: scale(1.03); }
+.pic-caption { margin: .45rem 0 0; text-align: center; font-size: .88rem; color: var(--ink-soft); }
+/* Square image beside text (side: "left" or side: "right") */
+.pic-row { display: flex; align-items: flex-start; gap: 1rem; margin: 1.1rem 0 0; }
+.pic-row-right { flex-direction: row-reverse; }
+.pic-row-media { flex: 0 0 clamp(140px, 32%, 190px); width: clamp(140px, 32%, 190px); margin: 0; }
+.pic-row-media .pic-frame,
+.pic-row-media .pic-frame.has-img { aspect-ratio: 1 / 1; }
+.pic-row-media .pic-frame.has-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.pic-row-text { flex: 1; min-width: 0; }
+.pic-row-text > :first-child { margin-top: 0; }
+@media (max-width: 559px) {
+  .pic-row, .pic-row-right { flex-direction: column; align-items: stretch; gap: .75rem; }
+  .pic-row-media { flex-basis: auto; width: min(260px, 100%); margin-inline: auto; }
+}
 
 /* ==========================================================
    6. HOME TAB
@@ -302,7 +333,7 @@ nav { position: relative; z-index: 1; order: -1; }
    behind the Previous / Next buttons. Two photos per page, two pages per spread. Every height below is a multiple of --rule,
    which keeps the text sitting on the lines. */
 .nb-panel:not([hidden]) { display: flex; flex-direction: column; padding: 0; }
-.notebook { --rule: 1.9rem; --margin: 2.2rem; flex: 1; display: flex; flex-direction: column;   /* --rule = line spacing, --margin = red line position */
+.notebook { --rule: 1.9rem; --margin: 2.2rem; flex: 1; display: flex; flex-direction: column; overflow-x: clip;   /* --rule = line spacing, --margin = red line position */
   --g-spine: linear-gradient(to right, transparent calc(50% - 18px), rgba(75, 58, 40, .28) 50%, transparent calc(50% + 18px));
   --g-margin-l: linear-gradient(to right, transparent calc(var(--margin) - 1px), rgba(162, 74, 48, .3) calc(var(--margin) - 1px) calc(var(--margin) + 1px), transparent calc(var(--margin) + 1px));
   --g-margin-r: linear-gradient(to right, transparent calc(50% + var(--margin) - 1px), rgba(162, 74, 48, .3) calc(50% + var(--margin) - 1px) calc(50% + var(--margin) + 1px), transparent calc(50% + var(--margin) + 1px));
@@ -323,7 +354,8 @@ nav { position: relative; z-index: 1; order: -1; }
 .nb-pic .shot-frame { aspect-ratio: auto; }
 .nb-pic .shot-frame.has-img img { width: 100%; height: 100%; object-fit: cover; }   /* the picture fills its frame (the click-to-enlarge view shows all of it) */
 .nb-title { display: grid; place-items: center; height: calc(var(--rule) * 2); margin: 0; }
-.nb-title span, .pic-title span { max-width: 100%; padding: .1rem .8rem; font-family: var(--font-script); font-size: 1.1rem; line-height: 1.25; color: var(--ink); background: var(--paper-hi); border: 1px solid var(--ink-soft); box-shadow: 0 2px 4px rgba(75, 58, 40, .2); transform: rotate(-1deg); overflow-wrap: anywhere; }   /* title label */
+.nb-title span { max-width: 100%; padding: .1rem .8rem; font-family: var(--font-script); font-size: 1.1rem; line-height: 1.25; color: var(--ink); background: var(--paper-hi); border: 1px solid var(--ink-soft); box-shadow: 0 2px 4px rgba(75, 58, 40, .2); transform: rotate(-1deg); overflow-wrap: anywhere; }   /* title label */
+.nb-date { display: block; font-family: var(--font-script); font-size: .9rem; line-height: var(--rule); color: var(--ink-soft); }
 .nb-text p { margin: 0; font-size: 1.05rem; line-height: var(--rule); }
 .nb-text p + p { margin-top: var(--rule); }
 .nb-nav { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1rem; height: calc(var(--rule) * 2); padding: 0 1.4rem 0 2.8rem; }   /* exactly 2 lines tall, so the label sits on a ruled line */
@@ -333,7 +365,7 @@ nav { position: relative; z-index: 1; order: -1; }
 .nb-count select:focus { outline: none; }
 @media (hover: hover) { .nb-count:hover { background: var(--tan); } }
 .nb-count::after { content: "\25BE"; position: absolute; right: .6rem; top: 50%; transform: translateY(-50%); font-size: .8rem; pointer-events: none; }
-.nb-count { position: relative; z-index: 2; align-self: center; justify-self: center; min-width: 8rem; padding: .05rem .65rem; text-align: center; font-family: var(--font-script); font-weight: 700; line-height: var(--rule); color: var(--ink); background: var(--paper-hi); border: 1px solid var(--ink-soft); border-radius: 999px; }   /* "Page 1 of 14" stays clear of the ruled notebook design */
+.nb-count { position: relative; z-index: 2; align-self: center; justify-self: center; min-width: 6.5rem; padding: .05rem .65rem; text-align: center; font-family: var(--font-script); font-weight: 700; line-height: var(--rule); color: var(--ink); background: var(--paper-hi); border: 1px solid var(--ink-soft); border-radius: 999px; }   /* "Page 1" stays clear of the ruled notebook design */
 .btn:disabled { opacity: .4; cursor: default; box-shadow: none; transform: none; }
 .nb-spread.turn-next .nb-right { transform-origin: left center; animation: nb-flip .55s ease; }     /* forward: the right page swings over */
 .nb-spread.turn-prev .nb-left { transform-origin: right center; animation: nb-flip-back .55s ease; }   /* back: the left page swings over */
@@ -361,15 +393,12 @@ body.modal-open { overflow: hidden; }
 .modal-close:active { transform: scale(.92); }
 @media (pointer: coarse) { .modal-close { width: 40px; height: 40px; } }   /* a little bigger on touch screens */
 @media (hover: hover) { .modal-close:hover { background: var(--tan); } }
-.modal-window.lightbox { width: min(920px, 100%); }
 .modal-window.medium { width: min(780px, 100%); }   /* boss full entry */
-/* Photos tab zoom: only the picture floats over the blurred page (no frame, title or X). Click it to close. */
+/* Photos & Boss picture zoom: only the picture floats over the blurred page (no frame, title or X). Click it to close. */
 .modal-window.bare { width: auto; background: none; border: 0; box-shadow: none; }
 .modal-window.bare .modal-close { display: none; }
 .modal-window.bare .modal-scroll { max-height: none; overflow: visible; }
 .modal-window.bare .lb-img { width: auto; min-width: min(72vw, 640px); max-width: 94vw; max-height: 88vh; margin: 0 auto; cursor: zoom-out; border-radius: 6px; box-shadow: 0 10px 40px rgba(0, 0, 0, .35); }
-.lb-body { padding: 1rem 1rem 1.1rem; }
-.lb-title { margin: 0 2.8rem .7rem 0; font-size: 1.35rem; }
 .lb-img { display: block; width: 100%; max-height: min(74vh, 820px); object-fit: contain; background: var(--paper); border: 2px solid var(--ink); border-radius: 6px; }
 .m-head { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; padding: 1.2rem 3.2rem .4rem 1.25rem; }
 .m-head h3 { font-size: 1.5rem; }
@@ -389,32 +418,33 @@ body.modal-open { overflow: hidden; }
 .tier-list p { margin: 0; }
 .tier-badge { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; font-family: var(--font-display); font-weight: 700; color: #f8ecd0; background: radial-gradient(circle at 35% 30%, #94704a, #6a4c2e); border-radius: 50%; box-shadow: 0 1px 2px rgba(75, 58, 40, .4), inset 0 0 0 3px #7d5c3a, inset 0 0 0 4px rgba(248, 236, 208, .45); }   /* same look as the wax seal on the boss page */
 .modal-text { padding: 1rem 1.25rem 1.5rem; }
+.modal-text:first-child { padding-top: 1.2rem; }
+.modal-text:first-child h3 { padding-right: 2.6rem; }
 .modal-text h3 { font-size: 1.45rem; }
 .modal-text > p { margin-top: .5rem; color: var(--ink-soft); }
 .modal-text h4 { margin-top: 1rem; color: var(--amber-deep); }
 .modal-text ul { margin: .5rem 0 0; padding-left: 1.2rem; }
-/* Text with a picture beside it (structure info, extra blocks, NPC descriptions, card sections) */
-.media { display: flex; align-items: flex-start; gap: 1rem; margin-top: .9rem; }
-.media-left { flex-direction: row-reverse; }          /* side: "left" puts the picture on the left */
-.media-text { flex: 1; min-width: 0; }
-.media-text h4 { margin-top: 0; }
-.media-text p { margin-top: .5rem; color: var(--ink-soft); }
-.media-pic { flex: 0 0 38%; width: 38%; height: auto; display: block; border: 2px solid var(--ink); border-radius: 6px; }
-@media (max-width: 559px) { .media, .media-left { flex-direction: column; } .media-pic { order: -1; flex-basis: auto; width: 100%; } }   /* phones: picture on top */
 
 .npc-list { display: flex; flex-direction: column; gap: .5rem; margin-top: .5rem; }
 .npc { background: var(--paper); border: 2px solid var(--ink); border-radius: 10px; transition: background .2s; }
 .npc[open] { background: var(--moss-tint); }
-.npc summary { display: flex; align-items: center; gap: .7rem; min-height: 48px; padding: .4rem .7rem; cursor: pointer; list-style: none; }
+.npc.featured { background: linear-gradient(135deg, var(--paper-hi), var(--banner-top)); border-color: var(--amber); box-shadow: inset 4px 0 0 var(--honey), 0 2px 6px rgba(201, 138, 18, .22); }
+.npc.featured[open] { background: linear-gradient(135deg, var(--paper-hi), var(--banner-top)); }
+:root[data-theme="dark"] .npc.featured { border-color: var(--amber); }
+.npc summary { display: flex; align-items: center; gap: .6rem; min-height: 48px; padding: .4rem .7rem; cursor: pointer; list-style: none; }
 .npc summary::-webkit-details-marker { display: none; }
-.npc summary::after { content: "▾"; margin-left: auto; color: var(--ink-soft); transition: transform .2s; }
+.npc summary::after { content: "▾"; flex: none; color: var(--ink-soft); transition: transform .2s; }
 .npc[open] summary::after { transform: rotate(180deg); }
+.npc-name { flex: 1; min-width: 0; }
 .npc-name b { display: block; font-family: var(--font-display); font-size: 1rem; line-height: 1.25; }
+.npc.featured .npc-name b { font-size: 1.08rem; color: var(--amber-deep); }
+.npc.featured .npc-name b::before { content: "★ "; color: var(--amber); font-family: var(--font-body); }
 .npc-name small { color: var(--ink-soft); }
+.npc-loc { flex: none; max-width: 45%; padding: .1rem .55rem; font-size: .78rem; font-weight: 600; color: var(--ink-soft); background: var(--paper-hi); border: 1px solid var(--tan); border-radius: 999px; }
+.npc.featured .npc-loc { color: var(--amber-deep); background: var(--paper-hi); border-color: var(--amber); }
 .npc-desc { padding: .1rem .9rem .9rem .9rem; animation: fade .25s ease; }
 .npc-desc p { margin: 0; }
-.npc-desc .media { margin-top: 0; }
-.npc-desc .media-text p { margin: 0; color: var(--slate); }
+.npc-desc p + p { margin-top: .45rem; }
 .npc-when { margin-top: .5rem; font-size: .9rem; color: var(--ink-soft); }
 
 /* ==========================================================
@@ -469,12 +499,21 @@ body.modal-open { overflow: hidden; }
   .contents-list li { width: 100%; }
   .contents-item { min-width: 0; }
   .boss-detail { overflow: visible; }
-  /* Photo notebook: the two pages stack and the whole panel scrolls (one ruled sheet with a left margin line). */
+  /* Photo notebook: the two pages stack into one clean column (no forced tall gaps between photo + text pairs). */
   .notebook { background-image: var(--g-margin-l), var(--g-lines); background-size: 100% 100%, 100% var(--rule); background-position: 0 0, 0 .75rem; background-repeat: no-repeat, repeat; }
-  .nb-spread { display: flex; flex-direction: column; padding: .95rem 1rem var(--rule) 2.8rem; }   /* one column: photo, its text, next photo, its text */
+  .nb-spread { display: flex; flex-direction: column; padding: .95rem 1rem var(--rule) 2.6rem; }   /* one column: photo, its text, next photo, its text */
   .nb-page { display: contents; }                      /* the two pages dissolve; each row is placed by the inline `order` set in app.js */
+  .nb-band { min-height: 0; }                          /* let paragraphs size naturally instead of leaving blank ruled gaps */
+  .nb-pic { height: auto; }
+  .nb-pic .photo { height: auto; margin: 0; }
+  .nb-pic .zoom, .nb-pic .shot-frame { height: auto; }
+  .nb-pic .shot-frame { aspect-ratio: 16 / 9; }
+  .nb-pic .shot-frame.has-img { aspect-ratio: auto; }
+  .nb-pic .shot-frame.has-img img { height: auto; }    /* full uncropped photo on phones/tablets */
+  .nb-title { height: auto; margin: .75rem 0 .45rem; }
+  .nb-lower.nb-pic { margin-top: calc(var(--rule) * 1.25); padding-top: calc(var(--rule) * 1); border-top: 1px dashed var(--ink-soft); }
   .nb-lower.nb-text { margin-top: 0; }                 /* phones: the gap goes between a photo + text pair and the next pair, not inside a pair */
-  .nb-nav { padding-inline: 1rem; }
+  .nb-nav { height: auto; padding: .4rem 1rem 1rem; }
   .nb-spread.turn-next, .nb-spread.turn-prev { animation: nb-fade .35s ease; }   /* the page-turn becomes a soft fade */
   .nb-spread.turn-next .nb-right, .nb-spread.turn-prev .nb-left { animation: none; }
   .boss-body { grid-template-columns: minmax(0, 1fr); }
@@ -498,11 +537,15 @@ body.modal-open { overflow: hidden; }
   .site-footer { flex-direction: column; }
 }
 @media (max-width: 599px) {
-  /* Photo notebook on phones: arrow-only buttons, and the page menu gets the free space between them. */
-  .nb-nav { grid-template-columns: auto minmax(0, 1fr) auto; gap: .5rem; padding-inline: .6rem; }
+  /* Photo notebook on phones: narrower margin so photos get more width, arrow-only buttons, compact "Page 1" picker. */
+  .notebook { --margin: 1.2rem; }
+  .nb-spread { padding: .95rem .85rem var(--rule) 1.85rem; }
+  .nb-title span { font-size: 1rem; padding: .1rem .65rem; }
+  .nb-text p { font-size: .98rem; }
+  .nb-nav { grid-template-columns: auto minmax(0, 1fr) auto; gap: .5rem; padding: .35rem .75rem .9rem; }
   .nb-word { display: none; }
   .nb-turn { min-width: 46px; padding-inline: .5rem; font-size: 1.1rem; }
-  .nb-count { min-width: 0; width: 100%; max-width: 12rem; font-size: .95rem; }
+  .nb-count { min-width: 0; width: 100%; max-width: 9rem; font-size: .95rem; }
   /* Loot table in the full-entry pop-up: one compact block per item instead of 4 squeezed columns. */
   .loot thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .loot, .loot tbody { display: block; }

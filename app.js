@@ -23,7 +23,7 @@ const SITE = {
   name: "BASIL's Journal",          
   logo: "img/mainlogo.png",          
   logoAlt: "img/mainlogoalt.png",
-  ip: "139.99.38.79:25621",            
+  ip: "artblk.my.pebble.host",            
   footer: "BASIL's Journal. Information updated from time to time.",
   music: { src: "audio/theme.mp3", title: "Pause, Bond", volume: 0.01 }
 };
@@ -32,19 +32,18 @@ const SITE = {
 //   id    : unique short name, also used in the URL (#mechanics). Letters, numbers and dashes only.
 //   label : text on the tab.
 //   type  : "home" | "bosses" | "structures" | "photos" | "cards"
-//   title / intro : heading and sentence shown above the cards or photos (not used by "home", "bosses" and "photos").
+//   title / intro : heading and sentence shown above the cards (not used by "home", "bosses" and "photos").
 // A "cards" tab (Mechanics, Updates) needs a list with the SAME id inside CARDS in section 6.
 const TABS = [
     { id: "home",       label: "Home",                type: "home" },
-    { id: "bosses",     label: "Bosses",              type: "bosses" },
-    { id: "structures", label: "Structures and NPCs", type: "structures", title: "Structures and NPCs",
-      intro: "Landmarks of the server and the people you will meet there. Select a card to see who lives or visits." },
     { id: "mechanics",  label: "Mechanics",           type: "cards", title: "Mechanics",
-      intro: "The essentials for new players: fighting, levelling up and surviving the weather." },
-    { id: "photos",     label: "Photos",              type: "photos", title: "Photos",
-      intro: "Memories and builds from the server, with the story behind each one." },
+      intro: "Essential survival notes and combat tips for fellow adventurers." },
+    { id: "structures", label: "Structures and NPCs", type: "structures", title: "Structures and NPCs",
+      intro: "Locations of structures where NPCs reside." },
+    { id: "bosses",     label: "Bosses",              type: "bosses" },
+    { id: "photos",     label: "Photos",              type: "photos" },
     { id: "updates",    label: "Updates",             type: "cards", title: "Updates",
-      intro: "What changed in each version of the server." }
+      intro: "Notes on how the world has changed over time." }
 ];
 
 /* ==========================================================
@@ -55,14 +54,14 @@ const TABS = [
 const HOME = {
     title: "Welcome to my journal!",
     paragraphs: [
-      "I've made notes to keep track of things on the server.",
-      "This journal provides a way to document my experiences and disco veries."
+      "I've made notes to keep track of things I found in my adventures, and other useful stuff that might help other adventurers who picked up this journal",
+      "This journal provides a way to document my experiences and discoveries."
     ]
 };
 
 const renderHome = () => {
   const h = HOME;
-  return `<div class="home"><h2>${esc(h.title)}</h2>${h.paragraphs.map((p) => `<p>${esc(p)}</p>`).join("")}</div>`;
+  return `<div class="home"><h2>${esc(h.title)}</h2>${h.paragraphs.map((p) => `<p>${rich(p)}</p>`).join("")}</div>`;
 };
 
 
@@ -71,14 +70,14 @@ const renderHome = () => {
    3. BOSSES
    Boss data, then the code for the boss browser (Contents page, boss page, pop-ups, saved ticks).
    ========================================================== */
-// Lines (one string per line in a list):
+//   lines (one string per line in a list):
 //   "text"        paragraph (in boss notes and recommendations: a bullet)
 //   "- text"       bullet            
 //   "1. text"      numbered step         
 //   "# text"       small heading
 //   "> text"       paragraph without a bullet (useful inside boss notes)
 //   **bold**      ==highlighted==      *cursive*       (they can be mixed: **==bold and highlighted==**)
-// Gradients (the first and last hex values create the starting and ending colors):
+//   gradients (the first and last hex values create the starting and ending colors):
 //   "linear-gradient(135deg,#ffdab9,#ff9f43)"  orange
 //   "linear-gradient(135deg,#f3d9a4,#e6a15a)"  gold
 //   "linear-gradient(135deg,#cfe3dc,#9fc3bd)"  aqua
@@ -92,13 +91,20 @@ const renderHome = () => {
 //   "linear-gradient(135deg,#ffffff,#c4c4c4)"  white
 //   "linear-gradient(135deg,#9f9f9f,#181818)"  black
 
-const TIERS_INTRO = "A boss's tier shows how many players, and how strong, you need to defeat it.";
+//    image sizes
+//    rectangles
+//    1280 × 720
+//    squares 
+//    512 × 512
+
+
+const TIERS_INTRO = "A boss's tier shows how many adventurers, and how strong, you need to defeat it.";
 const TIERS = [
   { tier: 1, label: "Solo.", text: "Can be soloed with the right gear and class." },
-  { tier: 2, label: "Duo.", text: "Needs 2 players to defeat it." },
+  { tier: 2, label: "Duo.", text: "Needs 2 adventurers to defeat it." },
   { tier: 3, label: "Full party.", text: "Needs a party of 4, each with their own specialization." },
   { tier: 4, label: "Elite party.", text: "Everyone in the party needs to be strong enough to take it on." },
-  { tier: 5, label: "Beyond players.", text: "Players alone won't be enough to defeat this one." }
+  { tier: 5, label: "Beyond adventurers.", text: "Adventurers alone won't be enough to defeat this one." }
 ];
 function tiersPopup() {
   const rows = TIERS.map((t) => `<li><span class="tier-badge">${roman(t.tier)}</span><p><b>${rich(t.label)}</b> ${rich(t.text)}</p></li>`).join("");
@@ -114,7 +120,7 @@ const BOSSES = [
   {
     id: "ignathos", realm: "Monster Expansion", name: "Ignathos",
     art: "linear-gradient(135deg,#ffdab9,#ff9f43)",
-    image: "img/bosses/monster-expansion/ignathos.png",
+    image: "img/bosses/monster-expansion/ignathos.webp",
     health: "2500 HP", armor: 5, tier: 1,
     lore: "A medium-sized avian beast with a fiery temper. Known for its vice-like claws that allows them to pull solid blocks.",
     location: "Commonly found in Birch Forests, but can spawn in any forest biomes.",
@@ -146,7 +152,7 @@ const BOSSES = [
   {
     id: "rhyza", realm: "Monster Expansion", name: "Rhyza",
     art: "linear-gradient(135deg,#ffffff,#c4c4c4)",
-    image: "img/bosses/monster-expansion/rhyza.png",
+    image: "img/bosses/monster-expansion/rhyza.webp",
     health: "2500 HP", armor: 5, tier: 2,
     lore: "Elusive chimeran native to the barren, floating islands of the End. Known for its speed and attacks that blind its prey.",
     location: "End Islands.",
@@ -179,7 +185,7 @@ const BOSSES = [
   {
     id: "skrythe", realm: "Monster Expansion", name: "Skrythe",
     art: "linear-gradient(135deg,#b9d7ee,#4a86b8)",
-    image: "img/bosses/monster-expansion/skrythe.png",
+    image: "img/bosses/monster-expansion/skrythe.webp",
     health: "7500 HP", armor: 5, tier: 3,
     lore: "Highly territorial carnivorous wyverns. A skrythe's throat is capable of generating devastating, high-frequency vibrations.",
     location: "Almost any biome in the Overworld.",
@@ -211,7 +217,7 @@ const BOSSES = [
   {
     id: "rakoth", realm: "Monster Expansion", name: "Rakoth",
     art: "linear-gradient(135deg,#b9d7ee,#4a86b8)",
-    image: "img/bosses/monster-expansion/rakoth.png",
+    image: "img/bosses/monster-expansion/rakoth.webp",
     health: "7500 HP", armor: 5, tier: 3,
     lore: "Massive four-legged lacertian geovore known for its heavily armored and rocky shell covering its back.",
     location: "Deserts and Badlands.",
@@ -237,7 +243,7 @@ const BOSSES = [
   {
     id: "leivekilth", realm: "Monster Expansion", name: "Leivekilth",
     art: "linear-gradient(135deg,#cfe3dc,#9fc3bd)",
-    image: "img/bosses/monster-expansion/leivekilth.png",
+    image: "img/bosses/monster-expansion/leivekilth.webp",
     health: "15000 HP", armor: 5, tier: 4,  
     lore: "A colossal, solitary therian bearing the traits of a walrus. Its tough hide and devastating ice attacks make it a formidable predator in the frozen biomes.",
     location: "Frozen Oceans and Deep Frozen Oceans",
@@ -245,7 +251,7 @@ const BOSSES = [
       "Its **head** and **arms** are breakable; breaking them makes them vulnerable in that spot and drops additional loot.",
       "Its **tail** is **severable**; cutting it lessens the effectiveness of the leivekilth's tail attacks.",
       "Leivekilths are **extremely weak to fire damage**",
-
+      "The "
       // "> Tip:"
     ],
     recommendations: [
@@ -266,7 +272,7 @@ const BOSSES = [
   },
   /* ================================================================================================================= */
   {
-    id: "cinder-warden", realm: "Cataclysm", name: "Cinder Warden",
+    id: "sample", realm: "Cataclysm", name: "Cinder Warden",
     art: "linear-gradient(135deg,#f3d9a4,#e6a15a)",
     image: "img/bosses/cataclysm/cinder-warden.png",
     health: "1,400 HP", tier: 4, armor: 16,
@@ -289,55 +295,6 @@ const BOSSES = [
       { item: "Emberforged Axe", rarity: "rare", chance: "12%", note: "Ignites enemies on critical hits", image: "img/icons/cinder-warden/emberforged_axe.png" },
       { item: "Warden's Core", rarity: "rare", chance: "6%", note: "Unlocks the Citadel vault", image: "img/icons/cinder-warden/warden_s_core.png" },
       { item: "Cinder Wings", rarity: "legendary", chance: "0.8%", note: "Short controlled glide, fire immune", image: "img/icons/cinder-warden/cinder_wings.png" }
-    ]
-  },
-  {
-    id: "cinder-warden", realm: "Cataclysm", name: "Cinder Warden",
-    art: "linear-gradient(135deg,#f3d9a4,#e6a15a)",
-    image: "img/bosses/cataclysm/cinder-warden.png",
-    health: "1,400 HP", tier: 4, armor: 16,
-    location: "Always present in the Ashfall Citadel (Nether). It respawns 2 real-time hours after defeat.",
-    notes: [
-      // Free-form notes: every line is one bullet and YOU choose the formatting
-      // "**Magma Slam:** he raises both fists and the floor turns orange. ==Back away at least 6 blocks.==",
-      "",
-      "**Lava Pull:** a red chain appears. ==Break line of sight== behind a pillar.",
-      "# Obsidian Guard",
-      "His plates close and he takes **80% less damage**. *Back off and heal until they open again.*",
-      "> Tip: bring Fire Resistance II potions, the whole fight is fire damage."
-    ],
-    recommendations: [
-      "==Level 45==",
-      "Fire Resistance II potions, Protection III armor, 2 stacks of golden apples."
-    ],
-    loot: [
-      { item: "Obsidian Plate", rarity: "common", chance: "100%", note: "Crafting material for Warden gear", image: "img/icons/cinder-warden/obsidian_plate.png" },
-      { item: "Emberforged Axe", rarity: "rare", chance: "12%", note: "Ignites enemies on critical hits", image: "img/icons/cinder-warden/emberforged_axe.png" },
-      { item: "Warden's Core", rarity: "rare", chance: "6%", note: "Unlocks the Citadel vault", image: "img/icons/cinder-warden/warden_s_core.png" },
-      { item: "Cinder Wings", rarity: "legendary", chance: "0.8%", note: "Short controlled glide, fire immune", image: "img/icons/cinder-warden/cinder_wings.png" }
-    ]
-  },
-  {
-    id: "tide-king", realm: "Cataclysm", name: "The Drowned King",
-    art: "linear-gradient(135deg,#cfe3dc,#9fc3bd)",
-    image: "img/bosses/cataclysm/tide-king.png",
-    health: "900 HP", tier: 3, armor: 12,
-    lore: "Once the ruler of a sunken kingdom, now a coral-crusted spirit that rises with the tide at ocean monuments.",
-    location: "Throw a Tidal Pearl into the Monument's central pool during rain.",
-    notes: [
-      { name: "Riptide Charge", tell: "Trident spins and water swirls. Dodge sideways and avoid open water." },
-      { name: "Summon Drowned", tell: "A horn sounds. Kill adds quickly or they swarm you." },
-      { name: "Whirlpool", tell: "Surface sinks in a spiral. Swim up and out, and use Respiration." }
-    ],
-    recommendations: [
-      "==Level 30==",
-      "Respiration III helmet, Depth Strider boots, Impaling or Sharpness weapon."
-    ],
-    loot: [
-      { item: "Tidal Pearl", rarity: "common", chance: "100%", note: "Key for rematch", image: "img/icons/tide-king/tidal_pearl.png" },
-      { item: "Coral Shield", rarity: "uncommon", chance: "25%", note: "Blocks projectiles at a wider angle", image: "img/icons/tide-king/coral_shield.png" },
-      { item: "Kingsong Trident", rarity: "rare", chance: "7%", note: "Lightning on throw, even without rain", image: "img/icons/tide-king/kingsong_trident.png" },
-      { item: "Crown of Tides", rarity: "legendary", chance: "1%", note: "Permanent Water Breathing", image: "img/icons/tide-king/crown_of_tides.png" }
     ]
   },
   // ---- Placeholder bosses: BOMD, Minecraft and Legendary Monster (3 each). To add more to a category, copy a
@@ -362,42 +319,6 @@ const BOSSES = [
   },
   {
     // PLACEHOLDER: replace everything below.
-    id: "bomd-2", realm: "BOMD", name: "BOMD Boss 2",
-    image: "img/bosses/bomd/bomd-2.png",
-    health: "800 HP", tier: 2, armor: 10,
-    lore: "Placeholder lore: describe this boss here.",
-    location: "Placeholder: explain how to summon or find this boss.",
-    notes: [
-      { name: "Placeholder attack", tell: "Placeholder: what to watch for and how to react." }
-    ],
-    recommendations: [
-      "==Level 20==",
-      "Placeholder: recommended armor, weapons and potions."
-    ],
-    loot: [
-      { item: "Placeholder Drop", rarity: "common", chance: "100%", note: "Placeholder: what it does", image: "img/icons/bomd-2/placeholder_drop.png" }
-    ]
-  },
-  {
-    // PLACEHOLDER: replace everything below.
-    id: "bomd-3", realm: "BOMD", name: "BOMD Boss 3",
-    image: "img/bosses/bomd/bomd-3.png",
-    health: "1,200 HP", tier: 3, armor: 14,
-    lore: "Placeholder lore: describe this boss here.",
-    location: "Placeholder: explain how to summon or find this boss.",
-    notes: [
-      { name: "Placeholder attack", tell: "Placeholder: what to watch for and how to react." }
-    ],
-    recommendations: [
-      "==Level 30==",
-      "Placeholder: recommended armor, weapons and potions."
-    ],
-    loot: [
-      { item: "Placeholder Drop", rarity: "common", chance: "100%", note: "Placeholder: what it does", image: "img/icons/bomd-3/placeholder_drop.png" }
-    ]
-  },
-  {
-    // PLACEHOLDER: replace everything below.
     id: "minecraft-1", realm: "Minecraft", name: "Minecraft Boss 1",
     image: "img/bosses/minecraft/minecraft-1.png",
     health: "400 HP", tier: 1, armor: 6,
@@ -416,60 +337,6 @@ const BOSSES = [
   },
   {
     // PLACEHOLDER: replace everything below.
-    id: "minecraft-2", realm: "Minecraft", name: "Minecraft Boss 2",
-    image: "img/bosses/minecraft/minecraft-2.png",
-    health: "800 HP", tier: 2, armor: 10,
-    lore: "Placeholder lore: describe this boss here.",
-    location: "Placeholder: explain how to summon or find this boss.",
-    notes: [
-      { name: "Placeholder attack", tell: "Placeholder: what to watch for and how to react." }
-    ],
-    recommendations: [
-      "==Level 20==",
-      "Placeholder: recommended armor, weapons and potions."
-    ],
-    loot: [
-      { item: "Placeholder Drop", rarity: "common", chance: "100%", note: "Placeholder: what it does", image: "img/icons/minecraft-2/placeholder_drop.png" }
-    ]
-  },
-  {
-    // PLACEHOLDER: replace everything below.
-    id: "minecraft-3", realm: "Minecraft", name: "Minecraft Boss 3",
-    image: "img/bosses/minecraft/minecraft-3.png",
-    health: "1,200 HP", tier: 3, armor: 14,
-    lore: "Placeholder lore: describe this boss here.",
-    location: "Placeholder: explain how to summon or find this boss.",
-    notes: [
-      { name: "Placeholder attack", tell: "Placeholder: what to watch for and how to react." }
-    ],
-    recommendations: [
-      "==Level 30==",
-      "Placeholder: recommended armor, weapons and potions."
-    ],
-    loot: [
-      { item: "Placeholder Drop", rarity: "common", chance: "100%", note: "Placeholder: what it does", image: "img/icons/minecraft-3/placeholder_drop.png" }
-    ]
-  },
-  {
-    // PLACEHOLDER: replace everything below.
-    id: "minecraft-4", realm: "Minecraft", name: "Wither",
-    image: "img/bosses/minecraft/minecraft-4.png",
-    health: "1,200 HP", tier: 3, armor: 14,
-    lore: "Placeholder lore: describe this boss here.",
-    location: "Placeholder: explain how to summon or find this boss.",
-    notes: [
-      { name: "Placeholder attack", tell: "Placeholder: what to watch for and how to react." }
-    ],
-    recommendations: [
-      "==Level 30==",
-      "Placeholder: recommended armor, weapons and potions."
-    ],
-    loot: [
-      { item: "Placeholder Drop", rarity: "common", chance: "100%", note: "Placeholder: what it does", image: "img/icons/minecraft-4/placeholder_drop.png" }
-    ]
-  },
-  {
-    // PLACEHOLDER: replace everything below.
     id: "legendary-monster-1", realm: "Legendary Monster", name: "Legendary Monster 1",
     image: "img/bosses/legendary-monster/legendary-monster-1.png",
     health: "400 HP", tier: 1, armor: 6,
@@ -484,42 +351,6 @@ const BOSSES = [
     ],
     loot: [
       { item: "Placeholder Drop", rarity: "common", chance: "100%", note: "Placeholder: what it does", image: "img/icons/legendary-monster-1/placeholder_drop.png" }
-    ]
-  },
-  {
-    // PLACEHOLDER: replace everything below.
-    id: "legendary-monster-2", realm: "Legendary Monster", name: "Legendary Monster 2",
-    image: "img/bosses/legendary-monster/legendary-monster-2.png",
-    health: "800 HP", tier: 2, armor: 10,
-    lore: "Placeholder lore: describe this boss here.",
-    location: "Placeholder: explain how to summon or find this boss.",
-    notes: [
-      { name: "Placeholder attack", tell: "Placeholder: what to watch for and how to react." }
-    ],
-    recommendations: [
-      "==Level 20==",
-      "Placeholder: recommended armor, weapons and potions."
-    ],
-    loot: [
-      { item: "Placeholder Drop", rarity: "common", chance: "100%", note: "Placeholder: what it does", image: "img/icons/legendary-monster-2/placeholder_drop.png" }
-    ]
-  },
-  {
-    // PLACEHOLDER: replace everything below.
-    id: "legendary-monster-3", realm: "Legendary Monster", name: "Legendary Monster 3",
-    image: "img/bosses/legendary-monster/legendary-monster-3.png",
-    health: "1,200 HP", tier: 3, armor: 14,
-    lore: "Placeholder lore: describe this boss here.",
-    location: "Placeholder: explain how to summon or find this boss.",
-    notes: [
-      { name: "Placeholder attack", tell: "Placeholder: what to watch for and how to react." }
-    ],
-    recommendations: [
-      "==Level 30==",
-      "Placeholder: recommended armor, weapons and potions."
-    ],
-    loot: [
-      { item: "Placeholder Drop", rarity: "common", chance: "100%", note: "Placeholder: what it does", image: "img/icons/legendary-monster-3/placeholder_drop.png" }
     ]
   }
 ];
@@ -697,7 +528,9 @@ function bossPopup(key) {
 function bossImagePopup(key) {
   const b = bossById(key);
   if (!b) return "";
-  return `<div class="lb-body"><h3 id="modal-title" class="lb-title">${esc(b.name)}</h3><img class="lb-img" src="${esc(bossImg(b))}" alt="${esc(b.name)}"></div>`;
+  // Just the picture, zoomed (same style as Photos). Click the picture, click outside it, or press Esc to close.
+  // (The title is kept for screen readers only.)
+  return `<h3 id="modal-title" class="sr">${esc(b.name)}</h3><img class="lb-img" data-close src="${esc(bossImg(b))}" alt="${esc(b.name)}">`;
 }
 
 /* ==========================================================
@@ -709,50 +542,99 @@ function bossImagePopup(key) {
 // HOW TO ADD A STRUCTURE: copy the whole Market block (from `{` to `},`), paste it after the last one and change the text.
 //   id        : unique short name              name / teaser : card heading and one-sentence summary
 //   image     : card + pop-up banner picture. Leave it out to use the default img/structures/<name>.png
-//   info      : the short paragraph in the pop-up        infoImage : OPTIONAL picture beside it (infoImageSide: "left" flips it)
-//   location  : OPTIONAL line under the info             sections  : OPTIONAL extra blocks { title, text, image, side }
+//   info      : the short paragraph in the pop-up
+//   location  : OPTIONAL line under the info
 // HOW TO ADD AN NPC: copy one { ... } block inside `npcs` (commas between blocks).
-//   category  : group heading. NPCs with the same wording are grouped ("Permanent resident", "Visitor", or your own like
-//               "Quest giver"). Groups appear in the order they first show up.
-//   role      : short title under the name         description : text shown when the NPC is clicked
-//   image     : OPTIONAL picture beside the description (imageSide: "left" flips it)      schedule : OPTIONAL "when to find them"
+//   category  : group heading. NPCs with the same wording are grouped ("Loot & Coin Traders", "Misc NPCs", etc.).
+//               Groups appear in the order they first show up.
+//   location  : OPTIONAL where to find the NPC (shown as a separate tag on the row, e.g. "Main Structure", "Outdoors")
+//   featured  : OPTIONAL set `featured: true` to highlight important NPCs so they stand out
+//   role      : OPTIONAL short title under the name    description : text shown when the NPC is clicked (supports **bold**, ==highlight==, *cursive*)
+//   schedule  : OPTIONAL "when to find them"
 // (Sample content: replace it.)
 const STRUCTURES = [
   {
     id: "market", name: "Market Market", image: "img/structures/market.png",
-    teaser: "The main trading hub in the Art Blk SMP, Guild Master and his associates reside here.",
-    info: "Market Market is the place for starting to players to ",
-    infoImage: "img/structures/market-square.png",   // OPTIONAL: picture beside the info text (delete the line if unused)
-  location: "World Spawn (-290.00 -273.50)", 
-  sections: [   // OPTIONAL: extra text blocks, each with an optional picture beside it (delete the block if unused)
-    { title: "The stalls", text: "Placeholder text: describe what the stalls sell. The picture sits beside this text.", image: "img/structures/market-stalls.png" }
-  ],
+    teaser: "The main trading hub in these lands, where the Guild Master and his associates reside.",
+    info: "Market Market is the place for new adventurers to start selling their **monster loot**. As you grow stronger and hunt bigger foes worth **iron** and **gold** coins, you can trade those coins here for even better gear.",
+    location: "**-290.00 -273.50**",
     npcs: [
-      { name: "Oshaune", role: "Coin Trader", category: "Permanent resident", image: "img/npcs/marigold.png",
-        description: "Runs the largest stall and buys most boss drops at fair prices. Ask her about daily trades." },
-      { name: "Old Tobias", role: "Blacksmith", category: "Permanent resident",
-        description: "Repairs and upgrades gear. He pays extra for Obsidian Plates and other crafting materials." },
-      { name: "Fern", role: "Herbalist", category: "Permanent resident",
-        description: "Sells potions, seeds and sunflower oil. A good stop before a boss fight." },
-      { name: "Captain Brine", role: "Travelling sailor", category: "Visitor", schedule: "Arrives by boat on rainy days",
-        description: "Sells rare ocean items, including Tidal Pearls. He leaves when the sky clears." },
-      { name: "Zephyr", role: "Wandering bard", category: "Visitor", schedule: "Weekends only",
-        description: "Plays songs that grant a short buff to anyone who listens. Tips are welcome." }
+      { name: "Oshaune", category: "Loot & Coin Traders", location: "Main Structure", featured: true,
+        description: "Trade ==monster loot== to receive **emeralds** and **iron coins**." },
+      { name: "Alanna", category: "Loot & Coin Traders", location: "Main Structure", featured: true,
+        description: "Trade ==boss loot== to receive **iron and gold coins**." },
+      { name: "Trainer Toby", category: "Basic Training", location: "Training Camp", featured: true,
+        description: "Teaches newcomers **free** ==dodge roll== and ==guard==, perfect for adventurers who are just starting out." },
+      { name: "Cheyanne", category: "Gear & Equipment", location: "Outdoor Stall", featured: true,
+        description: "Sells equipment and artifacts for **iron coins**." },
+      { name: "Kelly", category: "Gear & Equipment", location: "Outdoor Stall",
+        description: "Sells beginner gear at a **low price**, only accepts emeralds." },
+      { name: "Corman", category: "Gear & Equipment", location: "Outdoor Stall",
+        description: "Sells cosmetic and ==temperature resistant== armors for emeralds." },
+      { name: "Hagrid", category: "Gear & Equipment", location: "Outdoor Stall",
+        description: "Sells ==high quality armor and weapons== for **gold coins**, requires ==room key==." },
+      { name: "Harrison", category: "Gear & Equipment", location: "Outdoor Stall",
+        description: "Sells ==gunsmith== related items and equipment." },
+      { name: "Lucy", category: "Food & Potions", location: "Main Structure",
+        description: "Sells basic food and drinks for **emeralds.**" },
+      { name: "Xiangling", category: "Food & Potions", location: "Main Structure",
+        description: "Sells quality cuisine for **emeralds**, requires ==room key==." },
+      { name: "Nadia", category: "Food & Potions", location: "Outdoor Stall",
+        description: "Sells potions for emeralds." },
+      { name: "Guild Master", category: "Misc NPCs", location: "Main Structure",
+        description: "Sells ==room key== that is **required** to trade with NPCs." },
+      { name: "Robert", category: "Gear & Equipment", location: "Main Structure",
+        description: "Sells general goods and gears for emeralds." },
+      { name: "Wise Merchant", category: "Misc NPCs", location: "Outdoor Stall",
+        description: "Sells blocks that help adventurers **start their own shop**." },
+      { name: "Navi", category: "Misc NPCs", location: "Outdoor Stall",
+        description: "Sells colored sharestones for emeralds." },
+      { name: "Bree", category: "Misc NPCs", location: "Outdoor Stall",
+        description: "Sells custom music discs for emeralds." },
+      { name: "Marcio", category: "Gear & Equipment", location: "Training Camp",
+        description: "Sells ==class specific== gear that gives specific bonuses, **travels around adventurers' bases**." }
     ]
   },
   {
-    // PLACEHOLDER: replace the text below.
-    id: "sunwalkers", name: "Sunwalkers", image: "img/structures/sunwalkers.png",
-    teaser: "A sun-baked outpost of wanderers and scouts who guard the eastern fields.",
-    info: "Placeholder text: describe the Sunwalkers here. This is a camp where travellers rest, trade stories and pick up quests before heading out into the wild.",
-    location: "Placeholder location: east of the Sunflower Gate",
+    id: "shrine", name: "Shrine", image: "img/structures/shrine.png",
+    teaser: "A shrine deep in the mountains, south of Market Market",
+    info: "The shrine is mainly used for ==Rebirth==, a mechanic that **resets** all of the player's **Passive Skills** turning it all back into experience points.",
+    location: "**-33.00 33.00** [South-East of Market Market]",
     npcs: [
-      { name: "Sol", role: "Camp leader", category: "Permanent resident",
-        description: "Placeholder description. Leads the Sunwalkers and hands out the camp's main quests." },
-      { name: "Dawn", role: "Scout", category: "Permanent resident",
-        description: "Placeholder description. Knows the safest routes through the surrounding biomes." },
-      { name: "Ember", role: "Wandering trader", category: "Visitor", schedule: "Placeholder: arrives at noon on clear days",
-        description: "Placeholder description. Sells rare goods that can't be found at the Market." }
+      { name: "Unnamed", category: "Shrine", location: "Inside the shrine",
+        description: "The main and only NPC found in the shrine, grants **rebirth** for varying boss drops." },
+    ]
+  },
+  {
+    id: "astera", name: "Dragon Village Astera", image: "img/structures/placeholder2.webp",
+    teaser: "There's no information about this location.",
+    info: "",
+    location: "???",
+    npcs: [
+    ]
+  },
+  {
+    id: "sunwalkers", name: "Sunwalkers", image: "img/structures/placeholder1.webp",
+    teaser: "There's no information about this location.",
+    info: "",
+    location: "???",
+    npcs: [
+    ]
+  },
+  {
+    id: "knaves", name: "Knaves", image: "img/structures/placeholder2.webp",
+    teaser: "There's no information about this location.",
+    info: "",
+    location: "???",
+    npcs: [
+    ]
+  },
+  {
+    id: "tyr", name: "Tyr's Academy", image: "img/structures/placeholder1.webp",
+    teaser: "There's no information about this location.",
+    info: "",
+    location: "???",
+    npcs: [
     ]
   }
 ];
@@ -760,22 +642,23 @@ const STRUCTURES = [
 const renderStructure = (s) => `
   <button class="card" type="button" data-open="structure" data-key="${esc(s.id)}" aria-haspopup="dialog">
     ${cardBanner(cardImg(s, "structures", s.name), s.name)}
-    <div class="card-body"><h3>${esc(s.name)}</h3><p>${esc(s.teaser)}</p><span class="badge">${(s.npcs || []).length} NPCs</span></div>
+    <div class="card-body"><h3>${esc(s.name)}</h3><p>${rich(s.teaser)}</p><span class="badge">${(s.npcs || []).length} NPCs</span></div>
   </button>`;
 
-// One NPC row (click to open). `image` (optional) puts a picture beside the description; imageSide: "left" flips it.
+// One NPC row (click to open). `featured: true` highlights the row; `location` shows a separate tag on the right.
 const npcHTML = (n) => `
-  <details class="npc">
+  <details class="npc${n.featured ? " featured" : ""}">
     <summary>
-      <span class="npc-name"><b>${esc(n.name)}</b><small>${esc(n.role)}</small></span>
+      <span class="npc-name"><b>${esc(n.name)}</b>${n.role ? `<small>${esc(n.role)}</small>` : ""}</span>
+      ${n.location ? `<span class="npc-loc">${rich(n.location)}</span>` : ""}
     </summary>
     <div class="npc-desc">
-      ${mediaBlock({ text: n.description, image: n.image, side: n.imageSide })}
-      ${n.schedule ? `<p class="npc-when"><strong>When:</strong> ${esc(n.schedule)}</p>` : ""}
+      ${toParas(n.description)}
+      ${n.schedule ? `<p class="npc-when"><strong>When:</strong> ${rich(n.schedule)}</p>` : ""}
     </div>
   </details>`;
 
-// Pop-up for a structure: picture banner, info text (with an optional picture beside it), extra text blocks, then NPCs grouped by `category`.
+// Pop-up for a structure: picture banner, info text, location, then NPCs grouped by `category`.
 function structurePopup(key) {
   const s = STRUCTURES.find((x) => x.id === key);
   if (!s) return "";
@@ -787,9 +670,8 @@ function structurePopup(key) {
     ${cardBanner(cardImg(s, "structures", s.name), s.name)}
     <div class="modal-text">
       <h3 id="modal-title">${esc(s.name)}</h3>
-      ${mediaBlock({ text: s.info, image: s.infoImage, side: s.infoImageSide })}
-      ${s.location ? `<p><strong>Location:</strong> ${esc(s.location)}</p>` : ""}
-      ${(s.sections || []).map(mediaBlock).join("")}
+      ${toParas(s.info)}
+      ${s.location ? `<p><strong>Location:</strong> ${rich(s.location)}</p>` : ""}
       ${lists}
     </div>`;
 }
@@ -803,38 +685,13 @@ function structurePopup(key) {
 // Entries fill the notebook in order, PHOTOS_PER_SPREAD per spread. Each entry is one ROW across the two pages and the rows zig-zag:
 //   row 1: photo on the left page, its paragraph on the right page
 //   row 2: paragraph on the left page, photo on the right page
+//   fields: title, image, date (OPTIONAL date taken, e.g. "10-21-26"), text (string or list of paragraphs; supports **bold**, ==highlight==, *cursive*)
 // On phones the pages become one column: photo, its paragraph, next photo, its paragraph.
 // Visitors turn pages with the buttons or the left / right arrow keys.
 const PHOTOS_PER_SPREAD = 2;   // photos per spread = rows across the two pages. 2 fits the screen best.
 const PHOTOS = [
-  { title: "First sunrise at spawn", image: "img/photos/first-sunrise-at-spawn.png", text: "Placeholder paragraph: describe what is happening in this photo, who is in it and why it matters." },
-  { title: "The first builds", image: "img/photos/the-first-builds.png", text: "Placeholder paragraph: add the story behind this photo here." },
-  { title: "Down the first boss", image: "img/photos/down-the-first-boss.png", text: "Placeholder paragraph: another memory from the server." },
-  { title: "Community builds", image: "img/photos/community-builds.png", text: ["Placeholder paragraph: who built it and what makes it special.", "A second paragraph can go here if you need one."] },
-  { title: "The first builds", image: "img/photos/the-first-builds.png", text: "Placeholder paragraph: add the story behind this photo here." },
-  { title: "Down the first boss", image: "img/photos/down-the-first-boss.png", text: "Placeholder paragraph: another memory from the server." },
-  { title: "Community builds", image: "img/photos/community-builds.png", text: ["Placeholder paragraph: who built it and what makes it special.", "A second paragraph can go here if you need one."] },
-  { title: "The first builds", image: "img/photos/the-first-builds.png", text: "Placeholder paragraph: add the story behind this photo here." },
-  { title: "Down the first boss", image: "img/photos/down-the-first-boss.png", text: "Placeholder paragraph: another memory from the server." },
-  { title: "Community builds", image: "img/photos/community-builds.png", text: ["Placeholder paragraph: who built it and what makes it special.", "A second paragraph can go here if you need one."] },
-  { title: "The first builds", image: "img/photos/the-first-builds.png", text: "Placeholder paragraph: add the story behind this photo here." },
-  { title: "Down the first boss", image: "img/photos/down-the-first-boss.png", text: "Placeholder paragraph: another memory from the server." },
-  { title: "Community builds", image: "img/photos/community-builds.png", text: ["Placeholder paragraph: who built it and what makes it special.", "A second paragraph can go here if you need one."] },
-  { title: "The first builds", image: "img/photos/the-first-builds.png", text: "Placeholder paragraph: add the story behind this photo here." },
-  { title: "Down the first boss", image: "img/photos/down-the-first-boss.png", text: "Placeholder paragraph: another memory from the server." },
-  { title: "Community builds", image: "img/photos/community-builds.png", text: ["Placeholder paragraph: who built it and what makes it special.", "A second paragraph can go here if you need one."] },
-  { title: "The first builds", image: "img/photos/the-first-builds.png", text: "Placeholder paragraph: add the story behind this photo here." },
-  { title: "Down the first boss", image: "img/photos/down-the-first-boss.png", text: "Placeholder paragraph: another memory from the server." },
-  { title: "Community builds", image: "img/photos/community-builds.png", text: ["Placeholder paragraph: who built it and what makes it special.", "A second paragraph can go here if you need one."] },
-  { title: "The first builds", image: "img/photos/the-first-builds.png", text: "Placeholder paragraph: add the story behind this photo here." },
-  { title: "Down the first boss", image: "img/photos/down-the-first-boss.png", text: "Placeholder paragraph: another memory from the server." },
-  { title: "Community builds", image: "img/photos/community-builds.png", text: ["Placeholder paragraph: who built it and what makes it special.", "A second paragraph can go here if you need one."] },
-  { title: "The first builds", image: "img/photos/the-first-builds.png", text: "Placeholder paragraph: add the story behind this photo here." },
-  { title: "Down the first boss", image: "img/photos/down-the-first-boss.png", text: "Placeholder paragraph: another memory from the server." },
-  { title: "Community builds", image: "img/photos/community-builds.png", text: ["Placeholder paragraph: who built it and what makes it special.", "A second paragraph can go here if you need one."] },
-  { title: "The first builds", image: "img/photos/the-first-builds.png", text: "Placeholder paragraph: add the story behind this photo here." },
-  { title: "Down the first boss", image: "img/photos/down-the-first-boss.png", text: "Placeholder paragraph: another memory from the server." },
-  { title: "Community builds", image: "img/photos/community-builds.png", text: ["Placeholder paragraph: who built it and what makes it special.", "A second paragraph can go here if you need one."] }
+  { title: "Market Market", image: "img/photos/1.webp", date: "10-21-26", text: "*Picture of Market Market from my base.*" },
+  { title: "Nimi 1v1", image: "img/photos/2.webp", date: "", text: "*Fighting the strongest player in the server.*" }
 ];
 
 // ---- The notebook: each spread = PHOTOS_PER_SPREAD rows across two ruled pages, with a page-turn between spreads ----
@@ -844,8 +701,8 @@ const photoSpreadCount = () => Math.ceil(PHOTOS.length / PHOTOS_PER_SPREAD);
 // The empty notebook (spread + Previous / Next buttons). showPhotoSpread() fills it.
 function renderPhotoBook() {
   if (!PHOTOS.length) return `<p class="empty">No photos yet.</p>`;
-  const total = photoSpreadCount();   // the "Page 1 of 14" label is a menu: pick a page to jump to it
-  const options = Array.from({ length: total }, (_, i) => `<option value="${i}">Page ${i + 1} of ${total}</option>`).join("");
+  const total = photoSpreadCount();   // the "Page 1" label is a menu: pick a page to jump to it
+  const options = Array.from({ length: total }, (_, i) => `<option value="${i}">Page ${i + 1}</option>`).join("");
   return `
   <div class="notebook">
     <div class="nb-spread" id="photo-spread" aria-live="polite"></div>
@@ -866,8 +723,11 @@ const photoBand = (g, order) => {
       <p class="nb-title"><span>${esc(p.title)}</span></p>
     </div>`;
 };
-// The paragraph(s) of one photo, written on the ruled lines.
-const textBand = (g, order) => `<div class="nb-band nb-text${order > 1 ? " nb-lower" : ""}" style="order:${order}">${toParas(PHOTOS[g].text)}</div>`;
+// The optional date and paragraph(s) of one photo, written on the ruled lines.
+const textBand = (g, order) => {
+  const p = PHOTOS[g];
+  return `<div class="nb-band nb-text${order > 1 ? " nb-lower" : ""}" style="order:${order}">${p.date ? `<time class="nb-date">${esc(p.date)}</time>` : ""}${toParas(p.text)}</div>`;
+};
 
 // Draws the open spread. dir: 1 = turned forward, -1 = turned back (plays the page-turn), 0 = first draw.
 function showPhotoSpread(dir = 0) {
@@ -927,33 +787,87 @@ function photoPopup(key) {
 //   title   : card heading                 teaser : one-sentence summary on the card and at the top of the pop-up
 //   image   : the card + pop-up banner picture. Leave it out to use the default img/<tab id>/<title>.png (see section 7)
 //   content : the pop-up body, written however you like: a list of lines where you choose paragraphs, "- " bullets, "1. " steps,
-//             "# " headings, **bold**, ==highlight==, *cursive*, and { image, caption } taped photos. See WRITING STYLE in section 7;
-//             the "Combat Skills" card below is a sample.
+//             "# " headings, **bold**, ==highlight==, *cursive*,
+//             { image, caption, text, textPosition: "below" | "above" } standard rectangle images (paragraph below or above), and
+//             { image, side: "left" | "right", caption, text } square images beside text (caption under the picture).
+//             The "Combat Skills" card below is a sample.
 //   topics  : OPTIONAL shortcut instead of content: just a bullet list
 // (Sample text: replace it with your real guides and patch notes.)
 const CARDS = {
   mechanics: [
-    { title: "Combat Skills", image: "img/guide/combat-skills.png", teaser: "Weapon skills, dodging and how to get the most out of every fight.",
-      content: [   // SAMPLE of the free-form style: you decide what is a paragraph, a list, bold, highlighted or cursive
-        "# How combat works",
-        "Every fight rewards **timing** over button-mashing. *Watch the telegraph, then strike.*",
-        { image: "img/guide/combat-dodging.png", caption: "Dodging an attack" },
-        "# The basics",
-        "- **Melee, ranged and magic** skills each have their own tree",
-        "- ==Dodging and blocking== both use stamina",
-        "- Combos and cooldowns reset when you are hit",
-        "# A good rhythm",
-        "1. Lock on to your target",
-        "2. Dodge the attack",
-        "3. Hit back while they recover"
-      ] },
-    { title: "Skill Trees", image: "img/guide/skill-trees.png", teaser: "Choose a path, spend your points and unlock new perks.",
-      topics: ["How skill points are earned", "Available paths", "Perks unlocked at each level"] },
-    { title: "Temperature", image: "img/guide/temperature.png", teaser: "Stay warm in the cold and cool in the heat to avoid taking damage.",
-      topics: ["Hot and cold biomes", "Gear and items that help", "Signs of overheating and freezing"] }
+    { title: "Thirst", image: "img/guide/thirst/hotbar.webp", teaser: "A new mechanic to maintain that is similar to hunger.",
+      content: [
+        "# What's Thirst?",
+        "Similar to hunger, the thirst bar gets depleted as you sprint, mine, and fight, requiring you to drink clean water to avoid **blurry vision** and eventually **death to dehydration**.",
+        { image: "img/guide/thirst/boil.webp", side: "left", caption: "Boiling water in a furnace",
+          text: "The most basic way of getting clean water is crafting **empty bottles** and filling it with water, then boiling it in a furnace." },
+        { image: "img/guide/thirst/trade.webp", caption: "Trade from Kelly in **Market Market**", textPosition: "above",
+          text: "Newcomers can buy water canteens at **Kelly's**, canteens store more water than glass bottles." },
+        { image: "img/guide/thirst/craft.webp", side: "right", caption: "Crafting a water canteen",
+          text: "Canteens can also be crafted combining **leather** and **iron**, after crafting fill it with water from any water source and ==boiling== it in a furnace." },
+      ] 
+    },
+    { title: "Combat System", image: "img/guide/combat/combat.webp", teaser: "A soulslike combat system using Epic Fight.",
+      content: [
+        "# Toggling Combat",
+        "Press [R] to switch to **combat mode**, it will switch from first person to third person perspective. Pressing [R] while in battle mode switches back to **mining mode**.",
+        { image: "img/guide/combat/passive.webp", side: "left", caption: "Parrying passive in Battleborn",
+          text: "Press [J] to open the **skill tree**, then navigate the categories in the left side and go to ==Battleborn== for **beginner level combat skills**." },
+        { image: "img/guide/combat/editor.webp", side: "right", caption: "Skill editor showing a list of passives", 
+          text: "Press [K] to open the **skill editor**, here you can check all the passives, dodges, guards, and other skills you currently own." },
+        { image: "img/guide/combat/mode.webp", caption: "Perspective in battle mode, holding guard", textPosition: "above",
+          text: "" },
+      ] 
+    },
+    { title: "Death", image: "img/guide/death/death.webp", teaser: "Information about soulport stone and corpses when a player dies.",
+      content: [
+        "",
+        { image: "img/guide/death/stone.webp", side: "right", caption: "Soulport Stone", textPosition: "above",
+          text: "When dying, you'll receive an item called the ==Soulport Stone==. Use this item to teleport back to where you've died." },
+        { image: "img/guide/death/body.webp", side: "left", caption: "My body where I died", 
+          text: "Items will be intact on death and corpses will **not** despawn until you've gotten back **all** your items from the corpse." },
+        { image: "img/guide/death/inv.webp", caption: "My items intact inside my corpse after dying", textPosition: "below",
+          text: "" },
+      ] 
+    },
+    { title: "XP Tomes", image: "img/guide/tome/tome.webp", teaser: "Book to store your EXP.",
+      content: [
+        "# How to use",
+        "==Sneak== while right clicking to store your EXP into the tome, ==right click== a filled tome to take EXP from it. A tome can store up to **30 Levels**.",
+        { image: "img/guide/tome/before.webp", caption: "My EXP before using the tome",
+          text: "" },
+        { image: "img/guide/tome/after.webp", caption: "My EXP stored in the tome", 
+          text: "" },
+      ] 
+    },
+    { title: "Temperature", image: "img/guide/temperature/temp.webp", teaser: "Gives players status effects when in certain places and conditions.",
+      content: [
+        "# When starting out..",
+        "==Avoid== **hot** and **cold** biomes because it will easily affect your body temperature. Here are multiple ways to ", 
+        "# How to prevent freezing/heatstroke",
+        "- Eat hot or cold foods",
+        "- Use campfires when cold, submerge in water when hot",
+        "- Apply ==coat upgrades== to armor pieces using a **sewing table**",
+        "- Wear **ring artifacts** that increase temperature resistance",
+        { image: "img/guide/temperature/trade.webp", caption: "Cheyanne from **Market Market** selling **thermal** coats",
+          text: "" },
+        { image: "img/guide/temperature/apply.webp", caption: "Applying **thermal resistance** on a chestplate using a **sewing table**",
+          text: "" },
+      ] 
+    },
+    { title: "Passive Skills", image: "img/guide/passives/passives.webp", teaser: "Passive system that provides perks and access to items.",
+      content: [
+        "# How to use",
+        "==Sneak== while right clicking to store your EXP into the tome, ==right click== a filled tome to take EXP from it. A tome can store up to **30 Levels**.",
+        { image: "img/guide/tome/before.webp", caption: "My EXP before using the tome",
+          text: "" },
+        { image: "img/guide/tome/after.webp", caption: "My EXP stored in the tome", 
+          text: "" },
+      ] 
+    }
   ],
   updates: [
-    { title: "Update 1.0", image: "img/updates/update-1-0.png", teaser: "The first release of the server.",
+    { title: "Update 1.0", image: "img/updates/update-1-0.png", teaser: "The beginning of this journey.",
       topics: ["Core bosses and mobs", "Spawn, market and NPCs", "Starting skills"] },
     { title: "Update 1.1", image: "img/updates/update-1-1.png", teaser: "New content and balance changes.",
       topics: ["New bosses", "Balance changes", "Bug fixes"] },
@@ -965,22 +879,22 @@ const CARDS = {
 const renderCard = (item, tabId, i) => `
   <button class="card" type="button" data-open="card" data-key="${esc(tabId)}:${i}" aria-haspopup="dialog">
     ${cardBanner(cardImg(item, tabId, item.title), item.title)}
-    <div class="card-body"><h3>${esc(item.title)}</h3><p>${esc(item.teaser)}</p></div>
+    <div class="card-body"><h3>${esc(item.title)}</h3><p>${rich(item.teaser)}</p></div>
   </button>`;
 
-// Pop-up for a Mechanics / Updates card: picture banner, summary, optional text+picture blocks, then the bullet list.
+// Pop-up for a Mechanics / Updates card: picture banner (skipped on Mechanics), summary, then the content or bullet list.
 function cardPopup(key) {
   const [tabId, i] = key.split(":");
   const item = (CARDS[tabId] || [])[Number(i)];
   if (!item) return "";
+  const banner = tabId === "mechanics" ? "" : cardBanner(cardImg(item, tabId, item.title), item.title, true);
   const topics = (item.topics || []).map((p) => `<li>${rich(p)}</li>`).join("");   // older, simple form: just a bullet list
   const body = item.content ? `<div class="rich">${richBlocks(item.content, "p")}</div>` : (topics ? `<h4>What's inside</h4><ul>${topics}</ul>` : "");
   return `
-    ${cardBanner(cardImg(item, tabId, item.title), item.title, true)}
+    ${banner}
     <div class="modal-text">
       <h3 id="modal-title">${esc(item.title)}</h3>
       <p>${rich(item.teaser)}</p>
-      ${(item.sections || []).map(mediaBlock).join("")}
       ${body}
     </div>`;
 }
@@ -995,26 +909,50 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 const $ = (id) => document.getElementById(id);
 const roman = (n) => ["", "I", "II", "III", "IV", "V"][n] || n;
 const slug = (s) => String(s ?? "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");   // "Update 1.0" -> "update-1-0"
-const toParas = (t) => (Array.isArray(t) ? t : [t]).filter(Boolean).map((p) => `<p>${esc(p)}</p>`).join("");   // one string or a list -> <p> tags
+const toParas = (t) => (Array.isArray(t) ? t : [t]).filter(Boolean).map((p) => `<p>${rich(p)}</p>`).join("");   // one string or a list -> <p> tags
 
 
 const rich = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/==(.+?)==/g, '<mark class="hl">$1</mark>').replace(/\*(.+?)\*/g, '<em class="cursive">$1</em>');
 
-// A taped photo with an optional title label, like the Photos tab (shows a placeholder until the picture file exists). Click it to enlarge.
-const pictureHtml = (p) => `
-  <figure class="pic">
-    <div class="photo"><button class="zoom" type="button" data-zoom="${esc(p.image)}" data-alt="${esc(p.caption || "")}" aria-label="Enlarge picture${p.caption ? ": " + esc(p.caption) : ""}" disabled><div class="shot-frame"><img src="${esc(p.image)}" alt="${esc(p.caption || "")}" onload="this.parentNode.classList.add('has-img'); this.closest('button').disabled = false" onerror="this.remove()"></div></button></div>
-    ${p.caption ? `<p class="pic-title"><span>${rich(p.caption)}</span></p>` : ""}
-  </figure>`;
+// Click-to-enlarge standard image box (shows a placeholder until the picture file exists).
+const picButton = (src, alt) => `
+  <button class="zoom" type="button"${src ? ` data-zoom="${esc(src)}"` : ""} data-alt="${esc(alt)}" aria-label="Enlarge picture${alt ? ": " + esc(alt) : ""}" disabled>
+    <span class="pic-frame">${src ? `<img src="${esc(src)}" alt="${esc(alt)}" onload="this.parentNode.classList.add('has-img'); this.closest('button').disabled = false" onerror="this.remove()">` : ""}</span>
+  </button>`;
 
-// Turns a list of lines (strings and { image, caption } pictures) into HTML. defaultKind: "p" = paragraphs (cards), "li" = bullets (boss notes).
+// Standard rectangle image (optional caption under it, optional text below/above via `textPosition: "below" | "above"`),
+// OR a square image beside text when `side` is "left" or "right" (caption also sits under the square picture). Click to enlarge.
+const pictureHtml = (p) => {
+  const alt = p.caption || p.title || "";
+  const body = (p.title ? `<h4>${rich(p.title)}</h4>` : "") + (p.text ? richBlocks(p.text, "p") : "");
+  if (p.side === "left" || p.side === "right") {
+    return `
+      <div class="pic-row${p.side === "right" ? " pic-row-right" : ""}">
+        <figure class="pic-row-media">
+          ${picButton(p.image, alt)}
+          ${p.caption ? `<figcaption class="pic-caption">${rich(p.caption)}</figcaption>` : ""}
+        </figure>
+        ${body ? `<div class="pic-row-text">${body}</div>` : ""}
+      </div>`;
+  }
+  const fig = `
+    <figure class="pic">
+      ${picButton(p.image, alt)}
+      ${p.caption ? `<figcaption class="pic-caption">${rich(p.caption)}</figcaption>` : ""}
+    </figure>`;
+  if (!body) return fig;
+  const textBlock = `<div class="pic-text">${body}</div>`;
+  return `<div class="pic-block">${p.textPosition === "above" ? textBlock + fig : fig + textBlock}</div>`;
+};
+
+// Turns a list of lines (strings, { image, caption } images, and { image, side, title, text } square-image rows) into HTML. defaultKind: "p" = paragraphs (cards), "li" = bullets (boss notes).
 function richBlocks(lines, defaultKind = "p") {
   const out = [];
   let list = null;
   const flush = () => { if (list) { out.push(`<${list.tag}>${list.items.map((x) => `<li>${x}</li>`).join("")}</${list.tag}>`); list = null; } };
   const item = (tag, html) => { if (!list || list.tag !== tag) { flush(); list = { tag, items: [] }; } list.items.push(html); };
   [].concat(lines || []).forEach((raw) => {
-    if (raw && typeof raw === "object") { flush(); if (raw.image) out.push(pictureHtml(raw)); return; }
+    if (raw && typeof raw === "object") { flush(); if (raw.image || raw.text || raw.title || raw.side) out.push(pictureHtml(raw)); return; }
     const t = String(raw);
     let m;
     if ((m = t.match(/^#\s+(.*)/))) { flush(); out.push(`<h4>${rich(m[1])}</h4>`); }
@@ -1042,31 +980,20 @@ const cardImg = (item, folder, name) => item.image || `img/${folder}/${slug(name
 // zoom = true (used inside pop-ups) makes the banner click-to-enlarge once its picture has loaded.
 const cardBanner = (src, alt, zoom = false) => `<div class="card-banner"><img src="${esc(src)}" alt="${esc(alt)}" onload="this.parentNode.classList.add('has-img')${zoom ? "; this.nextElementSibling.disabled = false" : ""}" onerror="this.remove()">${zoom ? `<button class="zoom-hit" type="button" data-zoom="${esc(src)}" data-alt="${esc(alt)}" aria-label="Enlarge picture: ${esc(alt)}" disabled></button>` : ""}</div>`;
 
-// TEXT WITH A PICTURE BESIDE IT (inside pop-ups). One block:
-//   { title: "Heading (optional)", text: "a paragraph, or a list of paragraphs", image: "img/...png" (optional), side: "left" (optional) }
-// The picture sits on the right unless side is "left". No `image`, or a missing file = the text uses the full width.
-const mediaBlock = (b) => {
-  if (!b || (!b.text && !b.title && !b.image)) return "";
-  const pic = b.image ? `<img class="media-pic" src="${esc(b.image)}" alt="${esc(b.title || "")}" onerror="this.parentNode.classList.add('no-pic'); this.remove()">` : "";
-  return `<div class="media${b.side === "left" ? " media-left" : ""}"><div class="media-text">${b.title ? `<h4>${esc(b.title)}</h4>` : ""}${toParas(b.text)}</div>${pic}</div>`;
-};
-
 const tablist = $("tablist"), main = $("main"), modal = $("modal");
 const modalWindow = modal.querySelector(".modal-window"), modalContent = $("modal-content");
 
 // POP-UP KINDS: a button with data-open="<kind>" data-key="<key>" opens the builder listed here. Each builder lives in its
 // category section above and returns HTML (or "" if the key is unknown). To add a kind: write xxxPopup(key) in your
-// category, then add one line to POPUPS. Picture kinds (WIDE_POPUPS) get the wide window.
+// category, then add one line to POPUPS.
 const POPUPS = { boss: bossPopup, image: bossImagePopup, structure: structurePopup, photo: photoPopup, card: cardPopup, tiers: tiersPopup };
-const WIDE_POPUPS = ["image"];     // boss picture: wide window with a title and an X
 const MEDIUM_POPUPS = ["boss"];    // boss full entry: a bit wider than normal so the loot table fits
-const BARE_POPUPS = ["photo"];     // Photos tab: only the zoomed picture, no window, title or X
+const BARE_POPUPS = ["photo", "image"]; // Photos & Boss pictures: only the zoomed picture, no window, title or X
 
 let lastFocus = null;
 function openModal(kind, key) {
   const html = POPUPS[kind]?.(key);
   if (!html) return;
-  modalWindow.classList.toggle("lightbox", WIDE_POPUPS.includes(kind));
   modalWindow.classList.toggle("medium", MEDIUM_POPUPS.includes(kind));
   modalWindow.classList.toggle("bare", BARE_POPUPS.includes(kind));
   modalContent.innerHTML = html;
@@ -1305,7 +1232,7 @@ main.addEventListener("input", (e) => {   // boss search box
   applyFilters();
 });
 
-main.addEventListener("change", (e) => {   // notebook: the "Page 1 of 14" menu jumps to the chosen page
+main.addEventListener("change", (e) => {   // notebook: the "Page 1" menu jumps to the chosen page
   if (e.target.id === "photo-jump") jumpPhotoPage(e.target.value);
 });
 main.addEventListener("keydown", (e) => {   // notebook: left / right arrow keys turn the page
