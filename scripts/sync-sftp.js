@@ -96,11 +96,24 @@ async function main() {
     }
 
     const outPath = path.resolve(__dirname, "..", "players.json");
+    const rankedPlayers = sortAndRankPlayers(players);
+
+    // Skip writing when nothing but the timestamp changed (avoids a commit + Vercel redeploy every run)
+    try {
+      const prev = JSON.parse(fs.readFileSync(outPath, "utf8"));
+      if (JSON.stringify(prev.players) === JSON.stringify(rankedPlayers)) {
+        console.log("No player changes; players.json left untouched.");
+        return;
+      }
+    } catch (_) {
+      /* no previous file */
+    }
+
     const output = {
       source: "pebblehost-sftp",
       updatedAt: new Date().toISOString(),
       liveSynced: players.filter((p) => p.hasLiveStats).length,
-      players: sortAndRankPlayers(players),
+      players: rankedPlayers,
     };
     fs.writeFileSync(outPath, JSON.stringify(output, null, 2) + "\n", "utf8");
     console.log(`Saved ${output.players.length} players to ${outPath}`);
