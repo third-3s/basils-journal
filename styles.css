@@ -71,6 +71,7 @@
 :root[data-theme="dark"] .player-portrait,
 :root[data-theme="dark"] .stat-pill,
 :root[data-theme="dark"] .skill-cell,
+:root[data-theme="dark"] .pwr-formula,
 :root[data-theme="dark"] .pwr-track { border-color: #74694f; }
 /* ==========================================================
    2. BASE: reset, page background, text defaults
@@ -326,24 +327,26 @@ nav { position: relative; z-index: 1; order: -1; }
 .player-item-text em { display: block; font-size: .82rem; font-weight: 600; color: var(--ink-soft); }
 .player-head-row { flex-wrap: wrap; align-items: flex-start; }
 .player-title { margin: .15rem 0 0; font-family: var(--font-script); font-size: .95rem; color: var(--amber-deep); }
-.rank-badge { flex: none; padding: .22rem .8rem; font-size: .84rem; font-weight: 700; letter-spacing: .03em; border: 1px solid var(--ink); border-radius: 999px; background: var(--paper-hi); color: var(--ink); }
-.role-tank { background: #d6e4ec; color: #1f3c4d; border-color: #7f9fb3; }
-.role-archmage { background: #efe0ff; color: #3b1366; border-color: #9b6ad6; }
-.role-mage { background: #e3d5f2; color: #402163; border-color: #9e82bf; }
-.role-spellsword { background: #ead9e8; color: #54224f; border-color: #b088ab; }
-.role-gunslinger { background: #f2dcc6; color: #5e310a; border-color: #c48c56; }
-.role-ranger { background: var(--moss-tint); color: var(--badge-fg); border-color: var(--badge-bd); }
-.role-berserker { background: #f2d2ce; color: #6b221b; border-color: #c28078; }
-.role-duelist { background: #f7e4b4; color: #5c3f05; border-color: #c9a24b; }
-.role-knight, .role-warrior, .role-vanguard { background: var(--tan); color: var(--ink); }
-.role-adventurer, .role-novice { background: var(--paper-hi); color: var(--ink-soft); }
-:root[data-theme="dark"] .role-tank { background: #293c47; color: #c7e0f0; border-color: #557285; }
-:root[data-theme="dark"] .role-archmage { background: #462a66; color: #ecd8ff; border-color: #8c63bd; }
-:root[data-theme="dark"] .role-mage { background: #3c2c4d; color: #dfccf5; border-color: #745b91; }
-:root[data-theme="dark"] .role-spellsword { background: #472e45; color: #edd0ea; border-color: #855e82; }
-:root[data-theme="dark"] .role-gunslinger { background: #4d3522; color: #f5d8bc; border-color: #916944; }
-:root[data-theme="dark"] .role-berserker { background: #4d2925; color: #f2c4be; border-color: #8f534c; }
-:root[data-theme="dark"] .role-duelist { background: #4d3e1e; color: #f5df9e; border-color: #8f7438; }
+.rank-badge { flex: none; display: inline-flex; align-items: center; gap: .38rem; padding: .15rem .45rem; font-family: var(--font-script); font-size: 1.02rem; font-weight: 700; letter-spacing: .04em; color: var(--role-fg, var(--ink)); background: none; border: 0; border-bottom: 2px solid var(--role-accent, var(--amber)); border-radius: 0; line-height: 1.25; }
+.rank-badge::before { content: "✦"; font-style: normal; font-size: .78em; color: var(--role-accent, var(--amber)); }
+.role-tank { --role-fg: #2b4c5e; --role-accent: #5c8aa3; }
+.role-archmage { --role-fg: #532682; --role-accent: #9b6ad6; }
+.role-mage { --role-fg: #5b3a80; --role-accent: #8f6db8; }
+.role-spellsword { --role-fg: #6b2f66; --role-accent: #a864a2; }
+.role-gunslinger { --role-fg: #7a4212; --role-accent: #c47a35; }
+.role-ranger { --role-fg: #3c542c; --role-accent: #6d8f52; }
+.role-berserker { --role-fg: #7d2920; --role-accent: #bd5348; }
+.role-duelist { --role-fg: #785308; --role-accent: #c9921e; }
+.role-knight, .role-warrior, .role-vanguard { --role-fg: var(--ink); --role-accent: var(--amber); }
+.role-adventurer, .role-novice { --role-fg: var(--ink-soft); --role-accent: var(--ink-soft); }
+:root[data-theme="dark"] .role-tank { --role-fg: #b8d8eb; --role-accent: #6da0bd; }
+:root[data-theme="dark"] .role-archmage { --role-fg: #e2c7ff; --role-accent: #ae7de8; }
+:root[data-theme="dark"] .role-mage { --role-fg: #d7bff0; --role-accent: #9c79c4; }
+:root[data-theme="dark"] .role-spellsword { --role-fg: #e6bfe3; --role-accent: #ba7bb5; }
+:root[data-theme="dark"] .role-gunslinger { --role-fg: #f0caa4; --role-accent: #d48c46; }
+:root[data-theme="dark"] .role-ranger { --role-fg: #c2dba8; --role-accent: #83a865; }
+:root[data-theme="dark"] .role-berserker { --role-fg: #f0b7b0; --role-accent: #d1685c; }
+:root[data-theme="dark"] .role-duelist { --role-fg: #f2d991; --role-accent: #d9a738; }
 
 .player-entry { padding-bottom: 1rem; }
 .player-stats-bar { flex-wrap: wrap; row-gap: .5rem; }
@@ -375,6 +378,13 @@ nav { position: relative; z-index: 1; order: -1; }
 .pwr-bar-row b { text-align: right; color: var(--amber-deep); }
 .pwr-track { height: 10px; overflow: hidden; background: var(--paper); border: 1px solid var(--ink-soft); border-radius: 999px; }
 .pwr-track i { display: block; height: 100%; background: linear-gradient(90deg, var(--honey), var(--amber)); border-radius: 999px; }
+.pwr-formula { margin-top: .7rem; padding: .45rem .7rem; font-size: .83rem; background: var(--paper); border: 1px dashed var(--ink-soft); border-radius: 6px; }
+.pwr-formula summary { cursor: pointer; font-weight: 700; color: var(--amber-deep); list-style: none; display: flex; align-items: center; justify-content: space-between; }
+.pwr-formula summary::-webkit-details-marker { display: none; }
+.pwr-formula summary::after { content: "▾"; font-size: .95rem; color: var(--ink-soft); transition: transform .2s; }
+.pwr-formula[open] summary::after { transform: rotate(180deg); }
+.pwr-formula ul { margin: .5rem 0 .15rem; padding-left: 1.15rem; line-height: 1.5; color: var(--slate); }
+.pwr-formula li { margin: .2rem 0; }
 .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: .4rem; margin-top: .4rem; }
 .skill-cell { display: flex; align-items: center; justify-content: space-between; padding: .28rem .55rem; font-size: .86rem; background: var(--paper); border: 1px solid var(--ink-soft); border-radius: 6px; }
 .skill-cell b { color: var(--amber-deep); }

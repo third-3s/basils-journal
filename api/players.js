@@ -138,7 +138,7 @@ module.exports = async function handler(req, res) {
     try {
       const live = await withTimeout(fetchLiveOverlay(basePlayers, trace), 18000, trace);
       if (live && live.players.length) {
-        res.setHeader("Cache-Control", "public, s-maxage=300, stale-while-revalidate=1800");
+        res.setHeader("Cache-Control", "public, s-maxage=60, stale-while-revalidate=300");
         return res.status(200).json(live);
       }
     } catch (err) {

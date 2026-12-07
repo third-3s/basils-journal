@@ -3110,11 +3110,17 @@ const PLAYER_SORTS = [
 
 const playerById = (uuid) => playerState.list.find((p) => p.uuid === uuid);
 const fmtNum = (n) => (n === null || n === undefined ? "—" : Number(n).toLocaleString("en-US"));
-const fmtRelativeTime = (iso) => {
+const fmtUpdatedAt = (iso) => {
   if (!iso) return "";
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return "";
-  return d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+  return d.toLocaleString("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+    hour: "numeric",
+    minute: "2-digit",
+  });
 };
 
 function visiblePlayers() {
@@ -3156,9 +3162,8 @@ function renderPlayerMeta() {
   if (!meta) return;
   if (playerState.loading && !playerState.loaded) { meta.textContent = "Loading player data…"; return; }
   if (playerState.error && !playerState.list.length) { meta.textContent = playerState.error; return; }
-  const srcLabel = playerState.source === "pebblehost-sftp" ? "Live · PebbleHost" : "Snapshot";
-  const when = fmtRelativeTime(playerState.updatedAt);
-  meta.textContent = `${playerState.list.length} players · ${srcLabel}${when ? ` (${when})` : ""}`;
+  const when = fmtUpdatedAt(playerState.updatedAt);
+  meta.textContent = when ? `Player Stats as of ${when}` : "Player Stats";
 }
 
 function renderPlayerList() {
@@ -3262,9 +3267,9 @@ function renderPlayerEntry(animate = false) {
           </div>
         </div>
         <div class="more-details player-details-col">
-          <h4>Top combat passives</h4>
+          <h4>Top Passive Skills</h4>
           <div class="stat-pills">${skillPills || '<span class="muted-note">None recorded.</span>'}</div>
-          <h4>Equipped armor</h4>
+          <h4>Equipped Armor</h4>
           ${armorList}
           <h4>Artifacts &amp; curios (${(p.artifacts || []).length})</h4>
           <div class="stat-pills">${artifactNames || '<span class="muted-note">None equipped.</span>'}${moreArtifacts}</div>
@@ -3361,20 +3366,29 @@ function playerPopup(uuid) {
   const p = playerById(uuid);
   if (!p) return "";
   const bd = p.breakdown || {};
+  const bn = p.breakdownNotes || {};
   const totalPwr = Math.max(p.power || 1, 1);
-  const bdRows = [
-    ["Passives", bd.passives || 0],
-    ["Combat Passives", bd.combatPassives || 0],
-    ["Vitality (HP)", bd.vitality || 0],
-    ["Armor & Enchants", bd.armor || 0],
-    ["Max Mana", bd.mana || 0],
-    ["Artifacts", bd.artifacts || 0],
-    ["Melee Damage", bd.melee || 0],
-    ["Magic Damage", bd.magic || 0],
-    ["Ranged Damage", bd.ranged || 0],
-  ].map(([label, val]) => {
+  const bdDefs = [
+    ["passives", "Passives", "Combat passive levels ×2 + Utility levels ×1 (excluding starting lv 1)"],
+    ["combatPassives", "Combat Passives", "Epic Fight skill tree nodes unlocked ×10"],
+    ["vitality", "Vitality (HP)", "Max Health ×4"],
+    ["armor", "Armor & Enchants", "Armor tier + enchant levels ×4 + reforge bonus + Armor points ×2.5"],
+    ["mana", "Max Mana", "(Max Mana − 100 base) ×0.45"],
+    ["artifacts", "Artifacts", "Equipped combat Curios/Artifacts ×22"],
+    ["melee", "Melee Damage", "Attack, Haste, Lifesteal, Stamina + Attack Damage, Crit, Lifesteal & melee weapon"],
+    ["magic", "Magic Damage", "Magic skill ×3.5 + Spell Power bonus ×250 + Magic Damage + inscribed/learned spells & magic curios"],
+    ["ranged", "Ranged Damage", "Archery ×5 + Gunsmith ×4 + Armor Pierce ×4 + Arrow Damage, Draw Speed & ranged weapon"],
+  ];
+  const bdRows = bdDefs.map(([key, label]) => {
+    const val = bd[key] || 0;
     const pct = Math.min(100, Math.round((val / totalPwr) * 100));
     return `<div class="pwr-bar-row"><span>${esc(label)}</span><div class="pwr-track"><i style="width:${pct}%"></i></div><b>+${fmtNum(val)}</b></div>`;
+  }).join("");
+
+  const formulaRows = bdDefs.map(([key, label, fallback]) => {
+    const val = bd[key] || 0;
+    const note = bn[key] || fallback;
+    return `<li><strong>${esc(label)} (+${fmtNum(val)}):</strong> ${esc(note)}</li>`;
   }).join("");
 
   const allSkills = Object.entries(p.skills || {})
@@ -3383,12 +3397,11 @@ function playerPopup(uuid) {
     .join("");
 
   const ef = p.equippedSkills || {};
-  const efIdentity = ef.identity || ef.special || "";
   const efLines = [
     ef.guard && `<li><strong>Guard:</strong> ${esc(ef.guard)}</li>`,
     ef.dodge && `<li><strong>Dodge:</strong> ${esc(ef.dodge)}</li>`,
     ef.mover && `<li><strong>Mover:</strong> ${esc(ef.mover)}</li>`,
-    efIdentity && `<li><strong>Identity:</strong> ${esc(efIdentity)}</li>`,
+    ef.identity && `<li><strong>Identity:</strong> ${esc(ef.identity)}</li>`,
     ef.passives?.length && `<li><strong>Passives:</strong> ${esc(ef.passives.join(", "))}</li>`,
   ].filter(Boolean).join("");
 
@@ -3407,10 +3420,14 @@ function playerPopup(uuid) {
     <div class="detail">
       <h4>Power breakdown</h4>
       <div class="pwr-bars">${bdRows}</div>
+      <details class="pwr-formula">
+        <summary>How power is calculated</summary>
+        <ul>${formulaRows}</ul>
+      </details>
       <h4>All passive skills (${fmtNum(p.totalPassives)} total)</h4>
       <div class="skills-grid">${allSkills}</div>
       ${efLines ? `<h4>Combat Skills</h4><ul>${efLines}</ul>` : ""}
-      <h4>Equipped armor</h4>
+      <h4>Equipped Armor</h4>
       ${armorRows}
       <h4>Artifacts &amp; curios</h4>
       ${artifactPills}
