@@ -1,5 +1,6 @@
 const SftpClient = require("ssh2-sftp-client");
 const fs = require("fs");
+const os = require("os");
 const path = require("path");
 const { parsePlayer, parseScoreboardDat, sortAndRankPlayers } = require("../lib/parse-players");
 
@@ -15,7 +16,16 @@ function cleanHostPort(rawHost, rawPort) {
   return { host, port };
 }
 
+// Pipelined fastGet to /tmp avoids ssh2-sftp-client's Buffer-mode stream stall on Node 20+
+async function downloadBuffer(sftp, remotePath, tmpFile) {
+  await sftp.fastGet(remotePath, tmpFile, { concurrency: 16, chunkSize: 32768 });
+  const buf = fs.readFileSync(tmpFile);
+  try { fs.unlinkSync(tmpFile); } catch (_) { /* ignore */ }
+  return buf;
+}
+
 async function fetchFromSftp(trace) {
+  const started = Date.now();
   const { host, port } = cleanHostPort(process.env.PEBBLE_SFTP_HOST, process.env.PEBBLE_SFTP_PORT);
   const username = (process.env.PEBBLE_SFTP_USER || "").trim();
   const password = process.env.PEBBLE_SFTP_PASSWORD || "";
@@ -26,6 +36,7 @@ async function fetchFromSftp(trace) {
     return null;
   }
 
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "bj-sftp-"));
   const sftp = new SftpClient();
   trace.stage = `connect(${host}:${port})`;
   await sftp.connect({
@@ -38,7 +49,6 @@ async function fetchFromSftp(trace) {
   });
 
   try {
-    // Strictly sequential SFTP calls (ssh2-sftp-client can deadlock on concurrent gets)
     trace.stage = `list(/${rawWorld}/playerdata)`;
     let worldDir = `/${rawWorld}`;
     let entries;
@@ -54,9 +64,13 @@ async function fetchFromSftp(trace) {
     const datFiles = entries.filter((f) => f.type !== "d" && /\.dat$/i.test(f.name));
 
     const userMap = {};
-    trace.stage = "get(usercache.json)";
+    trace.stage = "fastGet(usercache.json)";
     try {
-      const ucBuf = await sftp.get(worldDir.startsWith("/") ? "/usercache.json" : "usercache.json");
+      const ucBuf = await downloadBuffer(
+        sftp,
+        worldDir.startsWith("/") ? "/usercache.json" : "usercache.json",
+        path.join(tmpDir, "usercache.json")
+      );
       const list = JSON.parse(ucBuf.toString("utf8"));
       for (const entry of list || []) {
         if (entry?.uuid && entry?.name) {
@@ -68,9 +82,13 @@ async function fetchFromSftp(trace) {
     }
 
     let scoreboardMap = {};
-    trace.stage = `get(${worldDir}/data/scoreboard.dat)`;
+    trace.stage = `fastGet(${worldDir}/data/scoreboard.dat)`;
     try {
-      const sbBuf = await sftp.get(`${worldDir}/data/scoreboard.dat`);
+      const sbBuf = await downloadBuffer(
+        sftp,
+        `${worldDir}/data/scoreboard.dat`,
+        path.join(tmpDir, "scoreboard.dat")
+      );
       scoreboardMap = parseScoreboardDat(sbBuf);
     } catch (_) {
       /* scoreboard.dat optional */
@@ -79,10 +97,14 @@ async function fetchFromSftp(trace) {
     const players = [];
     for (let i = 0; i < datFiles.length; i++) {
       const file = datFiles[i];
-      trace.stage = `get(dat ${i + 1}/${datFiles.length})`;
+      trace.stage = `fastGet(dat ${i + 1}/${datFiles.length})`;
       const uuid = file.name.replace(/\.dat$/i, "").toLowerCase();
       try {
-        const datBuf = await sftp.get(`${pdDir}/${file.name}`);
+        const datBuf = await downloadBuffer(
+          sftp,
+          `${pdDir}/${file.name}`,
+          path.join(tmpDir, `${uuid}.dat`)
+        );
         players.push(
           parsePlayer(uuid, datBuf, {
             usercacheName: userMap[uuid] || "",
@@ -98,12 +120,14 @@ async function fetchFromSftp(trace) {
     return {
       source: "pebblehost-sftp",
       updatedAt: new Date().toISOString(),
+      elapsedMs: Date.now() - started,
       liveSynced: players.filter((p) => p.hasLiveStats).length,
       scoreboardPlayers: Object.keys(scoreboardMap),
       players: sortAndRankPlayers(players),
     };
   } finally {
     await sftp.end().catch(() => {});
+    try { fs.rmSync(tmpDir, { recursive: true, force: true }); } catch (_) { /* ignore */ }
   }
 }
 
