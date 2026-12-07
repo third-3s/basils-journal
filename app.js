@@ -3326,6 +3326,33 @@ function selectPlayer(uuid) {
   } else list?.querySelector('[aria-current="true"]')?.scrollIntoView({ block: "nearest", inline: "nearest" });
 }
 
+async function fetchJsonWithTimeout(url, ms = 12000) {
+  const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+  const timer = ctrl ? setTimeout(() => ctrl.abort(), ms) : null;
+  try {
+    const res = await fetch(url, ctrl ? { signal: ctrl.signal } : undefined);
+    if (!res.ok) return null;
+    const json = await res.json();
+    return Array.isArray(json?.players) && json.players.length ? json : null;
+  } catch (_) {
+    return null;
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
+}
+
+function applyPlayerData(data) {
+  playerState.list = data.players;
+  playerState.source = data.source || "snapshot";
+  playerState.updatedAt = data.updatedAt || "";
+  playerState.error = "";
+  if (!playerState.selected || !data.players.some((p) => p.uuid === playerState.selected)) {
+    playerState.selected = data.players[0]?.uuid || null;
+  }
+  shownPlayerId = null;
+  applyPlayerFilters();
+}
+
 async function loadPlayers() {
   if (playerState.loading) return;
   playerState.loading = true;
@@ -3333,34 +3360,24 @@ async function loadPlayers() {
   renderPlayerList();
   renderPlayerEntry();
 
-  let data = null;
-  for (const url of [PLAYERS_API, PLAYERS_FALLBACK]) {
-    try {
-      const res = await fetch(url);
-      if (!res.ok) continue;
-      const json = await res.json();
-      if (Array.isArray(json?.players) && json.players.length) {
-        data = json;
-        break;
-      }
-    } catch (_) {
-      /* try next source */
-    }
+  // 1. Render the local snapshot immediately so the tab opens with zero wait
+  const snap = await fetchJsonWithTimeout(PLAYERS_FALLBACK, 5000);
+  if (snap) {
+    playerState.loaded = true;
+    applyPlayerData(snap);
   }
 
+  // 2. Fetch live PebbleHost data in the background and swap it in when ready
+  const live = await fetchJsonWithTimeout(PLAYERS_API, 18000);
   playerState.loading = false;
   playerState.loaded = true;
-  if (data) {
-    playerState.list = data.players;
-    playerState.source = data.source || "snapshot";
-    playerState.updatedAt = data.updatedAt || "";
-    playerState.error = "";
-    if (!playerState.selected) playerState.selected = data.players[0]?.uuid || null;
-  } else {
+  if (live) {
+    applyPlayerData(live);
+  } else if (!snap) {
     playerState.error = "Unable to load player data.";
+    shownPlayerId = null;
+    applyPlayerFilters();
   }
-  shownPlayerId = null;
-  applyPlayerFilters();
 }
 
 function playerPopup(uuid) {
