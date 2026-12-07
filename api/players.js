@@ -15,97 +15,91 @@ function cleanHostPort(rawHost, rawPort) {
   return { host, port };
 }
 
-async function runPool(items, concurrency, worker) {
-  const results = [];
-  let i = 0;
-  const runners = Array.from({ length: Math.min(concurrency, items.length) }, async () => {
-    while (i < items.length) {
-      const idx = i++;
-      results[idx] = await worker(items[idx], idx);
-    }
-  });
-  await Promise.all(runners);
-  return results;
-}
-
-async function fetchFromSftp() {
+async function fetchFromSftp(trace) {
   const { host, port } = cleanHostPort(process.env.PEBBLE_SFTP_HOST, process.env.PEBBLE_SFTP_PORT);
   const username = (process.env.PEBBLE_SFTP_USER || "").trim();
   const password = process.env.PEBBLE_SFTP_PASSWORD || "";
   const rawWorld = (process.env.PEBBLE_WORLD_DIR || "world").trim().replace(/^\/+|\/+$/g, "");
 
-  if (!host || !username || !password) return null;
+  if (!host || !username || !password) {
+    trace.stage = "missing-env";
+    return null;
+  }
 
   const sftp = new SftpClient();
+  trace.stage = `connect(${host}:${port})`;
   await sftp.connect({
     host,
     port,
     username,
     password,
-    readyTimeout: 6000,
+    readyTimeout: 8000,
     retries: 0,
   });
 
   try {
+    // Strictly sequential SFTP calls (ssh2-sftp-client can deadlock on concurrent gets)
+    trace.stage = `list(/${rawWorld}/playerdata)`;
     let worldDir = `/${rawWorld}`;
     let entries;
     try {
       entries = await sftp.list(`${worldDir}/playerdata`);
     } catch (_) {
       worldDir = rawWorld;
+      trace.stage = `list(${worldDir}/playerdata)`;
       entries = await sftp.list(`${worldDir}/playerdata`);
     }
 
     const pdDir = `${worldDir}/playerdata`;
     const datFiles = entries.filter((f) => f.type !== "d" && /\.dat$/i.test(f.name));
 
-    // Fetch usercache.json and world/data/scoreboard.dat (from basils_stats datapack)
     const userMap = {};
-    let scoreboardMap = {};
-    const [ucRes, sbRes] = await Promise.allSettled([
-      sftp.get(worldDir.startsWith("/") ? "/usercache.json" : "usercache.json"),
-      sftp.get(`${worldDir}/data/scoreboard.dat`),
-    ]);
-
-    if (ucRes.status === "fulfilled") {
-      try {
-        const list = JSON.parse(ucRes.value.toString("utf8"));
-        for (const entry of list || []) {
-          if (entry?.uuid && entry?.name) {
-            userMap[String(entry.uuid).toLowerCase()] = entry.name;
-          }
+    trace.stage = "get(usercache.json)";
+    try {
+      const ucBuf = await sftp.get(worldDir.startsWith("/") ? "/usercache.json" : "usercache.json");
+      const list = JSON.parse(ucBuf.toString("utf8"));
+      for (const entry of list || []) {
+        if (entry?.uuid && entry?.name) {
+          userMap[String(entry.uuid).toLowerCase()] = entry.name;
         }
-      } catch (_) {
-        /* ignore malformed usercache */
       }
+    } catch (_) {
+      /* usercache.json optional */
     }
 
-    if (sbRes.status === "fulfilled") {
-      try {
-        scoreboardMap = parseScoreboardDat(sbRes.value);
-      } catch (_) {
-        /* ignore malformed scoreboard.dat */
-      }
+    let scoreboardMap = {};
+    trace.stage = `get(${worldDir}/data/scoreboard.dat)`;
+    try {
+      const sbBuf = await sftp.get(`${worldDir}/data/scoreboard.dat`);
+      scoreboardMap = parseScoreboardDat(sbBuf);
+    } catch (_) {
+      /* scoreboard.dat optional */
     }
 
-    const parsed = await runPool(datFiles, 4, async (file) => {
+    const players = [];
+    for (let i = 0; i < datFiles.length; i++) {
+      const file = datFiles[i];
+      trace.stage = `get(dat ${i + 1}/${datFiles.length})`;
       const uuid = file.name.replace(/\.dat$/i, "").toLowerCase();
       try {
         const datBuf = await sftp.get(`${pdDir}/${file.name}`);
-        return parsePlayer(uuid, datBuf, {
-          usercacheName: userMap[uuid] || "",
-          scoreboardMap,
-        });
+        players.push(
+          parsePlayer(uuid, datBuf, {
+            usercacheName: userMap[uuid] || "",
+            scoreboardMap,
+          })
+        );
       } catch (_) {
-        return null;
+        /* skip unreadable .dat */
       }
-    });
+    }
 
-    const players = parsed.filter(Boolean);
+    trace.stage = "done";
     return {
       source: "pebblehost-sftp",
       updatedAt: new Date().toISOString(),
       liveSynced: players.filter((p) => p.hasLiveStats).length,
+      scoreboardPlayers: Object.keys(scoreboardMap),
       players: sortAndRankPlayers(players),
     };
   } finally {
@@ -113,12 +107,12 @@ async function fetchFromSftp() {
   }
 }
 
-function withTimeout(promise, ms) {
+function withTimeout(promise, ms, trace) {
   let timer;
   return Promise.race([
     promise.finally(() => clearTimeout(timer)),
     new Promise((_, reject) => {
-      timer = setTimeout(() => reject(new Error(`SFTP timed out after ${ms}ms`)), ms);
+      timer = setTimeout(() => reject(new Error(`SFTP timed out after ${ms}ms at stage: ${trace.stage}`)), ms);
     }),
   ]);
 }
@@ -126,11 +120,12 @@ function withTimeout(promise, ms) {
 module.exports = async function handler(req, res) {
   res.setHeader("Content-Type", "application/json; charset=utf-8");
 
+  const trace = { stage: "init" };
   let sftpError = "";
   try {
-    const live = await withTimeout(fetchFromSftp(), 20000);
+    const live = await withTimeout(fetchFromSftp(trace), 22000, trace);
     if (live && live.players.length) {
-      res.setHeader("Cache-Control", "public, s-maxage=600, stale-while-revalidate=3600");
+      res.setHeader("Cache-Control", "public, s-maxage=300, stale-while-revalidate=1800");
       return res.status(200).json(live);
     }
   } catch (err) {
