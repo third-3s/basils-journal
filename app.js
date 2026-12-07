@@ -3108,6 +3108,44 @@ const PLAYER_SORTS = [
   { id: "mana", label: "Mana" },
 ];
 
+// All player Classes in priority order (first matching rule determines a player's Class)
+const PLAYER_CLASSES = [
+  { key: "novice", name: "Novice", rule: "Passives < 30", desc: "Early-game player still leveling core passives." },
+  { key: "archmage", name: "Archmage", rule: "Max Mana > 1,000, or Magic ≥ 35 with majority damage spells in Spell Books (≥ 3 spells)", desc: "Supreme spellcaster built around massive mana pools or offensive spellbooks." },
+  { key: "gunslinger", name: "Gunslinger", rule: "Gunsmith > 20", desc: "Firearms specialist with high armor-piercing Gunsmith mastery." },
+  { key: "tank", name: "Tank", rule: "Max HP ≥ 100, or Vigor ≥ 45 & Defense ≥ 45", desc: "Frontline juggernaut built to absorb punishing boss hits." },
+  { key: "ranger", name: "Ranger", rule: "Archery ≥ 40", desc: "Long-range marksman focused on bow and arrow damage." },
+  { key: "spellsword", name: "Spellsword", rule: "(Magic ≥ 45 & Attack ≥ 45), (Attack ≥ 40 & Magic ≥ 35), or Attack ≥ 40 with majority damage spells in Spell Books", desc: "Hybrid combatant blending melee strikes with offensive magic." },
+  { key: "mage", name: "Mage", rule: "Magic ≥ 45, or majority damage spells in Spell Books (≥ 3 spells)", desc: "Dedicated caster relying on spells and arcane power." },
+  { key: "berserker", name: "Berserker", rule: "Lifesteal ≥ 40 & Attack ≥ 40", desc: "Aggressive melee fighter sustaining through heavy lifesteal." },
+  { key: "duelist", name: "Duelist", rule: "Attack ≥ 40, Agility ≥ 40 & Haste ≥ 40", desc: "High-speed melee fighter focused on attack speed and mobility." },
+  { key: "knight", name: "Knight", rule: "Defense ≥ 40 & Attack ≥ 40", desc: "Balanced armored fighter pairing strong melee with high defense." },
+  { key: "warrior", name: "Warrior", rule: "Attack ≥ 40", desc: "Melee-focused combatant specializing in physical strikes." },
+  { key: "vanguard", name: "Vanguard", rule: "Vigor ≥ 30 & Defense ≥ 25", desc: "Durable bruiser investing in health and survivability." },
+  { key: "adventurer", name: "Adventurer", rule: "Default / balanced build", desc: "Well-rounded player without a single specialized stat threshold." },
+];
+
+function playerClassReason(p) {
+  if (p.classReason) return p.classReason;
+  const s = p.skills || {};
+  const key = p.roleKey || slug(p.role || "adventurer");
+  switch (key) {
+    case "novice": return `Passives ${p.totalPassives || 0} (< 30)`;
+    case "archmage": return `${fmtNum(p.maxMana)} Max Mana (> 1,000)`;
+    case "gunslinger": return `Gunsmith ${s.Gunsmith || 0} (> 20)`;
+    case "tank": return (p.maxHp || 0) >= 100 ? `${p.maxHp} Max HP (≥ 100)` : `Vigor ${s.Vigor || 0} & Defense ${s.Defense || 0}`;
+    case "ranger": return `Archery ${s.Archery || 0} (≥ 40)`;
+    case "spellsword": return `Attack ${s.Attack || 0} & Magic ${s.Magic || 0}`;
+    case "mage": return `Magic ${s.Magic || 0} (≥ 45)`;
+    case "berserker": return `Attack ${s.Attack || 0} & Lifesteal ${s.Lifesteal || 0} (≥ 40)`;
+    case "duelist": return `Attack ${s.Attack || 0}, Agility ${s.Agility || 0} & Haste ${s.Haste || 0}`;
+    case "knight": return `Attack ${s.Attack || 0} & Defense ${s.Defense || 0} (≥ 40)`;
+    case "warrior": return `Attack ${s.Attack || 0} (≥ 40)`;
+    case "vanguard": return `Vigor ${s.Vigor || 0} & Defense ${s.Defense || 0}`;
+    default: return "Balanced all-rounder build";
+  }
+}
+
 const playerById = (uuid) => playerState.list.find((p) => p.uuid === uuid);
 const fmtNum = (n) => (n === null || n === undefined ? "—" : Number(n).toLocaleString("en-US"));
 const fmtUpdatedAt = (iso) => {
@@ -3239,8 +3277,9 @@ function renderPlayerEntry(animate = false) {
 
   const portraitSrc = playerImg(p);
   const modelSrc = p.body || `https://mc-heads.net/body/${encodeURIComponent(p.uuid)}/right`;
-  const roleName = p.role || "Adventurer";
-  const roleKey = p.roleKey || slug(roleName);
+  const className = p.role || "Adventurer";
+  const classKey = p.roleKey || slug(className);
+  const classReason = playerClassReason(p);
 
   el.innerHTML = `
     <div class="boss-entry player-entry">
@@ -3249,7 +3288,12 @@ function renderPlayerEntry(animate = false) {
           <h3>${esc(p.name)}</h3>
           ${p.displayedTitle ? `<p class="player-title">${esc(p.displayedTitle)}</p>` : ""}
         </div>
-        <span class="rank-badge role-${esc(roleKey)}">${esc(roleName)}</span>
+        <div class="player-class-wrap">
+          <button class="rank-badge class-btn role-${esc(classKey)}" type="button" data-open="classes" data-key="${esc(p.uuid)}" aria-haspopup="dialog" title="View all classes &amp; requirements">
+            <span>${esc(className)}</span><span class="class-q" aria-hidden="true">?</span>
+          </button>
+          <span class="class-reason">${esc(classReason)}</span>
+        </div>
       </div>
       <div class="boss-stats player-stats-bar">
         <div><b>${fmtNum(p.power)}</b><small>Power</small></div>
@@ -3376,7 +3420,7 @@ function playerPopup(uuid) {
     ["mana", "Max Mana", "(Max Mana − 100 base) ×0.45"],
     ["artifacts", "Artifacts", "Equipped combat Curios/Artifacts ×22"],
     ["melee", "Melee Damage", "Attack, Haste, Lifesteal, Stamina + Attack Damage, Crit, Lifesteal & melee weapon"],
-    ["magic", "Magic Damage", "Magic skill ×3.5 + Spell Power bonus ×250 + Magic Damage + inscribed/learned spells & magic curios"],
+    ["magic", "Magic Damage", "Magic skill ×3.5 + Spell Power bonus ×250 + Spell Book damage spells (levels ×10) + utility spells & magic curios"],
     ["ranged", "Ranged Damage", "Archery ×5 + Gunsmith ×4 + Armor Pierce ×4 + Arrow Damage, Draw Speed & ranged weapon"],
   ];
   const bdRows = bdDefs.map(([key, label]) => {
@@ -3431,6 +3475,38 @@ function playerPopup(uuid) {
       ${armorRows}
       <h4>Artifacts &amp; curios</h4>
       ${artifactPills}
+    </div>`;
+}
+
+function classesPopup(uuid) {
+  const p = playerById(uuid);
+  const activeKey = p ? (p.roleKey || slug(p.role || "adventurer")) : "";
+  const activeName = p ? (p.role || "Adventurer") : "";
+  const reason = p ? playerClassReason(p) : "";
+  const sb = p?.spellbooks;
+  const sbLine = sb && sb.totalSpells > 0
+    ? ` · Spell Books: ${sb.damageSpells}/${sb.totalSpells} damage spells`
+    : "";
+
+  const rows = PLAYER_CLASSES.map((c) => {
+    const isCurrent = c.key === activeKey;
+    return `
+      <li class="class-row${isCurrent ? " is-current-class" : ""}">
+        <div class="class-row-head">
+          <span class="rank-badge role-${esc(c.key)}">${esc(c.name)}</span>
+          ${isCurrent ? `<span class="class-current-tag">Current Class</span>` : ""}
+        </div>
+        <p class="class-row-rule"><strong>Requirement:</strong> ${esc(c.rule)}</p>
+        <p class="class-row-desc">${esc(c.desc)}</p>
+      </li>`;
+  }).join("");
+
+  return `
+    <div class="m-head"><h3 id="modal-title">Player Classes</h3></div>
+    <div class="detail">
+      ${p ? `<p class="class-summary"><strong>${esc(p.name)}</strong> is a <strong>${esc(activeName)}</strong> — ${esc(reason)}${esc(sbLine)}.</p>` : ""}
+      <p class="class-intro">Classes are assigned in priority order based on each player's stats, passive skills, and inscribed Spell Book spells.</p>
+      <ul class="class-list">${rows}</ul>
     </div>`;
 }
 
@@ -3902,7 +3978,7 @@ const modalWindow = modal.querySelector(".modal-window"), modalContent = $("moda
 // POP-UP KINDS: a button with data-open="<kind>" data-key="<key>" opens the builder listed here. Each builder lives in its
 // category section above and returns HTML (or "" if the key is unknown). To add a kind: write xxxPopup(key) in your
 // category, then add one line to POPUPS.
-const POPUPS = { boss: bossPopup, image: bossImagePopup, player: playerPopup, structure: structurePopup, photo: photoPopup, card: cardPopup, tiers: tiersPopup };
+const POPUPS = { boss: bossPopup, image: bossImagePopup, player: playerPopup, classes: classesPopup, structure: structurePopup, photo: photoPopup, card: cardPopup, tiers: tiersPopup };
 const MEDIUM_POPUPS = ["boss", "player"];    // boss & player full entries: a bit wider than normal so tables fit
 const BARE_POPUPS = ["photo", "image"]; // Photos & Boss pictures: only the zoomed picture, no window, title or X
 

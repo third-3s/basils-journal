@@ -252,7 +252,8 @@
           "name": "Whoopee Cushion"
         }
       ],
-      "position": 1
+      "position": 1,
+      "classReason": "Attack 50 & Magic 40"
     },
     {
       "uuid": "e26298cd-6311-419d-869e-7e1c35de9b4d",
@@ -464,7 +465,8 @@
           "name": "Paraglider Iron"
         }
       ],
-      "position": 2
+      "position": 2,
+      "classReason": "Attack 50 & Magic 50"
     },
     {
       "uuid": "1c383886-c873-4fbc-b586-eb846f9c19e2",
@@ -665,7 +667,8 @@
           "name": "Paraglider Iron"
         }
       ],
-      "position": 3
+      "position": 3,
+      "classReason": "168 Max HP (≥ 100)"
     },
     {
       "uuid": "f71328ae-7cc6-430e-8875-ef2a43c7b62f",
@@ -873,7 +876,8 @@
           "name": "Nether Eye"
         }
       ],
-      "position": 4
+      "position": 4,
+      "classReason": "Attack 50 & Lifesteal 50 (≥ 40)"
     },
     {
       "uuid": "cabea03c-1a80-4e8f-b7bb-e9176ad9f331",
@@ -933,7 +937,8 @@
       },
       "armor": [],
       "artifacts": [],
-      "position": 5
+      "position": 5,
+      "classReason": "Attack 50, Agility 50 & Haste 50 (≥ 40)"
     },
     {
       "uuid": "f8e47680-ac54-4f3a-a8a1-092beacd917c",
@@ -1067,7 +1072,8 @@
           "name": "Paraglider Diamond"
         }
       ],
-      "position": 6
+      "position": 6,
+      "classReason": "Gunsmith 32 (> 20)"
     },
     {
       "uuid": "1d5161f6-1f09-4ed1-a958-6e08d8518e12",
@@ -1127,7 +1133,8 @@
       },
       "armor": [],
       "artifacts": [],
-      "position": 7
+      "position": 7,
+      "classReason": "Attack 50 & Magic 50"
     },
     {
       "uuid": "b60fb99a-e68b-442e-a51a-1f9eaf41062e",
@@ -1198,7 +1205,8 @@
           "name": "Blade Shoes"
         }
       ],
-      "position": 8
+      "position": 8,
+      "classReason": "Archery 50 (≥ 40)"
     },
     {
       "uuid": "474b6470-d5ea-442c-87f2-e402cf8da025",
@@ -1258,7 +1266,8 @@
       },
       "armor": [],
       "artifacts": [],
-      "position": 9
+      "position": 9,
+      "classReason": "Magic 50 (≥ 45)"
     },
     {
       "uuid": "553ded17-2b55-48c4-9bd5-de3d13b34869",
@@ -1358,7 +1367,8 @@
           "name": "Iron Backpack"
         }
       ],
-      "position": 10
+      "position": 10,
+      "classReason": "Balanced all-rounder build"
     },
     {
       "uuid": "282c2bca-e15b-49f0-8f83-a538b9a64ff9",
@@ -1424,7 +1434,8 @@
           "name": "Netherite Backpack"
         }
       ],
-      "position": 11
+      "position": 11,
+      "classReason": "Magic 50 (≥ 45)"
     },
     {
       "uuid": "6300612b-9181-44c1-b8b5-a31f14de3368",
@@ -1482,7 +1493,8 @@
       },
       "armor": [],
       "artifacts": [],
-      "position": 12
+      "position": 12,
+      "classReason": "Passives 6 (< 30)"
     }
   ]
 }

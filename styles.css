@@ -72,6 +72,7 @@
 :root[data-theme="dark"] .stat-pill,
 :root[data-theme="dark"] .skill-cell,
 :root[data-theme="dark"] .pwr-formula,
+:root[data-theme="dark"] .class-row,
 :root[data-theme="dark"] .pwr-track { border-color: #74694f; }
 /* ==========================================================
    2. BASE: reset, page background, text defaults
@@ -348,6 +349,11 @@ nav { position: relative; z-index: 1; order: -1; }
 :root[data-theme="dark"] .role-berserker { --role-fg: #f0b7b0; --role-accent: #d1685c; }
 :root[data-theme="dark"] .role-duelist { --role-fg: #f2d991; --role-accent: #d9a738; }
 
+.player-class-wrap { display: flex; flex-direction: column; align-items: flex-end; gap: .18rem; text-align: right; }
+.class-btn { cursor: pointer; transition: opacity .15s, transform .15s; }
+@media (hover: hover) { .class-btn:hover { opacity: .82; transform: translateY(-1px); } }
+.class-q { display: inline-grid; place-items: center; width: 1.15rem; height: 1.15rem; margin-left: .15rem; font-family: var(--font-body); font-size: .7rem; font-weight: 700; font-style: normal; color: var(--ink-soft); border: 1px solid var(--ink-soft); border-radius: 50%; }
+.class-reason { font-size: .76rem; color: var(--ink-soft); line-height: 1.25; max-width: 22ch; }
 .player-entry { padding-bottom: 1rem; }
 .player-stats-bar { flex-wrap: wrap; row-gap: .5rem; }
 .player-stats-bar div { flex: 1 1 82px; }
@@ -388,6 +394,17 @@ nav { position: relative; z-index: 1; order: -1; }
 .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: .4rem; margin-top: .4rem; }
 .skill-cell { display: flex; align-items: center; justify-content: space-between; padding: .28rem .55rem; font-size: .86rem; background: var(--paper); border: 1px solid var(--ink-soft); border-radius: 6px; }
 .skill-cell b { color: var(--amber-deep); }
+
+/* Classes modal */
+.class-summary { margin: 0 0 .5rem; padding: .6rem .8rem; font-size: .92rem; background: var(--paper); border-left: 3px solid var(--amber); border-radius: 4px; }
+.class-intro { margin: 0 0 .85rem; font-size: .88rem; color: var(--ink-soft); }
+.class-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .55rem; }
+.class-row { padding: .65rem .85rem; background: var(--paper); border: 1px solid var(--ink-soft); border-radius: 8px; }
+.class-row.is-current-class { background: linear-gradient(135deg, var(--banner-top), var(--paper-hi)); border: 2px solid var(--amber); box-shadow: 0 2px 6px rgba(138, 90, 6, .18); }
+.class-row-head { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-bottom: .3rem; }
+.class-current-tag { padding: .1rem .5rem; font-size: .72rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--on-honey); background: var(--honey); border-radius: 4px; }
+.class-row-rule { margin: .15rem 0; font-size: .86rem; color: var(--slate); }
+.class-row-desc { margin: .15rem 0 0; font-size: .83rem; color: var(--ink-soft); }
 
 /* ==========================================================
    8. CARD TABS: Structures, Mechanics, Updates
