@@ -3104,22 +3104,12 @@ const PLAYER_SORTS = [
   { id: "power", label: "Power" },
   { id: "passives", label: "Passives" },
   { id: "hp", label: "Max HP" },
-  { id: "playtime", label: "Playtime" },
+  { id: "armor", label: "Armor" },
+  { id: "mana", label: "Mana" },
 ];
 
 const playerById = (uuid) => playerState.list.find((p) => p.uuid === uuid);
 const fmtNum = (n) => (n === null || n === undefined ? "—" : Number(n).toLocaleString("en-US"));
-const fmtDuration = (sec) => {
-  if (sec === null || sec === undefined) return "—";
-  const s = Math.max(0, Math.floor(sec));
-  const days = Math.floor(s / 86400);
-  const hrs = Math.floor((s % 86400) / 3600);
-  const mins = Math.floor((s % 3600) / 60);
-  if (days > 0) return `${days}d ${hrs}h`;
-  if (hrs > 0) return `${hrs}h ${mins}m`;
-  return `${mins}m`;
-};
-const fmtDistance = (km) => (km === null || km === undefined ? "—" : `${Number(km).toLocaleString("en-US", { maximumFractionDigits: 1 })} km`);
 const fmtRelativeTime = (iso) => {
   if (!iso) return "";
   const d = new Date(iso);
@@ -3132,7 +3122,8 @@ function visiblePlayers() {
     switch (playerState.sort) {
       case "passives": return p.totalPassives || 0;
       case "hp": return p.maxHp || 0;
-      case "playtime": return p.stats?.playTimeSeconds ?? -1;
+      case "armor": return p.armorPoints || 0;
+      case "mana": return p.maxMana || 0;
       default: return p.power || 0;
     }
   };
@@ -3187,7 +3178,8 @@ function renderPlayerList() {
     switch (playerState.sort) {
       case "passives": return `Passives ${fmtNum(p.totalPassives)} · ${role}`;
       case "hp": return `${fmtNum(p.maxHp)} HP · ${role}`;
-      case "playtime": return `${fmtDuration(p.stats?.playTimeSeconds)} · ${role}`;
+      case "armor": return `${fmtNum(p.armorPoints ?? 0)} Armor · ${role}`;
+      case "mana": return `${fmtNum(p.maxMana ?? 100)} Mana · ${role}`;
       default: return `${role} · ${fmtNum(p.power)} PWR`;
     }
   };
@@ -3224,7 +3216,7 @@ function renderPlayerEntry(animate = false) {
   shownPlayerId = p.uuid;
   el.classList.remove("turning");
 
-  const combatSkillOrder = ["Attack", "Defense", "Vigor", "Lifesteal", "Agility", "Magic", "Stamina", "Dexterity", "Archery", "Luck"];
+  const combatSkillOrder = ["Attack", "Defense", "Vigor", "Lifesteal", "Agility", "Magic", "Gunsmith", "Stamina", "Haste", "Archery", "Luck"];
   const topSkills = combatSkillOrder
     .filter((k) => p.skills && p.skills[k] !== undefined)
     .sort((a, b) => (p.skills[b] || 0) - (p.skills[a] || 0))
@@ -3241,6 +3233,7 @@ function renderPlayerEntry(animate = false) {
   const moreArtifacts = (p.artifacts || []).length > 6 ? `<span class="stat-pill stat-pill-more">+${p.artifacts.length - 6} more</span>` : "";
 
   const portraitSrc = playerImg(p);
+  const modelSrc = p.body || `https://mc-heads.net/body/${encodeURIComponent(p.uuid)}/right`;
   const roleName = p.role || "Adventurer";
   const roleKey = p.roleKey || slug(roleName);
 
@@ -3253,17 +3246,19 @@ function renderPlayerEntry(animate = false) {
         </div>
         <span class="rank-badge role-${esc(roleKey)}">${esc(roleName)}</span>
       </div>
-      <div class="boss-stats">
-        <div><b>${fmtNum(p.power)}</b><small>Power Score</small></div>
+      <div class="boss-stats player-stats-bar">
+        <div><b>${fmtNum(p.power)}</b><small>Power</small></div>
         <div><b>${fmtNum(p.maxHp)} HP</b><small>Max Health</small></div>
         <div><b>${fmtNum(p.armorPoints ?? 0)}</b><small>Armor</small></div>
+        <div><b>${fmtNum(p.maxMana ?? 100)}</b><small>Max Mana</small></div>
         <div><b>${fmtNum(p.totalPassives)}</b><small>Passives</small></div>
       </div>
       <div class="boss-body player-body">
         <div class="boss-left player-left">
           <div class="player-portrait">
-            <img src="${esc(portraitSrc)}" alt="${esc(p.name)}" loading="lazy" onload="this.parentNode.classList.add('has-img')" onerror="this.remove()">
-            <span class="portrait-placeholder">${esc(portraitSrc)}</span>
+            <img src="${esc(portraitSrc)}" alt="${esc(p.name)}" loading="lazy"
+              onload="this.parentNode.classList.add('has-img')"
+              onerror="if(!this.dataset.fb){this.dataset.fb='1';this.classList.add('is-model-fallback');this.src='${esc(modelSrc)}';}else if(this.dataset.fb==='1'){this.dataset.fb='2';this.src='${esc(p.avatar)}';}else{this.remove();}">
           </div>
         </div>
         <div class="more-details player-details-col">
@@ -3276,7 +3271,6 @@ function renderPlayerEntry(animate = false) {
           <button class="btn" type="button" data-open="player" data-key="${esc(p.uuid)}" aria-haspopup="dialog">More details</button>
         </div>
       </div>
-      <span class="page-no">#${p.position}</span>
     </div>`;
   el.scrollTop = 0;
   if (animate) { void el.offsetWidth; el.classList.add("turning"); }
@@ -3370,8 +3364,10 @@ function playerPopup(uuid) {
   const totalPwr = Math.max(p.power || 1, 1);
   const bdRows = [
     ["Passives", bd.passives || 0],
+    ["Combat Passives", bd.combatPassives || 0],
     ["Vitality (HP)", bd.vitality || 0],
     ["Armor & Enchants", bd.armor || 0],
+    ["Max Mana", bd.mana || 0],
     ["Artifacts", bd.artifacts || 0],
     ["Melee Damage", bd.melee || 0],
     ["Magic Damage", bd.magic || 0],
@@ -3403,26 +3399,6 @@ function playerPopup(uuid) {
     ? `<div class="stat-pills">${p.artifacts.map((a) => `<span class="stat-pill"><b>${esc(a.slot)}:</b> ${esc(a.name)}</span>`).join("")}</div>`
     : `<p>No artifacts equipped.</p>`;
 
-  const st = p.stats || {};
-  const mcStatsRows = [
-    ["Time Played", fmtDuration(st.playTimeSeconds)],
-    ["Time Since Last Death", fmtDuration(st.timeSinceDeathSeconds)],
-    ["Distance Travelled", fmtDistance(st.distanceTotalKm)],
-    ["Distance Walked", fmtDistance(st.distanceWalkedKm)],
-    ["Distance Sprinted", fmtDistance(st.distanceSprintedKm)],
-    ["Distance Flown", fmtDistance(st.distanceFlownKm)],
-    ["Distance Swam", fmtDistance(st.distanceSwamKm)],
-    ["Jumps", fmtNum(st.jumps)],
-    ["Mob Kills", fmtNum(st.mobKills)],
-    ["Player Kills", fmtNum(st.playerKills)],
-    ["Deaths", fmtNum(st.deaths)],
-    ["Damage Dealt", fmtNum(st.damageDealt)],
-    ["Damage Taken", fmtNum(st.damageTaken)],
-    ["Damage Blocked", fmtNum(st.damageBlocked)],
-    ["Animals Bred", fmtNum(st.animalsBred)],
-    ["Traded with Villagers", fmtNum(st.tradedWithVillager)],
-  ].map(([label, val]) => `<div class="mc-stat-row"><span>${esc(label)}</span><b>${esc(val)}</b></div>`).join("");
-
   return `
     <div class="m-head">
       <h3 id="modal-title">${esc(p.name)} — ${esc(p.role || "Adventurer")} (${fmtNum(p.power)} PWR)</h3>
@@ -3437,8 +3413,6 @@ function playerPopup(uuid) {
       ${armorRows}
       <h4>Artifacts &amp; curios</h4>
       ${artifactPills}
-      <h4>Statistics</h4>
-      <div class="mc-stats-grid">${mcStatsRows}</div>
     </div>`;
 }
 

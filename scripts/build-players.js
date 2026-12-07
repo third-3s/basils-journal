@@ -4,7 +4,6 @@ const { parsePlayer, sortAndRankPlayers } = require("../lib/parse-players");
 
 const rootDir = path.resolve(__dirname, "..");
 const pdDir = path.join(rootDir, "playerdata");
-const statsDir = path.join(rootDir, "stats");
 const usercachePath = path.join(rootDir, "usercache.json");
 const outPath = path.join(rootDir, "players.json");
 
@@ -33,19 +32,9 @@ const players = [];
 for (const file of datFiles) {
   const uuid = file.replace(/\.dat$/i, "").toLowerCase();
   const datBuf = fs.readFileSync(path.join(pdDir, file));
-  let statsObj = null;
-  const statFile = path.join(statsDir, `${uuid}.json`);
-  if (fs.existsSync(statFile)) {
-    try {
-      statsObj = JSON.parse(fs.readFileSync(statFile, "utf8"));
-    } catch (_) {
-      /* skip malformed stat file */
-    }
-  }
   players.push(
     parsePlayer(uuid, datBuf, {
       usercacheName: userMap[uuid] || "",
-      statsObj,
     })
   );
 }
@@ -60,6 +49,6 @@ fs.writeFileSync(outPath, JSON.stringify(output, null, 2) + "\n", "utf8");
 console.log(`Generated ${outPath} with ${output.players.length} players:`);
 for (const p of output.players) {
   console.log(
-    `  #${p.position} [${p.role.padEnd(10)}] ${p.name.padEnd(12)} Power: ${String(p.power).padStart(4)} | HP: ${String(p.maxHp).padStart(3)} | Armor: ${String(p.armorPoints).padStart(2)} | Passives: ${String(p.totalPassives).padStart(3)}`
+    `  #${p.position} [${p.role.padEnd(10)}] ${p.name.padEnd(12)} Power: ${String(p.power).padStart(4)} | HP: ${String(p.maxHp).padStart(3)} | Armor: ${String(p.armorPoints).padStart(3)} | Mana: ${String(p.maxMana).padStart(4)} | Passives: ${String(p.totalPassives).padStart(3)}`
   );
 }

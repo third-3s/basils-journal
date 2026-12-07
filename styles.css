@@ -71,7 +71,6 @@
 :root[data-theme="dark"] .player-portrait,
 :root[data-theme="dark"] .stat-pill,
 :root[data-theme="dark"] .skill-cell,
-:root[data-theme="dark"] .mc-stat-row,
 :root[data-theme="dark"] .pwr-track { border-color: #74694f; }
 /* ==========================================================
    2. BASE: reset, page background, text defaults
@@ -329,27 +328,33 @@ nav { position: relative; z-index: 1; order: -1; }
 .player-title { margin: .15rem 0 0; font-family: var(--font-script); font-size: .95rem; color: var(--amber-deep); }
 .rank-badge { flex: none; padding: .22rem .8rem; font-size: .84rem; font-weight: 700; letter-spacing: .03em; border: 1px solid var(--ink); border-radius: 999px; background: var(--paper-hi); color: var(--ink); }
 .role-tank { background: #d6e4ec; color: #1f3c4d; border-color: #7f9fb3; }
+.role-archmage { background: #efe0ff; color: #3b1366; border-color: #9b6ad6; }
 .role-mage { background: #e3d5f2; color: #402163; border-color: #9e82bf; }
 .role-spellsword { background: #ead9e8; color: #54224f; border-color: #b088ab; }
+.role-gunslinger { background: #f2dcc6; color: #5e310a; border-color: #c48c56; }
 .role-ranger { background: var(--moss-tint); color: var(--badge-fg); border-color: var(--badge-bd); }
 .role-berserker { background: #f2d2ce; color: #6b221b; border-color: #c28078; }
 .role-duelist { background: #f7e4b4; color: #5c3f05; border-color: #c9a24b; }
 .role-knight, .role-warrior, .role-vanguard { background: var(--tan); color: var(--ink); }
 .role-adventurer, .role-novice { background: var(--paper-hi); color: var(--ink-soft); }
 :root[data-theme="dark"] .role-tank { background: #293c47; color: #c7e0f0; border-color: #557285; }
+:root[data-theme="dark"] .role-archmage { background: #462a66; color: #ecd8ff; border-color: #8c63bd; }
 :root[data-theme="dark"] .role-mage { background: #3c2c4d; color: #dfccf5; border-color: #745b91; }
 :root[data-theme="dark"] .role-spellsword { background: #472e45; color: #edd0ea; border-color: #855e82; }
+:root[data-theme="dark"] .role-gunslinger { background: #4d3522; color: #f5d8bc; border-color: #916944; }
 :root[data-theme="dark"] .role-berserker { background: #4d2925; color: #f2c4be; border-color: #8f534c; }
 :root[data-theme="dark"] .role-duelist { background: #4d3e1e; color: #f5df9e; border-color: #8f7438; }
 
-/* Tall portrait frame (no tape, no gradient) */
+.player-entry { padding-bottom: 1rem; }
+.player-stats-bar { flex-wrap: wrap; row-gap: .5rem; }
+.player-stats-bar div { flex: 1 1 82px; }
+
+/* Tall portrait frame (no tape, no gradient); falls back cleanly to 3D MC player model */
 .player-body { align-items: stretch; }
 .player-left { display: flex; flex-direction: column; }
-.player-portrait { position: relative; display: grid; place-items: center; width: 100%; aspect-ratio: 2 / 3; min-height: 360px; overflow: hidden; background: var(--paper-hi); border: 1px dashed var(--ink-soft); border-radius: 8px; }
-.player-portrait.has-img { border: 0; background: transparent; }
+.player-portrait { position: relative; display: grid; place-items: center; width: 100%; aspect-ratio: 2 / 3; min-height: 360px; overflow: hidden; background: transparent; border-radius: 8px; }
 .player-portrait img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center top; border-radius: 8px; }
-.portrait-placeholder { padding: 1rem; text-align: center; font-family: var(--font-script); font-size: .85rem; color: var(--ink-soft); word-break: break-all; }
-.player-portrait.has-img .portrait-placeholder { display: none; }
+.player-portrait img.is-model-fallback { position: static; width: auto; height: 100%; max-height: 340px; object-fit: contain; image-rendering: pixelated; filter: drop-shadow(0 6px 10px rgba(75, 58, 40, .25)); }
 
 .player-details-col { line-height: 1.55; }
 .player-details-col h4 { margin: 0 0 .35rem; line-height: var(--rule); }
@@ -373,9 +378,6 @@ nav { position: relative; z-index: 1; order: -1; }
 .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: .4rem; margin-top: .4rem; }
 .skill-cell { display: flex; align-items: center; justify-content: space-between; padding: .28rem .55rem; font-size: .86rem; background: var(--paper); border: 1px solid var(--ink-soft); border-radius: 6px; }
 .skill-cell b { color: var(--amber-deep); }
-.mc-stats-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: .4rem; margin-top: .4rem; }
-.mc-stat-row { display: flex; align-items: center; justify-content: space-between; gap: .6rem; padding: .3rem .6rem; font-size: .86rem; background: var(--paper); border: 1px solid var(--ink-soft); border-radius: 6px; }
-.mc-stat-row b { color: var(--amber-deep); white-space: nowrap; }
 
 /* ==========================================================
    8. CARD TABS: Structures, Mechanics, Updates

@@ -47,7 +47,6 @@ async function fetchFromSftp() {
   });
 
   try {
-    // Support either "/world" or "world" depending on SFTP chroot
     let worldDir = `/${rawWorld}`;
     let entries;
     try {
@@ -58,7 +57,6 @@ async function fetchFromSftp() {
     }
 
     const pdDir = `${worldDir}/playerdata`;
-    const statsDir = `${worldDir}/stats`;
     const datFiles = entries.filter((f) => f.type !== "d" && /\.dat$/i.test(f.name));
 
     const userMap = {};
@@ -74,39 +72,12 @@ async function fetchFromSftp() {
       /* usercache.json optional */
     }
 
-    // Case-insensitive lookup for stats/<uuid>.json
-    const statsMap = new Map();
-    try {
-      const stEntries = await sftp.list(statsDir);
-      for (const f of stEntries || []) {
-        if (f.type !== "d" && /\.json$/i.test(f.name)) {
-          statsMap.set(f.name.toLowerCase(), f.name);
-        }
-      }
-    } catch (_) {
-      /* stats folder optional */
-    }
-
-    // Concurrency 3 with sequential dat -> stat per worker keeps OpenSSH sessions stable
-    let statsLoaded = 0;
-    const parsed = await runPool(datFiles, 3, async (file) => {
+    const parsed = await runPool(datFiles, 4, async (file) => {
       const uuid = file.name.replace(/\.dat$/i, "").toLowerCase();
       try {
         const datBuf = await sftp.get(`${pdDir}/${file.name}`);
-        let statsObj = null;
-        const statName = statsMap.get(`${uuid}.json`);
-        if (statName) {
-          try {
-            const stBuf = await sftp.get(`${statsDir}/${statName}`);
-            statsObj = JSON.parse(stBuf.toString("utf8"));
-            if (statsObj?.stats) statsLoaded++;
-          } catch (_) {
-            /* ignore single malformed stat file */
-          }
-        }
         return parsePlayer(uuid, datBuf, {
           usercacheName: userMap[uuid] || "",
-          statsObj,
         });
       } catch (_) {
         return null;
@@ -117,7 +88,6 @@ async function fetchFromSftp() {
     return {
       source: "pebblehost-sftp",
       updatedAt: new Date().toISOString(),
-      statsLoaded,
       players: sortAndRankPlayers(players),
     };
   } finally {
