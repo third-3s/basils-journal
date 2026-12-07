@@ -1,0 +1,46 @@
+name: Sync Playerdata from PebbleHost
+
+on:
+  schedule:
+    # Runs every 30 minutes to sync full playerdata/*.dat (gear, passives, new players) + scoreboard.dat
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install dependencies
+        run: npm install --omit=dev
+
+      - name: Sync playerdata & scoreboard from PebbleHost SFTP
+        env:
+          PEBBLE_SFTP_HOST: ${{ secrets.PEBBLE_SFTP_HOST }}
+          PEBBLE_SFTP_PORT: ${{ secrets.PEBBLE_SFTP_PORT }}
+          PEBBLE_SFTP_USER: ${{ secrets.PEBBLE_SFTP_USER }}
+          PEBBLE_SFTP_PASSWORD: ${{ secrets.PEBBLE_SFTP_PASSWORD }}
+          PEBBLE_WORLD_DIR: ${{ secrets.PEBBLE_WORLD_DIR }}
+        run: node scripts/sync-sftp.js
+
+      - name: Commit updated players.json if changed
+        run: |
+          if git diff --quiet players.json; then
+            echo "No player changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add players.json
+          git commit -m "chore: sync players.json from PebbleHost"
+          git push
