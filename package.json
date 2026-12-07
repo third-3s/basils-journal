@@ -1,0 +1,11 @@
+{
+  "name": "basils-journal",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build:players": "node scripts/build-players.js"
+  },
+  "dependencies": {
+    "ssh2-sftp-client": "^11.0.0"
+  }
+}

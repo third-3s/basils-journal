@@ -66,7 +66,12 @@
 :root[data-theme="dark"] .shot-frame,
 :root[data-theme="dark"] .lb-img,
 :root[data-theme="dark"] .search input,
-:root[data-theme="dark"] .npc { border-color: #74694f; }
+:root[data-theme="dark"] .npc,
+:root[data-theme="dark"] .update-card,
+:root[data-theme="dark"] .notable-stats,
+:root[data-theme="dark"] .stat-pill,
+:root[data-theme="dark"] .skill-cell,
+:root[data-theme="dark"] .pwr-track { border-color: #74694f; }
 /* ==========================================================
    2. BASE: reset, page background, text defaults
    ========================================================== */
@@ -310,6 +315,57 @@ nav { position: relative; z-index: 1; order: -1; }
 .more-details .loot-row { gap: 0 .6rem; margin: 0 0 var(--rule); }     /* loot icons: whole ruled lines tall, so the content after them stays on the lines */
 .more-details .chip { min-height: calc(var(--rule) * 3); }
 
+/* ---- Players tab (reuses the Boss browser open-book spread) ---- */
+.player-item { gap: .6rem; }
+.player-pos { flex: none; min-width: 1.7rem; text-align: center; font-family: var(--font-script); font-size: .95rem; font-weight: 700; color: var(--ink-soft); }
+.player-head { position: relative; width: 46px; height: 46px; background: var(--tan); }
+.player-head img { position: relative; z-index: 1; image-rendering: pixelated; }
+.avatar-fallback { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--font-display); font-size: 1.2rem; font-weight: 700; color: var(--ink); }
+.player-item-text { min-width: 0; }
+.player-item-text b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.player-item-text em { display: block; font-size: .82rem; font-weight: 600; color: var(--ink-soft); }
+.player-head-row { flex-wrap: wrap; align-items: flex-start; }
+.player-title { margin: .15rem 0 0; font-family: var(--font-script); font-size: .95rem; color: var(--amber-deep); }
+.rank-badge { flex: none; padding: .22rem .75rem; font-size: .84rem; font-weight: 700; letter-spacing: .03em; border: 1px solid var(--ink); border-radius: 999px; background: var(--paper-hi); color: var(--ink); }
+.rank-s { background: linear-gradient(135deg, #f9d976, #e6a128); color: #3a2604; border-color: #9b6a08; }
+.rank-a { background: var(--moss-tint); color: var(--badge-fg); border-color: var(--badge-bd); }
+.rank-b { background: #d6e4ec; color: #244052; border-color: #88a8bd; }
+.rank-c { background: var(--tan); color: var(--ink); }
+.rank-d { background: var(--paper-hi); color: var(--ink-soft); }
+:root[data-theme="dark"] .rank-b { background: #2d404d; color: #c7e0f0; border-color: #557285; }
+.player-portrait-frame .player-art { aspect-ratio: 4 / 3; display: grid; place-items: center; padding: .75rem; background: radial-gradient(circle at 50% 35%, var(--banner-top), var(--tan) 85%); }
+.player-portrait-frame .player-art img { width: auto; height: 100%; max-height: 210px; object-fit: contain; image-rendering: pixelated; filter: drop-shadow(0 6px 10px rgba(75, 58, 40, .28)); }
+.player-portrait-frame .player-art img.is-head-fallback { width: 112px; height: 112px; border-radius: 8px; }
+.notable-stats { margin-top: 1.15rem; padding: .75rem .9rem; background: var(--paper-hi); border: 1px dashed var(--ink-soft); border-radius: 8px; }
+.notable-stats h4 { margin: 0 0 .55rem; font-size: .98rem; color: var(--amber-deep); }
+.notable-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .45rem .8rem; margin: 0; }
+.notable-grid > div { display: flex; flex-direction: column; padding: .2rem 0; border-bottom: 1px dotted var(--tan); }
+.notable-grid dt { font-size: .72rem; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-soft); }
+.notable-grid dd { margin: 0; font-size: 1rem; font-weight: 700; color: var(--slate); }
+.stats-hint { margin: .65rem 0 0; font-family: var(--font-script); font-size: .82rem; line-height: 1.45; color: var(--ink-soft); }
+.player-details-col { line-height: 1.55; }
+.player-details-col h4 { margin: 0 0 .35rem; line-height: var(--rule); }
+.player-details-col h4:not(:first-child) { margin-top: .75rem; }
+.player-details-col .btn { margin-top: .85rem; }
+.stat-pills { display: flex; flex-wrap: wrap; gap: .38rem; margin-bottom: .5rem; }
+.stat-pill { display: inline-flex; align-items: center; gap: .3rem; padding: .15rem .55rem; font-size: .82rem; line-height: 1.35; background: var(--paper-hi); border: 1px solid var(--ink-soft); border-radius: 6px; color: var(--slate); }
+.stat-pill b { color: var(--amber-deep); }
+.stat-pill-more { font-style: italic; color: var(--ink-soft); border-style: dashed; }
+.player-gear-list { margin: 0 0 .5rem; padding-left: 1.1rem; }
+.player-gear-list li { margin: .2rem 0; line-height: 1.45; font-size: .92rem; }
+.gear-tag { display: inline-block; padding: 0 .4rem; font-size: .74rem; font-weight: 700; background: var(--moss-tint); color: var(--badge-fg); border: 1px solid var(--badge-bd); border-radius: 999px; }
+.muted-note { margin: 0 0 .4rem; font-size: .9rem; color: var(--ink-soft); font-style: italic; }
+
+/* Player detail modal */
+.pwr-bars { display: flex; flex-direction: column; gap: .45rem; margin-top: .4rem; }
+.pwr-bar-row { display: grid; grid-template-columns: 125px minmax(0, 1fr) 54px; align-items: center; gap: .6rem; font-size: .88rem; }
+.pwr-bar-row b { text-align: right; color: var(--amber-deep); }
+.pwr-track { height: 10px; overflow: hidden; background: var(--paper); border: 1px solid var(--ink-soft); border-radius: 999px; }
+.pwr-track i { display: block; height: 100%; background: linear-gradient(90deg, var(--honey), var(--amber)); border-radius: 999px; }
+.skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: .4rem; margin-top: .4rem; }
+.skill-cell { display: flex; align-items: center; justify-content: space-between; padding: .28rem .55rem; font-size: .86rem; background: var(--paper); border: 1px solid var(--ink-soft); border-radius: 6px; }
+.skill-cell b { color: var(--amber-deep); }
+
 /* ==========================================================
    8. CARD TABS: Structures, Mechanics, Updates
    ========================================================== */
@@ -325,6 +381,26 @@ nav { position: relative; z-index: 1; order: -1; }
 .card-body { flex: 1; padding: 1rem 1.1rem 1.2rem; }
 .card-body h3 { font-size: 1.1rem; margin-bottom: .35rem; }
 .card-body p { color: var(--ink-soft); font-size: .95rem; }
+
+/* Updates tab: text-only inline expandable cards (no picture, no modal window) */
+.updates-list { display: flex; flex-direction: column; gap: .9rem; max-width: 760px; margin: 0 auto; }
+.update-card { background: var(--paper); border: 1px solid var(--ink); border-radius: 10px; box-shadow: 0 1px 0 rgba(75, 58, 40, .2); transition: background .2s; }
+.update-card summary { display: flex; align-items: center; gap: .8rem; padding: 1rem 1.2rem; cursor: pointer; list-style: none; }
+.update-card summary::-webkit-details-marker { display: none; }
+.update-card summary::after { content: "▾"; flex: none; margin-left: auto; font-size: 1.1rem; color: var(--ink-soft); transition: transform .2s; }
+.update-card[open] summary::after { transform: rotate(180deg); }
+.update-head { flex: 1; min-width: 0; }
+.update-head h3 { font-size: 1.2rem; margin: 0; }
+.update-head p { margin: .25rem 0 0; color: var(--ink-soft); font-size: .95rem; }
+.update-body { padding: .2rem 1.2rem 1.25rem; border-top: 1px dashed var(--ink-soft); animation: fade .25s ease; }
+.update-body > :first-child { margin-top: .85rem; }
+.update-body h4 { margin: 1rem 0 .3rem; font-size: 1.05rem; color: var(--amber-deep); }
+.update-body ul { word-break: break-word; }
+.update-body del { color: var(--ink-soft); }
+.update-body a:not(.btn) { color: var(--amber-deep); font-weight: 600; text-underline-offset: 2px; }
+.update-dls { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .45rem; }
+.update-dl { display: inline-flex; align-items: center; text-decoration: none; }
+.update-dl-note { display: inline-block; padding: .35rem .85rem; font-weight: 600; color: var(--amber-deep); background: var(--paper-hi); border: 1px dashed var(--amber); border-radius: 8px; }
 
 /* ==========================================================
    9. PHOTOS TAB
