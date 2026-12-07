@@ -3426,9 +3426,9 @@ function playerPopup(uuid) {
     ["vitality", "Vitality (HP)", "Max Health ×4"],
     ["armor", "Armor & Enchants", "Armor tier + enchant levels ×4 + reforge bonus + Armor points ×2.5"],
     ["mana", "Max Mana", "(Max Mana − 100 base) ×0.45"],
-    ["artifacts", "Artifacts", "Survival & support Curios scaled by their buffs + self-buff spells (cosmetics = 0; offensive artifacts count in Melee/Magic)"],
+    ["artifacts", "Artifacts", "Survival & support Curios scaled by their buffs + buff/debuff spells (cosmetics = 0; offensive artifacts count in Melee/Magic)"],
     ["melee", "Melee Damage", "Attack, Haste, Lifesteal, Stamina + Attack Damage, Crit, melee artifacts & single strongest melee weapon"],
-    ["magic", "Magic Damage", "Spell Book damage spells (levels ×10) + Spell Power & magic artifacts scaled by offensive spell ratio + best magic gear"],
+    ["magic", "Magic Damage", "Mob-damaging spells in Spell Books (levels ×10) + Spell Power, staves & magic artifacts scaled by damage-spell ratio (buffs/debuffs = 0 Magic Dmg)"],
     ["ranged", "Ranged Damage", "Archery ×5 + Gunsmith ×4 + Armor Pierce ×4 + Arrow Damage, Draw Speed & single strongest ranged weapon"],
   ];
   const bdRows = bdDefs.map(([key, label]) => {
