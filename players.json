@@ -1,62 +1,55 @@
 {
   "source": "snapshot",
-  "updatedAt": "2026-12-07T06:55:43.514Z",
+  "updatedAt": "2026-12-07T08:27:18.915Z",
   "players": [
     {
-      "uuid": "cabea03c-1a80-4e8f-b7bb-e9176ad9f331",
-      "name": "Vergil",
-      "mcName": "Vergil",
-      "avatar": "https://mc-heads.net/avatar/cabea03c-1a80-4e8f-b7bb-e9176ad9f331/128",
-      "body": "https://mc-heads.net/body/cabea03c-1a80-4e8f-b7bb-e9176ad9f331/right",
-      "displayedTitle": "❧ Knaves slayer ❧",
-      "titles": [
-        "✦ Tyr's Academy ✦",
-        "☀ Sunwalker ☀",
-        "❧ Knaves ❧",
-        "❧ Knaves slayer ❧"
-      ],
-      "power": 3068,
-      "rank": "S",
-      "rankLabel": "Apex",
+      "uuid": "1c383886-c873-4fbc-b586-eb846f9c19e2",
+      "name": "tebots",
+      "mcName": "tebots",
+      "avatar": "https://mc-heads.net/avatar/1c383886-c873-4fbc-b586-eb846f9c19e2/128",
+      "displayedTitle": "☀ Sunwalker Royal Guard ☀",
+      "power": 2319,
+      "role": "Tank",
+      "roleKey": "tank",
       "breakdown": {
-        "passives": 818,
-        "epicSkills": 888,
-        "vitality": 328,
-        "armor": 600,
-        "artifacts": 374,
-        "bosses": 60
+        "passives": 528,
+        "vitality": 672,
+        "armor": 400,
+        "artifacts": 286,
+        "melee": 323,
+        "magic": 96,
+        "ranged": 14
       },
-      "maxHp": 82,
+      "maxHp": 168,
+      "armorPoints": 24,
       "permHearts": 9,
       "attackDamage": 5,
       "maxMana": 100,
       "stamina": 15,
-      "totalPassives": 286,
+      "totalPassives": 272,
       "skills": {
         "Mining": 8,
         "Gathering": 10,
         "Attack": 50,
-        "Defense": 35,
+        "Defense": 50,
         "Building": 1,
         "Farming": 1,
-        "Agility": 50,
-        "Magic": 1,
-        "Lifesteal": 16,
-        "Stamina": 30,
+        "Agility": 20,
+        "Magic": 25,
+        "Lifesteal": 29,
+        "Stamina": 20,
         "Luck": 1,
-        "Vigor": 32,
+        "Vigor": 50,
         "Archery": 1,
-        "Dexterity": 50
+        "Dexterity": 20
       },
-      "epicNodesUnlocked": 74,
-      "epicNodesTotal": 146,
       "equippedSkills": {
         "guard": "Parry",
-        "dodge": "Dodge",
+        "dodge": "Precise Roll",
         "mover": "Phantom Ascent",
-        "special": "Judgementcutend",
+        "special": "",
         "passives": [
-          "Mindset",
+          "Meditation",
           "Heart Shield",
           "Indestructible"
         ]
@@ -64,103 +57,79 @@
       "armor": [
         {
           "slot": "Helmet",
-          "id": "efn:ruinfighter_helmet",
-          "name": "Ruinfighter Helmet",
-          "reforge": "Masterful",
+          "id": "armoroftheages:holy_armor_head",
+          "name": "Holy Armor Head",
+          "reforge": "",
           "enchants": [
             {
               "name": "Protection",
               "lvl": 4
             },
             {
-              "name": "Aqua Affinity",
-              "lvl": 1
-            },
-            {
               "name": "Thorns",
-              "lvl": 4
-            },
-            {
-              "name": "Respiration",
               "lvl": 3
             }
           ],
-          "score": 153
+          "score": 103
         },
         {
           "slot": "Chestplate",
-          "id": "efn:ruinfighter_chestplate",
-          "name": "Ruinfighter Chestplate",
-          "reforge": "Masterful",
+          "id": "armoroftheages:holy_armor_chest",
+          "name": "Holy Armor Chest",
+          "reforge": "",
           "enchants": [
+            {
+              "name": "Thorns",
+              "lvl": 3
+            },
             {
               "name": "Protection",
               "lvl": 4
-            },
-            {
-              "name": "Thorns",
-              "lvl": 4
             }
           ],
-          "score": 137
+          "score": 103
         },
         {
           "slot": "Leggings",
-          "id": "efn:ruinfighter_leggings",
-          "name": "Ruinfighter Leggings",
-          "reforge": "Masterful",
+          "id": "armoroftheages:holy_armor_legs",
+          "name": "Holy Armor Legs",
+          "reforge": "",
           "enchants": [
             {
-              "name": "Protection",
-              "lvl": 4
-            },
-            {
-              "name": "Swift Sneak",
+              "name": "Thorns",
               "lvl": 3
             },
             {
-              "name": "Thorns",
+              "name": "Protection",
               "lvl": 4
             }
           ],
-          "score": 149
+          "score": 103
         },
         {
           "slot": "Boots",
-          "id": "efn:ruinfighter_boots",
-          "name": "Ruinfighter Boots",
-          "reforge": "Masterful",
+          "id": "armoroftheages:holy_armor_feet",
+          "name": "Holy Armor Feet",
+          "reforge": "",
           "enchants": [
             {
               "name": "Protection",
               "lvl": 4
-            },
-            {
-              "name": "Speed Boost",
-              "lvl": 3
-            },
-            {
-              "name": "Thorns",
-              "lvl": 4
-            },
-            {
-              "name": "Depth Strider",
-              "lvl": 3
             }
           ],
-          "score": 161
+          "score": 91
         }
       ],
       "artifacts": [
         {
           "slot": "Curio",
-          "id": "beachparty:crocs",
-          "name": "Crocs"
+          "id": "nameless_trinkets:fractured_nullstone",
+          "name": "Fractured Nullstone"
         },
         {
           "slot": "Head",
-          "id": "nameless_trinkets:rage_mind",
-          "name": "Rage Mind"
+          "id": "nameless_trinkets:ghast_eye",
+          "name": "Ghast Eye"
         },
         {
           "slot": "Necklace",
@@ -168,14 +137,9 @@
           "name": "Cross Necklace"
         },
         {
-          "slot": "Body",
-          "id": "legendarysurvivaloverhaul:sponge",
-          "name": "Sponge"
-        },
-        {
-          "slot": "Bracelet",
-          "id": "nameless_trinkets:fractured_nullstone",
-          "name": "Fractured Nullstone"
+          "slot": "Back",
+          "id": "sophisticatedbackpacks:netherite_backpack",
+          "name": "Netherite Backpack"
         },
         {
           "slot": "Hands",
@@ -189,18 +153,8 @@
         },
         {
           "slot": "Ring",
-          "id": "irons_spellbooks:betrayer_signet",
-          "name": "Betrayer Signet"
-        },
-        {
-          "slot": "Ring",
           "id": "legendarysurvivaloverhaul:thermal_resistance_ring",
           "name": "Thermal Resistance Ring"
-        },
-        {
-          "slot": "Waist",
-          "id": "cataclysm:belt_of_beginner",
-          "name": "Belt Of Beginner"
         },
         {
           "slot": "Belt",
@@ -208,19 +162,14 @@
           "name": "Crystal Heart"
         },
         {
-          "slot": "Talisman",
-          "id": "cataclysm:unbreakable_skull",
-          "name": "Unbreakable Skull"
-        },
-        {
-          "slot": "Talisman",
-          "id": "cataclysm:unbreakable_skull",
-          "name": "Unbreakable Skull"
-        },
-        {
           "slot": "Feet",
-          "id": "artifacts:bunny_hoppers",
-          "name": "Bunny Hoppers"
+          "id": "artifacts:steadfast_spikes",
+          "name": "Steadfast Spikes"
+        },
+        {
+          "slot": "Charm",
+          "id": "uniqueaccessories:sun_stone",
+          "name": "Sun Stone"
         },
         {
           "slot": "Charm",
@@ -233,288 +182,68 @@
           "name": "Still Beating Heart"
         },
         {
-          "slot": "Charm",
-          "id": "uniqueaccessories:devils_eyeball",
-          "name": "Devils Eyeball"
+          "slot": "Endeye",
+          "id": "endrem:cryptic_eye",
+          "name": "Cryptic Eye"
+        },
+        {
+          "slot": "Spellbook",
+          "id": "irons_spellbooks:villager_spell_book",
+          "name": "Villager Spell Book"
         },
         {
           "slot": "Glider",
-          "id": "vc_gliders:paraglider_netherite",
-          "name": "Paraglider Netherite"
+          "id": "vc_gliders:paraglider_iron",
+          "name": "Paraglider Iron"
         }
       ],
       "stats": {
         "hasWorldStats": false,
-        "playerKills": null,
-        "playTimeHours": null,
         "playTimeSeconds": null,
-        "distanceKm": null,
-        "bossesKilled": 4,
-        "bossBreakdown": [
-          {
-            "name": "Twisted Warden",
-            "count": 4
-          }
-        ],
+        "timeSinceDeathSeconds": null,
+        "timeSinceRestSeconds": null,
+        "distanceTotalKm": null,
+        "distanceWalkedKm": null,
+        "distanceSprintedKm": null,
+        "distanceFlownKm": null,
+        "distanceSwamKm": null,
+        "jumps": null,
         "mobKills": null,
-        "deaths": 134,
-        "lastDeathCause": "Vergil was slain by Chaos Spawner (Recalled XXVII)"
+        "playerKills": null,
+        "damageDealt": null,
+        "damageTaken": null,
+        "damageBlocked": null,
+        "animalsBred": null,
+        "tradedWithVillager": null,
+        "deaths": 77
       },
       "position": 1
-    },
-    {
-      "uuid": "f71328ae-7cc6-430e-8875-ef2a43c7b62f",
-      "name": "Nimi",
-      "mcName": "Nimi",
-      "avatar": "https://mc-heads.net/avatar/f71328ae-7cc6-430e-8875-ef2a43c7b62f/128",
-      "body": "https://mc-heads.net/body/f71328ae-7cc6-430e-8875-ef2a43c7b62f/right",
-      "displayedTitle": "✦ Tyr's Academy ✦",
-      "titles": [
-        "✦ Tyr's Academy ✦",
-        "☀ Sunwalker ☀",
-        "❧ Knaves ❧",
-        "❧ Knaves Gravedigger ❧",
-        "❧ Knave's Gravedigger ❧"
-      ],
-      "power": 2749,
-      "rank": "S",
-      "rankLabel": "Apex",
-      "breakdown": {
-        "passives": 759,
-        "epicSkills": 912,
-        "vitality": 240,
-        "armor": 442,
-        "artifacts": 396,
-        "bosses": 0
-      },
-      "maxHp": 60,
-      "permHearts": 9,
-      "attackDamage": 5,
-      "maxMana": 100,
-      "stamina": 15,
-      "totalPassives": 273,
-      "skills": {
-        "Mining": 8,
-        "Gathering": 20,
-        "Attack": 50,
-        "Defense": 30,
-        "Building": 1,
-        "Farming": 1,
-        "Agility": 50,
-        "Magic": 1,
-        "Lifesteal": 50,
-        "Stamina": 20,
-        "Luck": 1,
-        "Vigor": 20,
-        "Archery": 1,
-        "Dexterity": 20
-      },
-      "epicNodesUnlocked": 76,
-      "epicNodesTotal": 146,
-      "equippedSkills": {
-        "guard": "Soul Protection",
-        "dodge": "Step",
-        "mover": "Phantom Ascent",
-        "special": "Judgementcutend",
-        "passives": [
-          "Mindset",
-          "Meditation",
-          "Heart Shield"
-        ]
-      },
-      "armor": [
-        {
-          "slot": "Helmet",
-          "id": "fantasy_armor:hero_helmet",
-          "name": "Hero Helmet",
-          "reforge": "Masterful",
-          "enchants": [
-            {
-              "name": "Protection",
-              "lvl": 4
-            }
-          ],
-          "score": 121
-        },
-        {
-          "slot": "Chestplate",
-          "id": "fantasy_armor:hero_chestplate",
-          "name": "Hero Chestplate",
-          "reforge": "",
-          "enchants": [
-            {
-              "name": "Protection",
-              "lvl": 4
-            },
-            {
-              "name": "Invigoration",
-              "lvl": 3
-            }
-          ],
-          "score": 103
-        },
-        {
-          "slot": "Leggings",
-          "id": "fantasy_armor:hero_leggings",
-          "name": "Hero Leggings",
-          "reforge": "Protective",
-          "enchants": [
-            {
-              "name": "Protection",
-              "lvl": 4
-            }
-          ],
-          "score": 109
-        },
-        {
-          "slot": "Boots",
-          "id": "fantasy_armor:hero_boots",
-          "name": "Hero Boots",
-          "reforge": "Tough",
-          "enchants": [
-            {
-              "name": "Protection",
-              "lvl": 4
-            }
-          ],
-          "score": 109
-        }
-      ],
-      "artifacts": [
-        {
-          "slot": "Curio",
-          "id": "uniqueaccessories:devils_eyeball",
-          "name": "Devils Eyeball"
-        },
-        {
-          "slot": "Head",
-          "id": "artifacts:novelty_drinking_hat",
-          "name": "Novelty Drinking Hat"
-        },
-        {
-          "slot": "Head",
-          "id": "nameless_trinkets:rage_mind",
-          "name": "Rage Mind"
-        },
-        {
-          "slot": "Necklace",
-          "id": "cataclysm:berserker_soul_amulet",
-          "name": "Berserker Soul Amulet"
-        },
-        {
-          "slot": "Body",
-          "id": "ambientadditions:yeti_feeders",
-          "name": "Yeti Feeders"
-        },
-        {
-          "slot": "Rings",
-          "id": "cataclysm:ring_of_grudged",
-          "name": "Ring Of Grudged"
-        },
-        {
-          "slot": "Hands",
-          "id": "artifacts:feral_claws",
-          "name": "Feral Claws"
-        },
-        {
-          "slot": "Hands",
-          "id": "artifacts:power_glove",
-          "name": "Power Glove"
-        },
-        {
-          "slot": "Ring",
-          "id": "irons_spellbooks:fireward_ring",
-          "name": "Fireward Ring"
-        },
-        {
-          "slot": "Ring",
-          "id": "legendarysurvivaloverhaul:thermal_resistance_ring",
-          "name": "Thermal Resistance Ring"
-        },
-        {
-          "slot": "Waist",
-          "id": "cataclysm:belt_of_beginner",
-          "name": "Belt Of Beginner"
-        },
-        {
-          "slot": "Talisman",
-          "id": "cataclysm:unbreakable_skull",
-          "name": "Unbreakable Skull"
-        },
-        {
-          "slot": "Talisman",
-          "id": "cataclysm:unbreakable_skull",
-          "name": "Unbreakable Skull"
-        },
-        {
-          "slot": "Feet",
-          "id": "artifacts:bunny_hoppers",
-          "name": "Bunny Hoppers"
-        },
-        {
-          "slot": "Charm",
-          "id": "uniqueaccessories:rusty_guillotine_blade",
-          "name": "Rusty Guillotine Blade"
-        },
-        {
-          "slot": "Charm",
-          "id": "uniqueaccessories:still_beating_heart",
-          "name": "Still Beating Heart"
-        },
-        {
-          "slot": "Charm",
-          "id": "uniqueaccessories:fossil_shark_tooth",
-          "name": "Fossil Shark Tooth"
-        },
-        {
-          "slot": "Endeye",
-          "id": "endrem:nether_eye",
-          "name": "Nether Eye"
-        }
-      ],
-      "stats": {
-        "hasWorldStats": false,
-        "playerKills": null,
-        "playTimeHours": null,
-        "playTimeSeconds": null,
-        "distanceKm": null,
-        "bossesKilled": null,
-        "bossBreakdown": [],
-        "mobKills": null,
-        "deaths": 141,
-        "lastDeathCause": "Nimi was slain by Chaos Spawner (Recalled XIII)"
-      },
-      "position": 2
     },
     {
       "uuid": "dee90261-b90b-4fd4-a716-e813480f78db",
       "name": "Third",
       "mcName": "Third",
       "avatar": "https://mc-heads.net/avatar/dee90261-b90b-4fd4-a716-e813480f78db/128",
-      "body": "https://mc-heads.net/body/dee90261-b90b-4fd4-a716-e813480f78db/right",
-      "displayedTitle": "✦ Tyr's Academy ✦",
-      "titles": [
-        "✦ Tyr's Academy ✦",
-        "☀ Sunwalker ☀",
-        "❧ Knaves ❧"
-      ],
-      "power": 2664,
-      "rank": "S",
-      "rankLabel": "Apex",
+      "displayedTitle": "",
+      "power": 2277,
+      "role": "Spellsword",
+      "roleKey": "spellsword",
       "breakdown": {
-        "passives": 721,
-        "epicSkills": 636,
+        "passives": 470,
         "vitality": 272,
         "armor": 668,
         "artifacts": 352,
-        "bosses": 15
+        "melee": 359,
+        "magic": 156,
+        "ranged": 0
       },
       "maxHp": 68,
+      "armorPoints": 32,
       "permHearts": 9,
       "attackDamage": 8,
       "maxMana": 100,
       "stamina": 15,
-      "totalPassives": 267,
+      "totalPassives": 253,
       "skills": {
         "Mining": 8,
         "Gathering": 30,
@@ -531,8 +260,6 @@
         "Archery": 1,
         "Dexterity": 20
       },
-      "epicNodesUnlocked": 53,
-      "epicNodesTotal": 146,
       "equippedSkills": {
         "guard": "Impact Guard",
         "dodge": "Precise Roll",
@@ -739,76 +466,74 @@
       ],
       "stats": {
         "hasWorldStats": false,
-        "playerKills": null,
-        "playTimeHours": null,
         "playTimeSeconds": null,
-        "distanceKm": null,
-        "bossesKilled": 1,
-        "bossBreakdown": [
-          {
-            "name": "Twisted Warden",
-            "count": 1
-          }
-        ],
+        "timeSinceDeathSeconds": null,
+        "timeSinceRestSeconds": null,
+        "distanceTotalKm": null,
+        "distanceWalkedKm": null,
+        "distanceSprintedKm": null,
+        "distanceFlownKm": null,
+        "distanceSwamKm": null,
+        "jumps": null,
         "mobKills": null,
-        "deaths": 212,
-        "lastDeathCause": "Third was slain by tebots"
+        "playerKills": null,
+        "damageDealt": null,
+        "damageTaken": null,
+        "damageBlocked": null,
+        "animalsBred": null,
+        "tradedWithVillager": null,
+        "deaths": 212
       },
-      "position": 3
+      "position": 2
     },
     {
-      "uuid": "1c383886-c873-4fbc-b586-eb846f9c19e2",
-      "name": "tebots",
-      "mcName": "tebots",
-      "avatar": "https://mc-heads.net/avatar/1c383886-c873-4fbc-b586-eb846f9c19e2/128",
-      "body": "https://mc-heads.net/body/1c383886-c873-4fbc-b586-eb846f9c19e2/right",
-      "displayedTitle": "☀ Sunwalker Royal Guard ☀",
-      "titles": [
-        "☀ Sunwalker ☀",
-        "☀ Sunwalker Royal Guard ☀"
-      ],
-      "power": 2536,
-      "rank": "S",
-      "rankLabel": "Apex",
+      "uuid": "cabea03c-1a80-4e8f-b7bb-e9176ad9f331",
+      "name": "Vergil",
+      "mcName": "Vergil",
+      "avatar": "https://mc-heads.net/avatar/cabea03c-1a80-4e8f-b7bb-e9176ad9f331/128",
+      "displayedTitle": "❧ Knaves slayer ❧",
+      "power": 2219,
+      "role": "Duelist",
+      "roleKey": "duelist",
       "breakdown": {
-        "passives": 818,
-        "epicSkills": 360,
-        "vitality": 672,
-        "armor": 400,
-        "artifacts": 286,
-        "bosses": 0
+        "passives": 528,
+        "vitality": 328,
+        "armor": 600,
+        "artifacts": 374,
+        "melee": 352,
+        "magic": 0,
+        "ranged": 37
       },
-      "maxHp": 168,
+      "maxHp": 82,
+      "armorPoints": 32,
       "permHearts": 9,
       "attackDamage": 5,
       "maxMana": 100,
       "stamina": 15,
-      "totalPassives": 286,
+      "totalPassives": 272,
       "skills": {
         "Mining": 8,
         "Gathering": 10,
         "Attack": 50,
-        "Defense": 50,
+        "Defense": 35,
         "Building": 1,
         "Farming": 1,
-        "Agility": 20,
-        "Magic": 25,
-        "Lifesteal": 29,
-        "Stamina": 20,
+        "Agility": 50,
+        "Magic": 1,
+        "Lifesteal": 16,
+        "Stamina": 30,
         "Luck": 1,
-        "Vigor": 50,
+        "Vigor": 32,
         "Archery": 1,
-        "Dexterity": 20
+        "Dexterity": 50
       },
-      "epicNodesUnlocked": 30,
-      "epicNodesTotal": 146,
       "equippedSkills": {
         "guard": "Parry",
-        "dodge": "Precise Roll",
+        "dodge": "Dodge",
         "mover": "Phantom Ascent",
-        "special": "",
+        "special": "Judgementcutend",
         "passives": [
-          "Meditation",
+          "Mindset",
           "Heart Shield",
           "Indestructible"
         ]
@@ -816,79 +541,103 @@
       "armor": [
         {
           "slot": "Helmet",
-          "id": "armoroftheages:holy_armor_head",
-          "name": "Holy Armor Head",
-          "reforge": "",
+          "id": "efn:ruinfighter_helmet",
+          "name": "Ruinfighter Helmet",
+          "reforge": "Masterful",
           "enchants": [
             {
               "name": "Protection",
               "lvl": 4
             },
             {
+              "name": "Aqua Affinity",
+              "lvl": 1
+            },
+            {
               "name": "Thorns",
+              "lvl": 4
+            },
+            {
+              "name": "Respiration",
               "lvl": 3
             }
           ],
-          "score": 103
+          "score": 153
         },
         {
           "slot": "Chestplate",
-          "id": "armoroftheages:holy_armor_chest",
-          "name": "Holy Armor Chest",
-          "reforge": "",
+          "id": "efn:ruinfighter_chestplate",
+          "name": "Ruinfighter Chestplate",
+          "reforge": "Masterful",
           "enchants": [
-            {
-              "name": "Thorns",
-              "lvl": 3
-            },
             {
               "name": "Protection",
               "lvl": 4
+            },
+            {
+              "name": "Thorns",
+              "lvl": 4
             }
           ],
-          "score": 103
+          "score": 137
         },
         {
           "slot": "Leggings",
-          "id": "armoroftheages:holy_armor_legs",
-          "name": "Holy Armor Legs",
-          "reforge": "",
+          "id": "efn:ruinfighter_leggings",
+          "name": "Ruinfighter Leggings",
+          "reforge": "Masterful",
           "enchants": [
             {
-              "name": "Thorns",
+              "name": "Protection",
+              "lvl": 4
+            },
+            {
+              "name": "Swift Sneak",
               "lvl": 3
             },
             {
-              "name": "Protection",
+              "name": "Thorns",
               "lvl": 4
             }
           ],
-          "score": 103
+          "score": 149
         },
         {
           "slot": "Boots",
-          "id": "armoroftheages:holy_armor_feet",
-          "name": "Holy Armor Feet",
-          "reforge": "",
+          "id": "efn:ruinfighter_boots",
+          "name": "Ruinfighter Boots",
+          "reforge": "Masterful",
           "enchants": [
             {
               "name": "Protection",
               "lvl": 4
+            },
+            {
+              "name": "Speed Boost",
+              "lvl": 3
+            },
+            {
+              "name": "Thorns",
+              "lvl": 4
+            },
+            {
+              "name": "Depth Strider",
+              "lvl": 3
             }
           ],
-          "score": 91
+          "score": 161
         }
       ],
       "artifacts": [
         {
           "slot": "Curio",
-          "id": "nameless_trinkets:fractured_nullstone",
-          "name": "Fractured Nullstone"
+          "id": "beachparty:crocs",
+          "name": "Crocs"
         },
         {
           "slot": "Head",
-          "id": "nameless_trinkets:ghast_eye",
-          "name": "Ghast Eye"
+          "id": "nameless_trinkets:rage_mind",
+          "name": "Rage Mind"
         },
         {
           "slot": "Necklace",
@@ -896,9 +645,14 @@
           "name": "Cross Necklace"
         },
         {
-          "slot": "Back",
-          "id": "sophisticatedbackpacks:netherite_backpack",
-          "name": "Netherite Backpack"
+          "slot": "Body",
+          "id": "legendarysurvivaloverhaul:sponge",
+          "name": "Sponge"
+        },
+        {
+          "slot": "Bracelet",
+          "id": "nameless_trinkets:fractured_nullstone",
+          "name": "Fractured Nullstone"
         },
         {
           "slot": "Hands",
@@ -912,8 +666,18 @@
         },
         {
           "slot": "Ring",
+          "id": "irons_spellbooks:betrayer_signet",
+          "name": "Betrayer Signet"
+        },
+        {
+          "slot": "Ring",
           "id": "legendarysurvivaloverhaul:thermal_resistance_ring",
           "name": "Thermal Resistance Ring"
+        },
+        {
+          "slot": "Waist",
+          "id": "cataclysm:belt_of_beginner",
+          "name": "Belt Of Beginner"
         },
         {
           "slot": "Belt",
@@ -921,14 +685,19 @@
           "name": "Crystal Heart"
         },
         {
-          "slot": "Feet",
-          "id": "artifacts:steadfast_spikes",
-          "name": "Steadfast Spikes"
+          "slot": "Talisman",
+          "id": "cataclysm:unbreakable_skull",
+          "name": "Unbreakable Skull"
         },
         {
-          "slot": "Charm",
-          "id": "uniqueaccessories:sun_stone",
-          "name": "Sun Stone"
+          "slot": "Talisman",
+          "id": "cataclysm:unbreakable_skull",
+          "name": "Unbreakable Skull"
+        },
+        {
+          "slot": "Feet",
+          "id": "artifacts:bunny_hoppers",
+          "name": "Bunny Hoppers"
         },
         {
           "slot": "Charm",
@@ -941,32 +710,259 @@
           "name": "Still Beating Heart"
         },
         {
-          "slot": "Endeye",
-          "id": "endrem:cryptic_eye",
-          "name": "Cryptic Eye"
-        },
-        {
-          "slot": "Spellbook",
-          "id": "irons_spellbooks:villager_spell_book",
-          "name": "Villager Spell Book"
+          "slot": "Charm",
+          "id": "uniqueaccessories:devils_eyeball",
+          "name": "Devils Eyeball"
         },
         {
           "slot": "Glider",
-          "id": "vc_gliders:paraglider_iron",
-          "name": "Paraglider Iron"
+          "id": "vc_gliders:paraglider_netherite",
+          "name": "Paraglider Netherite"
         }
       ],
       "stats": {
         "hasWorldStats": false,
-        "playerKills": null,
-        "playTimeHours": null,
         "playTimeSeconds": null,
-        "distanceKm": null,
-        "bossesKilled": null,
-        "bossBreakdown": [],
+        "timeSinceDeathSeconds": null,
+        "timeSinceRestSeconds": null,
+        "distanceTotalKm": null,
+        "distanceWalkedKm": null,
+        "distanceSprintedKm": null,
+        "distanceFlownKm": null,
+        "distanceSwamKm": null,
+        "jumps": null,
         "mobKills": null,
-        "deaths": 77,
-        "lastDeathCause": "tebots was slain by Third"
+        "playerKills": null,
+        "damageDealt": null,
+        "damageTaken": null,
+        "damageBlocked": null,
+        "animalsBred": null,
+        "tradedWithVillager": null,
+        "deaths": 134
+      },
+      "position": 3
+    },
+    {
+      "uuid": "f71328ae-7cc6-430e-8875-ef2a43c7b62f",
+      "name": "Nimi",
+      "mcName": "Nimi",
+      "avatar": "https://mc-heads.net/avatar/f71328ae-7cc6-430e-8875-ef2a43c7b62f/128",
+      "displayedTitle": "",
+      "power": 1972,
+      "role": "Berserker",
+      "roleKey": "berserker",
+      "breakdown": {
+        "passives": 492,
+        "vitality": 240,
+        "armor": 442,
+        "artifacts": 396,
+        "melee": 365,
+        "magic": 0,
+        "ranged": 37
+      },
+      "maxHp": 60,
+      "armorPoints": 28,
+      "permHearts": 9,
+      "attackDamage": 5,
+      "maxMana": 100,
+      "stamina": 15,
+      "totalPassives": 259,
+      "skills": {
+        "Mining": 8,
+        "Gathering": 20,
+        "Attack": 50,
+        "Defense": 30,
+        "Building": 1,
+        "Farming": 1,
+        "Agility": 50,
+        "Magic": 1,
+        "Lifesteal": 50,
+        "Stamina": 20,
+        "Luck": 1,
+        "Vigor": 20,
+        "Archery": 1,
+        "Dexterity": 20
+      },
+      "equippedSkills": {
+        "guard": "Soul Protection",
+        "dodge": "Step",
+        "mover": "Phantom Ascent",
+        "special": "Judgementcutend",
+        "passives": [
+          "Mindset",
+          "Meditation",
+          "Heart Shield"
+        ]
+      },
+      "armor": [
+        {
+          "slot": "Helmet",
+          "id": "fantasy_armor:hero_helmet",
+          "name": "Hero Helmet",
+          "reforge": "Masterful",
+          "enchants": [
+            {
+              "name": "Protection",
+              "lvl": 4
+            }
+          ],
+          "score": 121
+        },
+        {
+          "slot": "Chestplate",
+          "id": "fantasy_armor:hero_chestplate",
+          "name": "Hero Chestplate",
+          "reforge": "",
+          "enchants": [
+            {
+              "name": "Protection",
+              "lvl": 4
+            },
+            {
+              "name": "Invigoration",
+              "lvl": 3
+            }
+          ],
+          "score": 103
+        },
+        {
+          "slot": "Leggings",
+          "id": "fantasy_armor:hero_leggings",
+          "name": "Hero Leggings",
+          "reforge": "Protective",
+          "enchants": [
+            {
+              "name": "Protection",
+              "lvl": 4
+            }
+          ],
+          "score": 109
+        },
+        {
+          "slot": "Boots",
+          "id": "fantasy_armor:hero_boots",
+          "name": "Hero Boots",
+          "reforge": "Tough",
+          "enchants": [
+            {
+              "name": "Protection",
+              "lvl": 4
+            }
+          ],
+          "score": 109
+        }
+      ],
+      "artifacts": [
+        {
+          "slot": "Curio",
+          "id": "uniqueaccessories:devils_eyeball",
+          "name": "Devils Eyeball"
+        },
+        {
+          "slot": "Head",
+          "id": "artifacts:novelty_drinking_hat",
+          "name": "Novelty Drinking Hat"
+        },
+        {
+          "slot": "Head",
+          "id": "nameless_trinkets:rage_mind",
+          "name": "Rage Mind"
+        },
+        {
+          "slot": "Necklace",
+          "id": "cataclysm:berserker_soul_amulet",
+          "name": "Berserker Soul Amulet"
+        },
+        {
+          "slot": "Body",
+          "id": "ambientadditions:yeti_feeders",
+          "name": "Yeti Feeders"
+        },
+        {
+          "slot": "Rings",
+          "id": "cataclysm:ring_of_grudged",
+          "name": "Ring Of Grudged"
+        },
+        {
+          "slot": "Hands",
+          "id": "artifacts:feral_claws",
+          "name": "Feral Claws"
+        },
+        {
+          "slot": "Hands",
+          "id": "artifacts:power_glove",
+          "name": "Power Glove"
+        },
+        {
+          "slot": "Ring",
+          "id": "irons_spellbooks:fireward_ring",
+          "name": "Fireward Ring"
+        },
+        {
+          "slot": "Ring",
+          "id": "legendarysurvivaloverhaul:thermal_resistance_ring",
+          "name": "Thermal Resistance Ring"
+        },
+        {
+          "slot": "Waist",
+          "id": "cataclysm:belt_of_beginner",
+          "name": "Belt Of Beginner"
+        },
+        {
+          "slot": "Talisman",
+          "id": "cataclysm:unbreakable_skull",
+          "name": "Unbreakable Skull"
+        },
+        {
+          "slot": "Talisman",
+          "id": "cataclysm:unbreakable_skull",
+          "name": "Unbreakable Skull"
+        },
+        {
+          "slot": "Feet",
+          "id": "artifacts:bunny_hoppers",
+          "name": "Bunny Hoppers"
+        },
+        {
+          "slot": "Charm",
+          "id": "uniqueaccessories:rusty_guillotine_blade",
+          "name": "Rusty Guillotine Blade"
+        },
+        {
+          "slot": "Charm",
+          "id": "uniqueaccessories:still_beating_heart",
+          "name": "Still Beating Heart"
+        },
+        {
+          "slot": "Charm",
+          "id": "uniqueaccessories:fossil_shark_tooth",
+          "name": "Fossil Shark Tooth"
+        },
+        {
+          "slot": "Endeye",
+          "id": "endrem:nether_eye",
+          "name": "Nether Eye"
+        }
+      ],
+      "stats": {
+        "hasWorldStats": false,
+        "playTimeSeconds": null,
+        "timeSinceDeathSeconds": null,
+        "timeSinceRestSeconds": null,
+        "distanceTotalKm": null,
+        "distanceWalkedKm": null,
+        "distanceSprintedKm": null,
+        "distanceFlownKm": null,
+        "distanceSwamKm": null,
+        "jumps": null,
+        "mobKills": null,
+        "playerKills": null,
+        "damageDealt": null,
+        "damageTaken": null,
+        "damageBlocked": null,
+        "animalsBred": null,
+        "tradedWithVillager": null,
+        "deaths": 141
       },
       "position": 4
     },
@@ -975,29 +971,26 @@
       "name": "Dog_Shower",
       "mcName": "Dog_Shower",
       "avatar": "https://mc-heads.net/avatar/e26298cd-6311-419d-869e-7e1c35de9b4d/128",
-      "body": "https://mc-heads.net/body/e26298cd-6311-419d-869e-7e1c35de9b4d/right",
       "displayedTitle": "✦ Tyr's Scholar ✦",
-      "titles": [
-        "✦ Tyr's Academy ✦",
-        "✦ Tyr's Scholar ✦"
-      ],
-      "power": 2338,
-      "rank": "A",
-      "rankLabel": "Veteran",
+      "power": 1843,
+      "role": "Spellsword",
+      "roleKey": "spellsword",
       "breakdown": {
-        "passives": 758,
-        "epicSkills": 672,
+        "passives": 498,
         "vitality": 296,
         "armor": 348,
         "artifacts": 264,
-        "bosses": 0
+        "melee": 183,
+        "magic": 196,
+        "ranged": 58
       },
       "maxHp": 74,
+      "armorPoints": 21,
       "permHearts": 9,
       "attackDamage": 1,
       "maxMana": 100,
       "stamina": 15,
-      "totalPassives": 286,
+      "totalPassives": 272,
       "skills": {
         "Mining": 16,
         "Gathering": 25,
@@ -1014,8 +1007,6 @@
         "Archery": 9,
         "Dexterity": 25
       },
-      "epicNodesUnlocked": 56,
-      "epicNodesTotal": 146,
       "equippedSkills": {
         "guard": "Parry",
         "dodge": "Dodge",
@@ -1183,43 +1174,138 @@
       ],
       "stats": {
         "hasWorldStats": false,
-        "playerKills": null,
-        "playTimeHours": null,
         "playTimeSeconds": null,
-        "distanceKm": null,
-        "bossesKilled": null,
-        "bossBreakdown": [],
+        "timeSinceDeathSeconds": null,
+        "timeSinceRestSeconds": null,
+        "distanceTotalKm": null,
+        "distanceWalkedKm": null,
+        "distanceSprintedKm": null,
+        "distanceFlownKm": null,
+        "distanceSwamKm": null,
+        "jumps": null,
         "mobKills": null,
-        "deaths": 249,
-        "lastDeathCause": "Dog_Shower was slain by Ferrous Wroughtnaut"
+        "playerKills": null,
+        "damageDealt": null,
+        "damageTaken": null,
+        "damageBlocked": null,
+        "animalsBred": null,
+        "tradedWithVillager": null,
+        "deaths": 249
       },
       "position": 5
+    },
+    {
+      "uuid": "b60fb99a-e68b-442e-a51a-1f9eaf41062e",
+      "name": "Ungkle",
+      "mcName": "Ungkle",
+      "avatar": "https://mc-heads.net/avatar/b60fb99a-e68b-442e-a51a-1f9eaf41062e/128",
+      "displayedTitle": "❧ Knaves ❧",
+      "power": 1235,
+      "role": "Ranger",
+      "roleKey": "ranger",
+      "breakdown": {
+        "passives": 485,
+        "vitality": 200,
+        "armor": 0,
+        "artifacts": 44,
+        "melee": 80,
+        "magic": 156,
+        "ranged": 270
+      },
+      "maxHp": 50,
+      "armorPoints": 0,
+      "permHearts": 9,
+      "attackDamage": 1,
+      "maxMana": 100,
+      "stamina": 15,
+      "totalPassives": 258,
+      "skills": {
+        "Mining": 8,
+        "Gathering": 25,
+        "Attack": 20,
+        "Defense": 30,
+        "Building": 1,
+        "Farming": 1,
+        "Agility": 34,
+        "Magic": 40,
+        "Lifesteal": 1,
+        "Stamina": 10,
+        "Luck": 12,
+        "Vigor": 30,
+        "Archery": 50,
+        "Dexterity": 10
+      },
+      "equippedSkills": {
+        "guard": "Parrying",
+        "dodge": "Dodge",
+        "mover": "Phantom Ascent",
+        "special": "Judgementcutend",
+        "passives": [
+          "Mindset",
+          "Precise Parry",
+          "Heart Shield"
+        ]
+      },
+      "armor": [],
+      "artifacts": [
+        {
+          "slot": "Curio",
+          "id": "artifacts:night_vision_goggles",
+          "name": "Night Vision Goggles"
+        },
+        {
+          "slot": "Feet",
+          "id": "uniqueaccessories:blade_shoes",
+          "name": "Blade Shoes"
+        }
+      ],
+      "stats": {
+        "hasWorldStats": false,
+        "playTimeSeconds": null,
+        "timeSinceDeathSeconds": null,
+        "timeSinceRestSeconds": null,
+        "distanceTotalKm": null,
+        "distanceWalkedKm": null,
+        "distanceSprintedKm": null,
+        "distanceFlownKm": null,
+        "distanceSwamKm": null,
+        "jumps": null,
+        "mobKills": null,
+        "playerKills": null,
+        "damageDealt": null,
+        "damageTaken": null,
+        "damageBlocked": null,
+        "animalsBred": null,
+        "tradedWithVillager": null,
+        "deaths": 25
+      },
+      "position": 6
     },
     {
       "uuid": "f8e47680-ac54-4f3a-a8a1-092beacd917c",
       "name": "Assei",
       "mcName": "Assei",
       "avatar": "https://mc-heads.net/avatar/f8e47680-ac54-4f3a-a8a1-092beacd917c/128",
-      "body": "https://mc-heads.net/body/f8e47680-ac54-4f3a-a8a1-092beacd917c/right",
       "displayedTitle": "",
-      "titles": [],
-      "power": 1353,
-      "rank": "B",
-      "rankLabel": "Seasoned",
+      "power": 1212,
+      "role": "Vanguard",
+      "roleKey": "vanguard",
       "breakdown": {
-        "passives": 505,
-        "epicSkills": 168,
+        "passives": 334,
         "vitality": 248,
         "armor": 344,
         "artifacts": 88,
-        "bosses": 0
+        "melee": 146,
+        "magic": 0,
+        "ranged": 52
       },
       "maxHp": 62,
+      "armorPoints": 24,
       "permHearts": 9,
       "attackDamage": 4,
       "maxMana": 100,
       "stamina": 15,
-      "totalPassives": 211,
+      "totalPassives": 197,
       "skills": {
         "Mining": 10,
         "Gathering": 10,
@@ -1236,8 +1322,6 @@
         "Archery": 8,
         "Dexterity": 10
       },
-      "epicNodesUnlocked": 14,
-      "epicNodesTotal": 146,
       "equippedSkills": {
         "guard": "Guard",
         "dodge": "Step",
@@ -1327,45 +1411,51 @@
       ],
       "stats": {
         "hasWorldStats": false,
-        "playerKills": null,
-        "playTimeHours": null,
         "playTimeSeconds": null,
-        "distanceKm": null,
-        "bossesKilled": null,
-        "bossBreakdown": [],
+        "timeSinceDeathSeconds": null,
+        "timeSinceRestSeconds": null,
+        "distanceTotalKm": null,
+        "distanceWalkedKm": null,
+        "distanceSprintedKm": null,
+        "distanceFlownKm": null,
+        "distanceSwamKm": null,
+        "jumps": null,
         "mobKills": null,
-        "deaths": 19,
-        "lastDeathCause": "death.attack.thunder_dragon.item"
+        "playerKills": null,
+        "damageDealt": null,
+        "damageTaken": null,
+        "damageBlocked": null,
+        "animalsBred": null,
+        "tradedWithVillager": null,
+        "deaths": 19
       },
-      "position": 6
+      "position": 7
     },
     {
       "uuid": "474b6470-d5ea-442c-87f2-e402cf8da025",
       "name": "rat",
       "mcName": "rat",
       "avatar": "https://mc-heads.net/avatar/474b6470-d5ea-442c-87f2-e402cf8da025/128",
-      "body": "https://mc-heads.net/body/474b6470-d5ea-442c-87f2-e402cf8da025/right",
       "displayedTitle": "♛ Elden Rat ♛",
-      "titles": [
-        "♛ Elden Rat ♛"
-      ],
-      "power": 1344,
-      "rank": "B",
-      "rankLabel": "Seasoned",
+      "power": 1118,
+      "role": "Mage",
+      "roleKey": "mage",
       "breakdown": {
-        "passives": 768,
-        "epicSkills": 324,
+        "passives": 496,
         "vitality": 252,
         "armor": 0,
         "artifacts": 0,
-        "bosses": 0
+        "melee": 160,
+        "magic": 196,
+        "ranged": 14
       },
       "maxHp": 63,
+      "armorPoints": 0,
       "permHearts": 9,
       "attackDamage": 1,
       "maxMana": 100,
       "stamina": 15,
-      "totalPassives": 272,
+      "totalPassives": 258,
       "skills": {
         "Mining": 8,
         "Gathering": 10,
@@ -1382,8 +1472,6 @@
         "Archery": 1,
         "Dexterity": 25
       },
-      "epicNodesUnlocked": 27,
-      "epicNodesTotal": 146,
       "equippedSkills": {
         "guard": "Guard",
         "dodge": "Precise Roll",
@@ -1399,105 +1487,23 @@
       "artifacts": [],
       "stats": {
         "hasWorldStats": false,
-        "playerKills": null,
-        "playTimeHours": null,
         "playTimeSeconds": null,
-        "distanceKm": null,
-        "bossesKilled": null,
-        "bossBreakdown": [],
+        "timeSinceDeathSeconds": null,
+        "timeSinceRestSeconds": null,
+        "distanceTotalKm": null,
+        "distanceWalkedKm": null,
+        "distanceSprintedKm": null,
+        "distanceFlownKm": null,
+        "distanceSwamKm": null,
+        "jumps": null,
         "mobKills": null,
-        "deaths": 102,
-        "lastDeathCause": "rat was slain by Chaos Spawner (Recalled XXVII)"
-      },
-      "position": 7
-    },
-    {
-      "uuid": "b60fb99a-e68b-442e-a51a-1f9eaf41062e",
-      "name": "Ungkle",
-      "mcName": "Ungkle",
-      "avatar": "https://mc-heads.net/avatar/b60fb99a-e68b-442e-a51a-1f9eaf41062e/128",
-      "body": "https://mc-heads.net/body/b60fb99a-e68b-442e-a51a-1f9eaf41062e/right",
-      "displayedTitle": "❧ Knaves ❧",
-      "titles": [
-        "✦ Tyr's Academy ✦",
-        "☀ Sunwalker ☀",
-        "❧ Knaves ❧"
-      ],
-      "power": 1245,
-      "rank": "C",
-      "rankLabel": "Challenger",
-      "breakdown": {
-        "passives": 746,
-        "epicSkills": 240,
-        "vitality": 200,
-        "armor": 0,
-        "artifacts": 44,
-        "bosses": 15
-      },
-      "maxHp": 50,
-      "permHearts": 9,
-      "attackDamage": 1,
-      "maxMana": 100,
-      "stamina": 15,
-      "totalPassives": 272,
-      "skills": {
-        "Mining": 8,
-        "Gathering": 25,
-        "Attack": 20,
-        "Defense": 30,
-        "Building": 1,
-        "Farming": 1,
-        "Agility": 34,
-        "Magic": 40,
-        "Lifesteal": 1,
-        "Stamina": 10,
-        "Luck": 12,
-        "Vigor": 30,
-        "Archery": 50,
-        "Dexterity": 10
-      },
-      "epicNodesUnlocked": 20,
-      "epicNodesTotal": 146,
-      "equippedSkills": {
-        "guard": "Parrying",
-        "dodge": "Dodge",
-        "mover": "Phantom Ascent",
-        "special": "Judgementcutend",
-        "passives": [
-          "Mindset",
-          "Precise Parry",
-          "Heart Shield"
-        ]
-      },
-      "armor": [],
-      "artifacts": [
-        {
-          "slot": "Curio",
-          "id": "artifacts:night_vision_goggles",
-          "name": "Night Vision Goggles"
-        },
-        {
-          "slot": "Feet",
-          "id": "uniqueaccessories:blade_shoes",
-          "name": "Blade Shoes"
-        }
-      ],
-      "stats": {
-        "hasWorldStats": false,
         "playerKills": null,
-        "playTimeHours": null,
-        "playTimeSeconds": null,
-        "distanceKm": null,
-        "bossesKilled": 1,
-        "bossBreakdown": [
-          {
-            "name": "Twisted Warden",
-            "count": 1
-          }
-        ],
-        "mobKills": null,
-        "deaths": 25,
-        "lastDeathCause": "death.attack.thunder_dragon.item"
+        "damageDealt": null,
+        "damageTaken": null,
+        "damageBlocked": null,
+        "animalsBred": null,
+        "tradedWithVillager": null,
+        "deaths": 102
       },
       "position": 8
     },
@@ -1506,29 +1512,26 @@
       "name": "Olibears",
       "mcName": "Olibears",
       "avatar": "https://mc-heads.net/avatar/1d5161f6-1f09-4ed1-a958-6e08d8518e12/128",
-      "body": "https://mc-heads.net/body/1d5161f6-1f09-4ed1-a958-6e08d8518e12/right",
-      "displayedTitle": "✦ Tyr's Scholar ✦",
-      "titles": [
-        "✦ Tyr's Scholar ✦",
-        "✦ Tyr's Academy ✦"
-      ],
-      "power": 1229,
-      "rank": "C",
-      "rankLabel": "Challenger",
+      "displayedTitle": "",
+      "power": 1112,
+      "role": "Spellsword",
+      "roleKey": "spellsword",
       "breakdown": {
-        "passives": 774,
-        "epicSkills": 264,
+        "passives": 512,
         "vitality": 176,
         "armor": 0,
         "artifacts": 0,
-        "bosses": 15
+        "melee": 221,
+        "magic": 196,
+        "ranged": 7
       },
       "maxHp": 44,
+      "armorPoints": 0,
       "permHearts": 9,
       "attackDamage": 1,
       "maxMana": 100,
       "stamina": 15,
-      "totalPassives": 298,
+      "totalPassives": 284,
       "skills": {
         "Mining": 24,
         "Gathering": 15,
@@ -1545,8 +1548,6 @@
         "Archery": 1,
         "Dexterity": 50
       },
-      "epicNodesUnlocked": 22,
-      "epicNodesTotal": 146,
       "equippedSkills": {
         "guard": "Mana Shield",
         "dodge": "Step",
@@ -1562,20 +1563,23 @@
       "artifacts": [],
       "stats": {
         "hasWorldStats": false,
-        "playerKills": null,
-        "playTimeHours": null,
         "playTimeSeconds": null,
-        "distanceKm": null,
-        "bossesKilled": 1,
-        "bossBreakdown": [
-          {
-            "name": "Twisted Warden",
-            "count": 1
-          }
-        ],
+        "timeSinceDeathSeconds": null,
+        "timeSinceRestSeconds": null,
+        "distanceTotalKm": null,
+        "distanceWalkedKm": null,
+        "distanceSprintedKm": null,
+        "distanceFlownKm": null,
+        "distanceSwamKm": null,
+        "jumps": null,
         "mobKills": null,
-        "deaths": 21,
-        "lastDeathCause": "Olibears blew up"
+        "playerKills": null,
+        "damageDealt": null,
+        "damageTaken": null,
+        "damageBlocked": null,
+        "animalsBred": null,
+        "tradedWithVillager": null,
+        "deaths": 21
       },
       "position": 9
     },
@@ -1584,26 +1588,26 @@
       "name": "Miki",
       "mcName": "Miki",
       "avatar": "https://mc-heads.net/avatar/553ded17-2b55-48c4-9bd5-de3d13b34869/128",
-      "body": "https://mc-heads.net/body/553ded17-2b55-48c4-9bd5-de3d13b34869/right",
       "displayedTitle": "",
-      "titles": [],
-      "power": 800,
-      "rank": "C",
-      "rankLabel": "Challenger",
+      "power": 832,
+      "role": "Adventurer",
+      "roleKey": "adventurer",
       "breakdown": {
-        "passives": 340,
-        "epicSkills": 0,
+        "passives": 216,
         "vitality": 120,
         "armor": 318,
         "artifacts": 22,
-        "bosses": 0
+        "melee": 68,
+        "magic": 36,
+        "ranged": 52
       },
       "maxHp": 30,
+      "armorPoints": 25,
       "permHearts": 9,
       "attackDamage": 1,
       "maxMana": 100,
       "stamina": 15,
-      "totalPassives": 140,
+      "totalPassives": 126,
       "skills": {
         "Mining": 10,
         "Gathering": 10,
@@ -1620,8 +1624,6 @@
         "Archery": 10,
         "Dexterity": 10
       },
-      "epicNodesUnlocked": 0,
-      "epicNodesTotal": 146,
       "equippedSkills": {
         "guard": "Guard",
         "dodge": "Precise Roll",
@@ -1677,15 +1679,23 @@
       ],
       "stats": {
         "hasWorldStats": false,
-        "playerKills": null,
-        "playTimeHours": null,
         "playTimeSeconds": null,
-        "distanceKm": null,
-        "bossesKilled": null,
-        "bossBreakdown": [],
+        "timeSinceDeathSeconds": null,
+        "timeSinceRestSeconds": null,
+        "distanceTotalKm": null,
+        "distanceWalkedKm": null,
+        "distanceSprintedKm": null,
+        "distanceFlownKm": null,
+        "distanceSwamKm": null,
+        "jumps": null,
         "mobKills": null,
-        "deaths": 0,
-        "lastDeathCause": ""
+        "playerKills": null,
+        "damageDealt": null,
+        "damageTaken": null,
+        "damageBlocked": null,
+        "animalsBred": null,
+        "tradedWithVillager": null,
+        "deaths": 0
       },
       "position": 10
     },
@@ -1694,29 +1704,26 @@
       "name": "SatuSatoo",
       "mcName": "SatuSatoo",
       "avatar": "https://mc-heads.net/avatar/282c2bca-e15b-49f0-8f83-a538b9a64ff9/128",
-      "body": "https://mc-heads.net/body/282c2bca-e15b-49f0-8f83-a538b9a64ff9/right",
       "displayedTitle": "✦ Tyr's Scholar ✦",
-      "titles": [
-        "✦ Tyr's Academy ✦",
-        "✦ Tyr's Scholar ✦"
-      ],
-      "power": 784,
-      "rank": "C",
-      "rankLabel": "Challenger",
+      "power": 735,
+      "role": "Mage",
+      "roleKey": "mage",
       "breakdown": {
-        "passives": 448,
-        "epicSkills": 120,
+        "passives": 283,
         "vitality": 216,
         "armor": 0,
         "artifacts": 0,
-        "bosses": 0
+        "melee": 33,
+        "magic": 196,
+        "ranged": 7
       },
       "maxHp": 54,
+      "armorPoints": 0,
       "permHearts": 9,
       "attackDamage": 1,
       "maxMana": 100,
       "stamina": 15,
-      "totalPassives": 166,
+      "totalPassives": 152,
       "skills": {
         "Mining": 8,
         "Gathering": 15,
@@ -1733,8 +1740,6 @@
         "Archery": 1,
         "Dexterity": 1
       },
-      "epicNodesUnlocked": 10,
-      "epicNodesTotal": 146,
       "equippedSkills": {
         "guard": "",
         "dodge": "Dodge",
@@ -1756,15 +1761,23 @@
       ],
       "stats": {
         "hasWorldStats": false,
-        "playerKills": null,
-        "playTimeHours": null,
         "playTimeSeconds": null,
-        "distanceKm": null,
-        "bossesKilled": null,
-        "bossBreakdown": [],
+        "timeSinceDeathSeconds": null,
+        "timeSinceRestSeconds": null,
+        "distanceTotalKm": null,
+        "distanceWalkedKm": null,
+        "distanceSprintedKm": null,
+        "distanceFlownKm": null,
+        "distanceSwamKm": null,
+        "jumps": null,
         "mobKills": null,
-        "deaths": 573,
-        "lastDeathCause": "SatuSatoo was buried under the rocks"
+        "playerKills": null,
+        "damageDealt": null,
+        "damageTaken": null,
+        "damageBlocked": null,
+        "animalsBred": null,
+        "tradedWithVillager": null,
+        "deaths": 573
       },
       "position": 11
     },
@@ -1773,26 +1786,26 @@
       "name": "Klye",
       "mcName": "Klye",
       "avatar": "https://mc-heads.net/avatar/6300612b-9181-44c1-b8b5-a31f14de3368/128",
-      "body": "https://mc-heads.net/body/6300612b-9181-44c1-b8b5-a31f14de3368/right",
       "displayedTitle": "",
-      "titles": [],
-      "power": 128,
-      "rank": "D",
-      "rankLabel": "Initiate",
+      "power": 99,
+      "role": "Novice",
+      "roleKey": "novice",
       "breakdown": {
-        "passives": 48,
-        "epicSkills": 0,
+        "passives": 10,
         "vitality": 80,
         "armor": 0,
         "artifacts": 0,
-        "bosses": 0
+        "melee": 9,
+        "magic": 0,
+        "ranged": 0
       },
       "maxHp": 20,
+      "armorPoints": 0,
       "permHearts": 9,
       "attackDamage": 1,
       "maxMana": 100,
       "stamina": 15,
-      "totalPassives": 20,
+      "totalPassives": 6,
       "skills": {
         "Mining": 2,
         "Gathering": 2,
@@ -1809,8 +1822,6 @@
         "Archery": 1,
         "Dexterity": 1
       },
-      "epicNodesUnlocked": 0,
-      "epicNodesTotal": 146,
       "equippedSkills": {
         "guard": "Guard",
         "dodge": "Precise Roll",
@@ -1824,15 +1835,23 @@
       "artifacts": [],
       "stats": {
         "hasWorldStats": false,
-        "playerKills": null,
-        "playTimeHours": null,
         "playTimeSeconds": null,
-        "distanceKm": null,
-        "bossesKilled": null,
-        "bossBreakdown": [],
+        "timeSinceDeathSeconds": null,
+        "timeSinceRestSeconds": null,
+        "distanceTotalKm": null,
+        "distanceWalkedKm": null,
+        "distanceSprintedKm": null,
+        "distanceFlownKm": null,
+        "distanceSwamKm": null,
+        "jumps": null,
         "mobKills": null,
-        "deaths": 0,
-        "lastDeathCause": ""
+        "playerKills": null,
+        "damageDealt": null,
+        "damageTaken": null,
+        "damageBlocked": null,
+        "animalsBred": null,
+        "tradedWithVillager": null,
+        "deaths": 0
       },
       "position": 12
     }

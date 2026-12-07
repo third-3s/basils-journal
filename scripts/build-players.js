@@ -60,6 +60,6 @@ fs.writeFileSync(outPath, JSON.stringify(output, null, 2) + "\n", "utf8");
 console.log(`Generated ${outPath} with ${output.players.length} players:`);
 for (const p of output.players) {
   console.log(
-    `  #${p.position} [${p.rank}] ${p.name.padEnd(14)} Power: ${String(p.power).padStart(4)} | HP: ${String(p.maxHp).padStart(3)} | Passives: ${String(p.totalPassives).padStart(3)} | Epic: ${String(p.epicNodesUnlocked).padStart(2)} | Armor: ${p.armor.length} | Artifacts: ${p.artifacts.length}`
+    `  #${p.position} [${p.role.padEnd(10)}] ${p.name.padEnd(12)} Power: ${String(p.power).padStart(4)} | HP: ${String(p.maxHp).padStart(3)} | Armor: ${String(p.armorPoints).padStart(2)} | Passives: ${String(p.totalPassives).padStart(3)}`
   );
 }

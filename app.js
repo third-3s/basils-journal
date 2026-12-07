@@ -3077,6 +3077,18 @@ function bossImagePopup(key) {
 const PLAYERS_API = "/api/players";
 const PLAYERS_FALLBACK = "players.json";
 
+// Optional custom portrait overrides (key = lowercase player name or slug).
+// By default every player looks for img/players/<slug(name)>.webp (e.g. img/players/third.webp, img/players/basil.webp).
+const PLAYER_IMAGES = {
+  // third: "img/players/basil.webp",
+};
+
+const playerImg = (p) => {
+  const key = slug(p.name);
+  const rawKey = String(p.name || "").toLowerCase();
+  return PLAYER_IMAGES[rawKey] || PLAYER_IMAGES[key] || `img/players/${key}.webp`;
+};
+
 const playerState = {
   list: [],
   source: "",
@@ -3085,7 +3097,6 @@ const playerState = {
   loading: false,
   error: "",
   sort: "power",
-  query: "",
   selected: null,
 };
 
@@ -3093,17 +3104,20 @@ const PLAYER_SORTS = [
   { id: "power", label: "Power" },
   { id: "passives", label: "Passives" },
   { id: "hp", label: "Max HP" },
-  { id: "bosses", label: "Bosses" },
   { id: "playtime", label: "Playtime" },
 ];
 
 const playerById = (uuid) => playerState.list.find((p) => p.uuid === uuid);
 const fmtNum = (n) => (n === null || n === undefined ? "—" : Number(n).toLocaleString("en-US"));
-const fmtPlaytime = (sec) => {
+const fmtDuration = (sec) => {
   if (sec === null || sec === undefined) return "—";
-  const hrs = Math.floor(sec / 3600);
-  const mins = Math.floor((sec % 3600) / 60);
-  return hrs > 0 ? `${hrs}h ${mins}m` : `${mins}m`;
+  const s = Math.max(0, Math.floor(sec));
+  const days = Math.floor(s / 86400);
+  const hrs = Math.floor((s % 86400) / 3600);
+  const mins = Math.floor((s % 3600) / 60);
+  if (days > 0) return `${days}d ${hrs}h`;
+  if (hrs > 0) return `${hrs}h ${mins}m`;
+  return `${mins}m`;
 };
 const fmtDistance = (km) => (km === null || km === undefined ? "—" : `${Number(km).toLocaleString("en-US", { maximumFractionDigits: 1 })} km`);
 const fmtRelativeTime = (iso) => {
@@ -3114,32 +3128,15 @@ const fmtRelativeTime = (iso) => {
 };
 
 function visiblePlayers() {
-  const q = playerState.query;
-  const filtered = playerState.list.filter((p) => {
-    if (!q) return true;
-    const hay = [
-      p.name,
-      p.mcName,
-      p.displayedTitle,
-      p.rank,
-      p.rankLabel,
-      ...(p.titles || []),
-      ...(p.armor || []).map((a) => `${a.name} ${a.reforge}`),
-      ...(p.artifacts || []).map((a) => a.name),
-    ].join(" ").toLowerCase();
-    return q.split(/\s+/).filter(Boolean).every((w) => hay.includes(w));
-  });
-
   const metric = (p) => {
     switch (playerState.sort) {
       case "passives": return p.totalPassives || 0;
       case "hp": return p.maxHp || 0;
-      case "bosses": return p.stats?.bossesKilled ?? -1;
       case "playtime": return p.stats?.playTimeSeconds ?? -1;
       default: return p.power || 0;
     }
   };
-  return filtered.sort((a, b) => metric(b) - metric(a) || b.power - a.power || a.name.localeCompare(b.name));
+  return [...playerState.list].sort((a, b) => metric(b) - metric(a) || b.power - a.power || a.name.localeCompare(b.name));
 }
 
 function renderPlayersPanel() {
@@ -3151,7 +3148,6 @@ function renderPlayersPanel() {
     <aside class="contents" aria-label="Player rankings">
       <h2 class="col-title">Players</h2>
       <p class="progress" id="player-meta">Loading player data…</p>
-      <label class="search"><span class="sr">Search players</span><input id="player-search" type="search" placeholder="Search players, titles, or gear…"></label>
       <div class="seg" role="group" aria-label="Sort players by">${sortBtns}</div>
       <ul class="contents-list" id="player-list"></ul>
     </aside>
@@ -3183,16 +3179,16 @@ function renderPlayerList() {
   }
   const shown = visiblePlayers();
   if (!shown.length) {
-    ul.innerHTML = `<li class="no-results">${playerState.query ? "No players match your search." : "No playerdata found yet."}</li>`;
+    ul.innerHTML = `<li class="no-results">No playerdata found yet.</li>`;
     return;
   }
   const subText = (p) => {
+    const role = p.role || "Adventurer";
     switch (playerState.sort) {
-      case "passives": return `Passives ${fmtNum(p.totalPassives)} · Rank ${p.rank}`;
-      case "hp": return `${fmtNum(p.maxHp)} HP · Rank ${p.rank}`;
-      case "bosses": return `Bosses: ${fmtNum(p.stats?.bossesKilled)} · ${fmtNum(p.power)} PWR`;
-      case "playtime": return `${fmtPlaytime(p.stats?.playTimeSeconds)} · ${fmtNum(p.power)} PWR`;
-      default: return `Rank ${p.rank} · ${fmtNum(p.power)} PWR`;
+      case "passives": return `Passives ${fmtNum(p.totalPassives)} · ${role}`;
+      case "hp": return `${fmtNum(p.maxHp)} HP · ${role}`;
+      case "playtime": return `${fmtDuration(p.stats?.playTimeSeconds)} · ${role}`;
+      default: return `${role} · ${fmtNum(p.power)} PWR`;
     }
   };
   ul.innerHTML = shown.map((p, idx) => `
@@ -3222,7 +3218,7 @@ function renderPlayerEntry(animate = false) {
   const p = playerById(playerState.selected);
   if (!p || !shown.includes(p)) {
     shownPlayerId = null;
-    el.innerHTML = `<p class="empty">${playerState.query ? "No players match your search." : "No player profiles available yet."}</p>`;
+    el.innerHTML = `<p class="empty">No player profiles available yet.</p>`;
     return;
   }
   shownPlayerId = p.uuid;
@@ -3244,14 +3240,9 @@ function renderPlayerEntry(animate = false) {
   const artifactNames = (p.artifacts || []).slice(0, 6).map((a) => `<span class="stat-pill">${esc(a.name)}</span>`).join("");
   const moreArtifacts = (p.artifacts || []).length > 6 ? `<span class="stat-pill stat-pill-more">+${p.artifacts.length - 6} more</span>` : "";
 
-  const st = p.stats || {};
-  const notableRows = [
-    { label: "Player kills", value: fmtNum(st.playerKills) },
-    { label: "Time played", value: fmtPlaytime(st.playTimeSeconds) },
-    { label: "Distance", value: fmtDistance(st.distanceKm) },
-    { label: "Bosses killed", value: fmtNum(st.bossesKilled) },
-    { label: "Deaths", value: fmtNum(st.deaths) },
-  ];
+  const portraitSrc = playerImg(p);
+  const roleName = p.role || "Adventurer";
+  const roleKey = p.roleKey || slug(roleName);
 
   el.innerHTML = `
     <div class="boss-entry player-entry">
@@ -3260,27 +3251,19 @@ function renderPlayerEntry(animate = false) {
           <h3>${esc(p.name)}</h3>
           ${p.displayedTitle ? `<p class="player-title">${esc(p.displayedTitle)}</p>` : ""}
         </div>
-        <span class="rank-badge rank-${esc(String(p.rank || "d").toLowerCase())}">Rank ${esc(p.rank)} · ${esc(p.rankLabel)}</span>
+        <span class="rank-badge role-${esc(roleKey)}">${esc(roleName)}</span>
       </div>
       <div class="boss-stats">
         <div><b>${fmtNum(p.power)}</b><small>Power Score</small></div>
         <div><b>${fmtNum(p.maxHp)} HP</b><small>Max Health</small></div>
+        <div><b>${fmtNum(p.armorPoints ?? 0)}</b><small>Armor</small></div>
         <div><b>${fmtNum(p.totalPassives)}</b><small>Passives</small></div>
-        <div><b>${fmtNum(p.epicNodesUnlocked)}${p.epicNodesTotal ? `/${p.epicNodesTotal}` : ""}</b><small>Epic Skills</small></div>
       </div>
-      <div class="boss-body">
-        <div class="boss-left">
-          <figure class="photo player-portrait-frame">
-            <div class="art player-art">
-              <img src="${esc(p.body)}" alt="${esc(p.name)}" loading="lazy" onerror="this.onerror=null;this.src='${esc(p.avatar)}';this.classList.add('is-head-fallback')">
-            </div>
-          </figure>
-          <div class="notable-stats">
-            <h4>Notable stats</h4>
-            <dl class="notable-grid">
-              ${notableRows.map((r) => `<div><dt>${esc(r.label)}</dt><dd>${esc(r.value)}</dd></div>`).join("")}
-            </dl>
-            ${!st.hasWorldStats ? `<p class="stats-hint">Playtime, distance, PvP &amp; boss kills sync live once PebbleHost SFTP is connected.</p>` : ""}
+      <div class="boss-body player-body">
+        <div class="boss-left player-left">
+          <div class="player-portrait">
+            <img src="${esc(portraitSrc)}" alt="${esc(p.name)}" loading="lazy" onload="this.parentNode.classList.add('has-img')" onerror="this.remove()">
+            <span class="portrait-placeholder">${esc(portraitSrc)}</span>
           </div>
         </div>
         <div class="more-details player-details-col">
@@ -3368,7 +3351,7 @@ async function loadPlayers() {
   }
 
   // 2. Fetch live PebbleHost data in the background and swap it in when ready
-  const live = await fetchJsonWithTimeout(PLAYERS_API, 18000);
+  const live = await fetchJsonWithTimeout(PLAYERS_API, 22000);
   playerState.loading = false;
   playerState.loaded = true;
   if (live) {
@@ -3387,11 +3370,12 @@ function playerPopup(uuid) {
   const totalPwr = Math.max(p.power || 1, 1);
   const bdRows = [
     ["Passives", bd.passives || 0],
-    ["Epic Skills", bd.epicSkills || 0],
     ["Vitality (HP)", bd.vitality || 0],
     ["Armor & Enchants", bd.armor || 0],
     ["Artifacts", bd.artifacts || 0],
-    ["Boss Mastery", bd.bosses || 0],
+    ["Melee Damage", bd.melee || 0],
+    ["Magic Damage", bd.magic || 0],
+    ["Ranged Damage", bd.ranged || 0],
   ].map(([label, val]) => {
     const pct = Math.min(100, Math.round((val / totalPwr) * 100));
     return `<div class="pwr-bar-row"><span>${esc(label)}</span><div class="pwr-track"><i style="width:${pct}%"></i></div><b>+${fmtNum(val)}</b></div>`;
@@ -3420,32 +3404,41 @@ function playerPopup(uuid) {
     : `<p>No artifacts equipped.</p>`;
 
   const st = p.stats || {};
-  const bossRows = (st.bossBreakdown || []).length
-    ? `<div class="stat-pills">${st.bossBreakdown.map((b) => `<span class="stat-pill"><b>${esc(b.name)}</b> ×${esc(b.count)}</span>`).join("")}</div>`
-    : `<p>${st.hasWorldStats ? "No tracked boss kills recorded yet." : "Connect PebbleHost SFTP (world/stats) to view per-boss kill counts."}</p>`;
-
-  const titlesHtml = (p.titles || []).length
-    ? `<div class="stat-pills">${p.titles.map((t) => `<span class="stat-pill">${esc(t)}</span>`).join("")}</div>`
-    : "";
+  const mcStatsRows = [
+    ["Time Played", fmtDuration(st.playTimeSeconds)],
+    ["Time Since Last Death", fmtDuration(st.timeSinceDeathSeconds)],
+    ["Distance Travelled", fmtDistance(st.distanceTotalKm)],
+    ["Distance Walked", fmtDistance(st.distanceWalkedKm)],
+    ["Distance Sprinted", fmtDistance(st.distanceSprintedKm)],
+    ["Distance Flown", fmtDistance(st.distanceFlownKm)],
+    ["Distance Swam", fmtDistance(st.distanceSwamKm)],
+    ["Jumps", fmtNum(st.jumps)],
+    ["Mob Kills", fmtNum(st.mobKills)],
+    ["Player Kills", fmtNum(st.playerKills)],
+    ["Deaths", fmtNum(st.deaths)],
+    ["Damage Dealt", fmtNum(st.damageDealt)],
+    ["Damage Taken", fmtNum(st.damageTaken)],
+    ["Damage Blocked", fmtNum(st.damageBlocked)],
+    ["Animals Bred", fmtNum(st.animalsBred)],
+    ["Traded with Villagers", fmtNum(st.tradedWithVillager)],
+  ].map(([label, val]) => `<div class="mc-stat-row"><span>${esc(label)}</span><b>${esc(val)}</b></div>`).join("");
 
   return `
     <div class="m-head">
-      <h3 id="modal-title">${esc(p.name)} — Rank ${esc(p.rank)} (${fmtNum(p.power)} PWR)</h3>
+      <h3 id="modal-title">${esc(p.name)} — ${esc(p.role || "Adventurer")} (${fmtNum(p.power)} PWR)</h3>
     </div>
     <div class="detail">
       <h4>Power breakdown</h4>
       <div class="pwr-bars">${bdRows}</div>
       <h4>All passive skills (${fmtNum(p.totalPassives)} total)</h4>
       <div class="skills-grid">${allSkills}</div>
-      ${efLines ? `<h4>Epic Fight loadout (${fmtNum(p.epicNodesUnlocked)}/${fmtNum(p.epicNodesTotal)} nodes)</h4><ul>${efLines}</ul>` : ""}
+      ${efLines ? `<h4>Epic Fight loadout</h4><ul>${efLines}</ul>` : ""}
       <h4>Equipped armor</h4>
       ${armorRows}
       <h4>Artifacts &amp; curios</h4>
       ${artifactPills}
-      <h4>Bosses defeated</h4>
-      ${bossRows}
-      ${titlesHtml ? `<h4>Unlocked titles</h4>${titlesHtml}` : ""}
-      ${st.lastDeathCause ? `<h4>Latest death</h4><p>${esc(st.lastDeathCause)} (${fmtNum(st.deaths)} total deaths)</p>` : ""}
+      <h4>Statistics</h4>
+      <div class="mc-stats-grid">${mcStatsRows}</div>
     </div>`;
 }
 
@@ -4164,14 +4157,10 @@ main.addEventListener("click", (e) => {
   const psort = e.target.closest("[data-player-sort]");
   if (psort) setPlayerSort(psort.dataset.playerSort);
 });
-main.addEventListener("input", (e) => {   // boss & player search boxes
-  if (e.target.id === "boss-search") {
-    state.query = e.target.value.trim().toLowerCase();
-    applyFilters();
-  } else if (e.target.id === "player-search") {
-    playerState.query = e.target.value.trim().toLowerCase();
-    applyPlayerFilters();
-  }
+main.addEventListener("input", (e) => {   // boss search box
+  if (e.target.id !== "boss-search") return;
+  state.query = e.target.value.trim().toLowerCase();
+  applyFilters();
 });
 
 main.addEventListener("change", (e) => {   // notebook: the "Page 1" menu jumps to the chosen page

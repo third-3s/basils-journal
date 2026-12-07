@@ -47,7 +47,7 @@ async function fetchFromSftp() {
   });
 
   try {
-    // Support either "/world" or "world" depending on SFTP root
+    // Support either "/world" or "world" depending on SFTP chroot
     let worldDir = `/${rawWorld}`;
     let entries;
     try {
@@ -59,50 +59,49 @@ async function fetchFromSftp() {
 
     const pdDir = `${worldDir}/playerdata`;
     const statsDir = `${worldDir}/stats`;
-    const datFiles = entries.filter((f) => f.type === "-" && f.name.endsWith(".dat"));
-
-    // Fetch usercache.json and stats directory listing in parallel
-    const [ucRes, statsRes] = await Promise.allSettled([
-      sftp.get(worldDir.startsWith("/") ? "/usercache.json" : "usercache.json"),
-      sftp.list(statsDir),
-    ]);
+    const datFiles = entries.filter((f) => f.type !== "d" && /\.dat$/i.test(f.name));
 
     const userMap = {};
-    if (ucRes.status === "fulfilled") {
-      try {
-        const list = JSON.parse(ucRes.value.toString("utf8"));
-        for (const entry of list || []) {
-          if (entry?.uuid && entry?.name) {
-            userMap[String(entry.uuid).toLowerCase()] = entry.name;
-          }
+    try {
+      const ucBuf = await sftp.get(worldDir.startsWith("/") ? "/usercache.json" : "usercache.json");
+      const list = JSON.parse(ucBuf.toString("utf8"));
+      for (const entry of list || []) {
+        if (entry?.uuid && entry?.name) {
+          userMap[String(entry.uuid).toLowerCase()] = entry.name;
         }
-      } catch (_) {
-        /* ignore malformed usercache */
       }
+    } catch (_) {
+      /* usercache.json optional */
     }
 
-    const statsSet = new Set();
-    if (statsRes.status === "fulfilled") {
-      for (const f of statsRes.value || []) {
-        if (f.type === "-" && f.name.endsWith(".json")) statsSet.add(f.name);
+    // Case-insensitive lookup for stats/<uuid>.json
+    const statsMap = new Map();
+    try {
+      const stEntries = await sftp.list(statsDir);
+      for (const f of stEntries || []) {
+        if (f.type !== "d" && /\.json$/i.test(f.name)) {
+          statsMap.set(f.name.toLowerCase(), f.name);
+        }
       }
+    } catch (_) {
+      /* stats folder optional */
     }
 
-    // Download .dat and .json files concurrently (much faster than sequential loop)
-    const parsed = await runPool(datFiles, 6, async (file) => {
+    // Concurrency 3 with sequential dat -> stat per worker keeps OpenSSH sessions stable
+    let statsLoaded = 0;
+    const parsed = await runPool(datFiles, 3, async (file) => {
       const uuid = file.name.replace(/\.dat$/i, "").toLowerCase();
       try {
-        const statFile = `${uuid}.json`;
-        const [datBuf, stBuf] = await Promise.all([
-          sftp.get(`${pdDir}/${file.name}`),
-          statsSet.has(statFile) ? sftp.get(`${statsDir}/${statFile}`).catch(() => null) : Promise.resolve(null),
-        ]);
+        const datBuf = await sftp.get(`${pdDir}/${file.name}`);
         let statsObj = null;
-        if (stBuf) {
+        const statName = statsMap.get(`${uuid}.json`);
+        if (statName) {
           try {
+            const stBuf = await sftp.get(`${statsDir}/${statName}`);
             statsObj = JSON.parse(stBuf.toString("utf8"));
+            if (statsObj?.stats) statsLoaded++;
           } catch (_) {
-            /* ignore malformed stat file */
+            /* ignore single malformed stat file */
           }
         }
         return parsePlayer(uuid, datBuf, {
@@ -118,6 +117,7 @@ async function fetchFromSftp() {
     return {
       source: "pebblehost-sftp",
       updatedAt: new Date().toISOString(),
+      statsLoaded,
       players: sortAndRankPlayers(players),
     };
   } finally {
@@ -140,7 +140,7 @@ module.exports = async function handler(req, res) {
 
   let sftpError = "";
   try {
-    const live = await withTimeout(fetchFromSftp(), 15000);
+    const live = await withTimeout(fetchFromSftp(), 20000);
     if (live && live.players.length) {
       res.setHeader("Cache-Control", "public, s-maxage=600, stale-while-revalidate=3600");
       return res.status(200).json(live);
