@@ -3077,16 +3077,19 @@ function bossImagePopup(key) {
 const PLAYERS_API = "/api/players";
 const PLAYERS_FALLBACK = "players.json";
 
-// Optional custom portrait overrides (key = lowercase player name or slug).
-// By default every player looks for img/players/<slug(name)>.webp (e.g. img/players/third.webp, img/players/basil.webp).
+// Optional custom portrait overrides (key = lowercase Minecraft username, slug, or display name).
+// By default every player looks for img/players/<slug(mcName)>.webp (e.g. img/players/third-iii.webp)
+// so changing /fakename in-game never breaks portraits.
+// Recommended picture size: 600 × 900 px (or 800 × 1200 px for extra sharpness) — 2:3 vertical portrait in .webp format
 const PLAYER_IMAGES = {
-  // third: "img/players/basil.webp",
 };
 
 const playerImg = (p) => {
-  const key = slug(p.name);
-  const rawKey = String(p.name || "").toLowerCase();
-  return PLAYER_IMAGES[rawKey] || PLAYER_IMAGES[key] || `img/players/${key}.webp`;
+  const mcSlug = slug(p.mcName || p.name);
+  const mcRaw = String(p.mcName || "").toLowerCase();
+  const nameSlug = slug(p.name);
+  const nameRaw = String(p.name || "").toLowerCase();
+  return PLAYER_IMAGES[mcRaw] || PLAYER_IMAGES[mcSlug] || PLAYER_IMAGES[nameRaw] || PLAYER_IMAGES[nameSlug] || `img/players/${mcSlug}.webp`;
 };
 
 const playerState = {
@@ -3226,12 +3229,14 @@ function renderPlayerList() {
       default: return `${role} · ${fmtNum(p.power)} PWR`;
     }
   };
-  ul.innerHTML = shown.map((p, idx) => `
+  ul.innerHTML = shown.map((p, idx) => {
+    const faceBackup = `https://vzge.me/face/128/${encodeURIComponent(p.uuid)}.png`;
+    return `
     <li>
       <button class="contents-item player-item" type="button" data-player="${esc(p.uuid)}" aria-current="${p.uuid === playerState.selected}">
         <span class="player-pos" aria-hidden="true">#${idx + 1}</span>
         <span class="thumb player-head" aria-hidden="true">
-          <img src="${esc(p.avatar)}" alt="" loading="lazy" onerror="this.remove()">
+          <img src="${esc(p.avatar)}" alt="" loading="lazy" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='${esc(faceBackup)}';}else{this.remove();}">
           <span class="avatar-fallback">${esc((p.name || "?").slice(0, 1).toUpperCase())}</span>
         </span>
         <span class="player-item-text">
@@ -3239,7 +3244,8 @@ function renderPlayerList() {
           <em>${esc(subText(p))}</em>
         </span>
       </button>
-    </li>`).join("");
+    </li>`;
+  }).join("");
 }
 
 function renderPlayerEntry(animate = false) {
@@ -3277,6 +3283,8 @@ function renderPlayerEntry(animate = false) {
 
   const portraitSrc = playerImg(p);
   const modelSrc = p.body || `https://mc-heads.net/body/${encodeURIComponent(p.uuid)}/right`;
+  const modelBackup = `https://vzge.me/full/384/${encodeURIComponent(p.uuid)}.png`;
+  const faceBackup = `https://vzge.me/face/128/${encodeURIComponent(p.uuid)}.png`;
   const className = p.role || "Adventurer";
   const classKey = p.roleKey || slug(className);
   const classReason = playerClassReason(p);
@@ -3307,7 +3315,7 @@ function renderPlayerEntry(animate = false) {
           <div class="player-portrait">
             <img src="${esc(portraitSrc)}" alt="${esc(p.name)}" loading="lazy"
               onload="this.parentNode.classList.add('has-img')"
-              onerror="if(!this.dataset.fb){this.dataset.fb='1';this.classList.add('is-model-fallback');this.src='${esc(modelSrc)}';}else if(this.dataset.fb==='1'){this.dataset.fb='2';this.src='${esc(p.avatar)}';}else{this.remove();}">
+              onerror="if(!this.dataset.fb){this.dataset.fb='1';this.classList.add('is-model-fallback');this.src='${esc(modelSrc)}';}else if(this.dataset.fb==='1'){this.dataset.fb='2';this.src='${esc(modelBackup)}';}else if(this.dataset.fb==='2'){this.dataset.fb='3';this.src='${esc(p.avatar)}';}else if(this.dataset.fb==='3'){this.dataset.fb='4';this.src='${esc(faceBackup)}';}else{this.remove();}">
           </div>
         </div>
         <div class="more-details player-details-col">
@@ -3418,10 +3426,10 @@ function playerPopup(uuid) {
     ["vitality", "Vitality (HP)", "Max Health ×4"],
     ["armor", "Armor & Enchants", "Armor tier + enchant levels ×4 + reforge bonus + Armor points ×2.5"],
     ["mana", "Max Mana", "(Max Mana − 100 base) ×0.45"],
-    ["artifacts", "Artifacts", "Equipped combat Curios/Artifacts ×22"],
-    ["melee", "Melee Damage", "Attack, Haste, Lifesteal, Stamina + Attack Damage, Crit, Lifesteal & melee weapon"],
-    ["magic", "Magic Damage", "Magic skill ×3.5 + Spell Power bonus ×250 + Spell Book damage spells (levels ×10) + utility spells & magic curios"],
-    ["ranged", "Ranged Damage", "Archery ×5 + Gunsmith ×4 + Armor Pierce ×4 + Arrow Damage, Draw Speed & ranged weapon"],
+    ["artifacts", "Artifacts", "Survival & support Curios scaled by their buffs + self-buff spells (cosmetics = 0; offensive artifacts count in Melee/Magic)"],
+    ["melee", "Melee Damage", "Attack, Haste, Lifesteal, Stamina + Attack Damage, Crit, melee artifacts & single strongest melee weapon"],
+    ["magic", "Magic Damage", "Spell Book damage spells (levels ×10) + Spell Power & magic artifacts scaled by offensive spell ratio + best magic gear"],
+    ["ranged", "Ranged Damage", "Archery ×5 + Gunsmith ×4 + Armor Pierce ×4 + Arrow Damage, Draw Speed & single strongest ranged weapon"],
   ];
   const bdRows = bdDefs.map(([key, label]) => {
     const val = bd[key] || 0;
