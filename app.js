@@ -3383,11 +3383,12 @@ function playerPopup(uuid) {
     .join("");
 
   const ef = p.equippedSkills || {};
+  const efIdentity = ef.identity || ef.special || "";
   const efLines = [
     ef.guard && `<li><strong>Guard:</strong> ${esc(ef.guard)}</li>`,
     ef.dodge && `<li><strong>Dodge:</strong> ${esc(ef.dodge)}</li>`,
     ef.mover && `<li><strong>Mover:</strong> ${esc(ef.mover)}</li>`,
-    ef.special && `<li><strong>Special:</strong> ${esc(ef.special)}</li>`,
+    efIdentity && `<li><strong>Identity:</strong> ${esc(efIdentity)}</li>`,
     ef.passives?.length && `<li><strong>Passives:</strong> ${esc(ef.passives.join(", "))}</li>`,
   ].filter(Boolean).join("");
 
@@ -3408,7 +3409,7 @@ function playerPopup(uuid) {
       <div class="pwr-bars">${bdRows}</div>
       <h4>All passive skills (${fmtNum(p.totalPassives)} total)</h4>
       <div class="skills-grid">${allSkills}</div>
-      ${efLines ? `<h4>Epic Fight loadout</h4><ul>${efLines}</ul>` : ""}
+      ${efLines ? `<h4>Combat Skills</h4><ul>${efLines}</ul>` : ""}
       <h4>Equipped armor</h4>
       ${armorRows}
       <h4>Artifacts &amp; curios</h4>

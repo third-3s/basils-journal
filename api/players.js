@@ -1,7 +1,7 @@
 const SftpClient = require("ssh2-sftp-client");
 const fs = require("fs");
 const path = require("path");
-const { parsePlayer, sortAndRankPlayers } = require("../lib/parse-players");
+const { parsePlayer, parseScoreboardDat, sortAndRankPlayers } = require("../lib/parse-players");
 
 function cleanHostPort(rawHost, rawPort) {
   let host = String(rawHost || "").trim();
@@ -59,17 +59,33 @@ async function fetchFromSftp() {
     const pdDir = `${worldDir}/playerdata`;
     const datFiles = entries.filter((f) => f.type !== "d" && /\.dat$/i.test(f.name));
 
+    // Fetch usercache.json and world/data/scoreboard.dat (from basils_stats datapack)
     const userMap = {};
-    try {
-      const ucBuf = await sftp.get(worldDir.startsWith("/") ? "/usercache.json" : "usercache.json");
-      const list = JSON.parse(ucBuf.toString("utf8"));
-      for (const entry of list || []) {
-        if (entry?.uuid && entry?.name) {
-          userMap[String(entry.uuid).toLowerCase()] = entry.name;
+    let scoreboardMap = {};
+    const [ucRes, sbRes] = await Promise.allSettled([
+      sftp.get(worldDir.startsWith("/") ? "/usercache.json" : "usercache.json"),
+      sftp.get(`${worldDir}/data/scoreboard.dat`),
+    ]);
+
+    if (ucRes.status === "fulfilled") {
+      try {
+        const list = JSON.parse(ucRes.value.toString("utf8"));
+        for (const entry of list || []) {
+          if (entry?.uuid && entry?.name) {
+            userMap[String(entry.uuid).toLowerCase()] = entry.name;
+          }
         }
+      } catch (_) {
+        /* ignore malformed usercache */
       }
-    } catch (_) {
-      /* usercache.json optional */
+    }
+
+    if (sbRes.status === "fulfilled") {
+      try {
+        scoreboardMap = parseScoreboardDat(sbRes.value);
+      } catch (_) {
+        /* ignore malformed scoreboard.dat */
+      }
     }
 
     const parsed = await runPool(datFiles, 4, async (file) => {
@@ -78,6 +94,7 @@ async function fetchFromSftp() {
         const datBuf = await sftp.get(`${pdDir}/${file.name}`);
         return parsePlayer(uuid, datBuf, {
           usercacheName: userMap[uuid] || "",
+          scoreboardMap,
         });
       } catch (_) {
         return null;
@@ -88,6 +105,7 @@ async function fetchFromSftp() {
     return {
       source: "pebblehost-sftp",
       updatedAt: new Date().toISOString(),
+      liveSynced: players.filter((p) => p.hasLiveStats).length,
       players: sortAndRankPlayers(players),
     };
   } finally {

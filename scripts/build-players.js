@@ -1,10 +1,11 @@
 const fs = require("fs");
 const path = require("path");
-const { parsePlayer, sortAndRankPlayers } = require("../lib/parse-players");
+const { parsePlayer, parseScoreboardDat, sortAndRankPlayers } = require("../lib/parse-players");
 
 const rootDir = path.resolve(__dirname, "..");
 const pdDir = path.join(rootDir, "playerdata");
 const usercachePath = path.join(rootDir, "usercache.json");
+const scoreboardPath = path.join(rootDir, "scoreboard.dat");
 const outPath = path.join(rootDir, "players.json");
 
 const userMap = {};
@@ -18,6 +19,15 @@ if (fs.existsSync(usercachePath)) {
     }
   } catch (e) {
     console.warn("Could not parse usercache.json:", e.message);
+  }
+}
+
+let scoreboardMap = {};
+if (fs.existsSync(scoreboardPath)) {
+  try {
+    scoreboardMap = parseScoreboardDat(fs.readFileSync(scoreboardPath));
+  } catch (e) {
+    console.warn("Could not parse scoreboard.dat:", e.message);
   }
 }
 
@@ -35,6 +45,7 @@ for (const file of datFiles) {
   players.push(
     parsePlayer(uuid, datBuf, {
       usercacheName: userMap[uuid] || "",
+      scoreboardMap,
     })
   );
 }
