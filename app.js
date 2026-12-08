@@ -3212,24 +3212,26 @@ function getPlayerCombatStats(p) {
     melee: Math.max(...list.map((x) => Number(x.breakdown?.melee || 0)), 1),
     magic: Math.max(...list.map((x) => Number(x.breakdown?.magic || 0)), 1),
     ranged: Math.max(...list.map((x) => Number(x.breakdown?.ranged || 0)), 1),
+    mobility: Math.max(...list.map((x) => Number(x.breakdown?.mobility || 0)), 1),
   };
   const byKey = {};
   for (const row of p.statBreakdown || []) byKey[row.key] = row;
   const bn = p.breakdownNotes || {};
   const defs = [
-    { key: "hp", label: "Max Health", num: Number(p.maxHp || 0), suffix: " HP", fallbackDetail: bn.vitality || `${fmtNum(p.maxHp || 0)} Max HP` },
-    { key: "armor", label: "Armor", num: Number(p.armorPoints || 0), suffix: "", fallbackDetail: bn.armor || `${fmtNum(p.armorPoints || 0)} Armor` },
-    { key: "mana", label: "Max Mana", num: Number(p.maxMana || 0), suffix: "", fallbackDetail: bn.mana || `${fmtNum(p.maxMana || 0)} Max Mana` },
-    { key: "melee", label: "Melee Damage", num: Number(p.breakdown?.melee || 0), suffix: "", fallbackDetail: bn.melee || "Base melee stats" },
-    { key: "magic", label: "Magic Damage", num: Number(p.breakdown?.magic || 0), suffix: "", fallbackDetail: bn.magic || "No offensive magic bonuses" },
-    { key: "ranged", label: "Ranged Damage", num: Number(p.breakdown?.ranged || 0), suffix: "", fallbackDetail: bn.ranged || "No ranged bonuses" },
+    { key: "hp", label: "Max Health", num: Number(p.maxHp || 0), fallbackDetail: bn.vitality || `${fmtNum(p.maxHp || 0)} Max HP` },
+    { key: "armor", label: "Armor", num: Number(p.armorPoints || 0), fallbackDetail: bn.armor || `${fmtNum(p.armorPoints || 0)} Armor` },
+    { key: "mana", label: "Max Mana", num: Number(p.maxMana || 0), fallbackDetail: bn.mana || `${fmtNum(p.maxMana || 0)} Max Mana` },
+    { key: "melee", label: "Melee Damage", num: Number(p.breakdown?.melee || 0), fallbackDetail: bn.melee || "Base melee stats" },
+    { key: "magic", label: "Magic Damage", num: Number(p.breakdown?.magic || 0), fallbackDetail: bn.magic || "No offensive magic bonuses" },
+    { key: "ranged", label: "Ranged Damage", num: Number(p.breakdown?.ranged || 0), fallbackDetail: bn.ranged || "No ranged bonuses" },
+    { key: "mobility", label: "Mobility", num: Number(p.breakdown?.mobility || 0), fallbackDetail: bn.mobility || "No mobility bonuses" },
   ];
   return defs.map((d) => {
     const raw = byKey[d.key];
     const num = Number(raw?.num ?? d.num);
     const max = maxes[d.key] || 1;
     const pct = num > 0 ? Math.max(2, Math.min(100, Math.round((num / max) * 100))) : 0;
-    const displayVal = `${fmtNum(num)}${d.suffix}`;
+    const displayVal = fmtNum(num);
     return {
       key: d.key,
       label: d.label,
@@ -3286,6 +3288,7 @@ function renderPlayerEntry(animate = false) {
   const modelBackup = `https://vzge.me/full/384/${encodeURIComponent(p.uuid)}.png`;
   const faceBackup = `https://vzge.me/face/128/${encodeURIComponent(p.uuid)}.png`;
   const className = p.role || "Adventurer";
+  const rankNum = p.position || (shown.indexOf(p) + 1);
 
   el.innerHTML = `
     <div class="boss-entry player-entry">
@@ -3301,10 +3304,8 @@ function renderPlayerEntry(animate = false) {
         </div>
       </div>
       <div class="boss-stats player-stats-bar">
+        <div><b>#${fmtNum(rankNum)}</b><small>Rank</small></div>
         <div><b>${fmtNum(p.power)}</b><small>Power</small></div>
-        <div><b>${fmtNum(p.maxHp)} HP</b><small>Max Health</small></div>
-        <div><b>${fmtNum(p.armorPoints ?? 0)}</b><small>Armor</small></div>
-        <div><b>${fmtNum(p.maxMana ?? 100)}</b><small>Max Mana</small></div>
         <div><b>${fmtNum(p.totalPassives)}</b><small>Passives</small></div>
       </div>
       <div class="boss-body player-body">
@@ -3432,11 +3433,12 @@ function playerPopup(uuid) {
     ["vitality", "Vitality (HP)", "Max Health ×4"],
     ["armor", "Armor & Enchants", "Armor tier + enchant levels ×4 + reforge bonus + Armor points ×2.5"],
     ["mana", "Max Mana", "(Max Mana − 100 base) ×0.45"],
-    ["artifacts", "Artifacts", "Survival & support Curios scaled by their buffs (cosmetics = 0; offensive artifacts count in Melee/Magic)"],
-    ["melee", "Melee Damage", "Attack, Haste, Lifesteal, Stamina + Attack Damage, Crit, melee artifacts & single strongest melee weapon"],
+    ["artifacts", "Artifacts", "Survival & support Curios scaled by their buffs (cosmetics = 0; offensive & speed curios count in Melee/Magic/Mobility)"],
+    ["melee", "Melee Damage", "Attack, Lifesteal, Stamina + Attack Damage, Crit, melee artifacts & single strongest melee weapon"],
     ["magic", "Magic Damage", "Mob-damaging spells in Spell Books (levels ×10) + Spell Power, staves & offensive magic curios scaled by damage-spell ratio (buffs/debuffs = 0 Magic Dmg)"],
     ["magicUtility", "Magic Utility", "Self-buff, debuff & utility spells in Spell Books (levels ×3, max +90) + casting-utility curios (Cooldown/Cast Time Rings, Concentration Amulet, Spell Books)"],
     ["ranged", "Ranged Damage", "Archery ×5 + Gunsmith ×4 + Armor Pierce ×4 + Arrow Damage, Draw Speed & single strongest ranged weapon"],
+    ["mobility", "Mobility", "Haste ×3 + Agility ×3 + attack speed & movement speed curios (Feral Claws, Bunny Hoppers, Silver Cat Tail, etc.)"],
   ];
   const bdRows = bdDefs.map(([key, label]) => {
     const val = bd[key] || 0;
@@ -3449,10 +3451,6 @@ function playerPopup(uuid) {
     const note = bn[key] || fallback;
     return `<li><strong>${esc(label)} (+${fmtNum(val)}):</strong> ${esc(note)}</li>`;
   }).join("");
-
-  const statBreakdownRows = getPlayerCombatStats(p)
-    .map((s) => `<li><strong>${esc(s.label)} (${esc(s.displayVal)}):</strong> ${esc(s.detail)}</li>`)
-    .join("");
 
   const allSkills = Object.entries(p.skills || {})
     .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
@@ -3486,10 +3484,6 @@ function playerPopup(uuid) {
       <details class="pwr-formula">
         <summary>How power is calculated</summary>
         <ul>${formulaRows}</ul>
-      </details>
-      <details class="pwr-formula stat-breakdown-details">
-        <summary>Stat breakdown</summary>
-        <ul>${statBreakdownRows}</ul>
       </details>
       <h4>All passive skills (${fmtNum(p.totalPassives)} total)</h4>
       <div class="skills-grid">${allSkills}</div>
