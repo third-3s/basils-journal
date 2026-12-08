@@ -1,8 +1,8 @@
-const SftpClient = require("ssh2-sftp-client");
 const fs = require("fs");
 const os = require("os");
 const path = require("path");
-const { parseScoreboardDat, overlayLiveScores, sortAndRankPlayers } = require("../lib/parse-players");
+const { parsePlayer, parseScoreboardDat, overlayLiveScores, matchesPlayerList, sortAndRankPlayers } = require("../lib/parse-players");
+const playersConfig = require("../players-config");
 
 function cleanHostPort(rawHost, rawPort) {
   let host = String(rawHost || "").trim();
@@ -23,10 +23,72 @@ async function downloadBuffer(sftp, remotePath, tmpFile) {
   return buf;
 }
 
+function loadLocalStaticPlayers(rootDir, knownMcNames = {}) {
+  const pdDir = path.join(rootDir, "playerdata");
+  const byUuid = {};
+  if (!fs.existsSync(pdDir)) return byUuid;
+  for (const file of fs.readdirSync(pdDir)) {
+    if (!/\.dat$/i.test(file)) continue;
+    const uuid = file.replace(/\.dat$/i, "").toLowerCase();
+    try {
+      const datBuf = fs.readFileSync(path.join(pdDir, file));
+      const p = parsePlayer(uuid, datBuf, {
+        usercacheName: knownMcNames[uuid] || "",
+        scoreboardMap: null,
+      });
+      byUuid[uuid] = { ...p, isStatic: true };
+    } catch (_) {
+      /* skip unreadable local dat */
+    }
+  }
+  return byUuid;
+}
+
+function applyRosterOverrides(players, localByUuid, userMap = {}) {
+  const hidden = playersConfig.hiddenPlayers || [];
+  const statics = playersConfig.staticPlayers || [];
+  const out = [];
+  const seen = new Set();
+
+  for (const p of players || []) {
+    const uuid = String(p.uuid || "").toLowerCase();
+    const ucName = userMap[uuid] || p.mcName || "";
+    const local = localByUuid[uuid];
+    const info = { uuid, name: local?.name || p.name, mcName: ucName || local?.mcName || p.mcName, usercacheName: ucName };
+    if (matchesPlayerList(hidden, info) || matchesPlayerList(hidden, p)) continue;
+
+    if (matchesPlayerList(statics, info) || matchesPlayerList(statics, p)) {
+      if (local) {
+        out.push({ ...local, mcName: ucName || local.mcName, isStatic: true });
+      } else {
+        out.push({ ...p, isStatic: true });
+      }
+      seen.add(uuid);
+      continue;
+    }
+
+    out.push(p);
+    seen.add(uuid);
+  }
+
+  // Include any static players that exist in ./playerdata/ even if they aren't in players.json yet
+  for (const [uuid, local] of Object.entries(localByUuid)) {
+    if (seen.has(uuid)) continue;
+    if (matchesPlayerList(hidden, local)) continue;
+    if (playersConfig.useLocalPlayerdataOnly || matchesPlayerList(statics, local)) {
+      const ucName = userMap[uuid] || "";
+      out.push({ ...local, mcName: ucName || local.mcName, isStatic: true });
+      seen.add(uuid);
+    }
+  }
+
+  return out;
+}
+
 // Fast live sync: downloads ONLY usercache.json (~1 KB) + world/data/scoreboard.dat (~5 KB)
 // and overlays exact live in-game attributes onto the players.json roster (~1-2 seconds total).
 // Full .dat roster sync (gear, passives, new players) runs via scripts/sync-sftp.js / GitHub Actions.
-async function fetchLiveOverlay(basePlayers, trace) {
+async function fetchLiveOverlay(basePlayers, localByUuid, trace) {
   const started = Date.now();
   const { host, port } = cleanHostPort(process.env.PEBBLE_SFTP_HOST, process.env.PEBBLE_SFTP_PORT);
   const username = (process.env.PEBBLE_SFTP_USER || "").trim();
@@ -38,6 +100,7 @@ async function fetchLiveOverlay(basePlayers, trace) {
     return null;
   }
 
+  const SftpClient = require("ssh2-sftp-client");
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "bj-sftp-"));
   const sftp = new SftpClient();
   trace.stage = `connect(${host}:${port})`;
@@ -85,11 +148,14 @@ async function fetchLiveOverlay(basePlayers, trace) {
       scoreboardMap = parseScoreboardDat(sbBuf);
     }
 
-    const updated = basePlayers.map((p) =>
-      overlayLiveScores(p, {
-        usercacheName: userMap[String(p.uuid || "").toLowerCase()] || "",
-        scoreboardMap,
-      })
+    const prepared = applyRosterOverrides(basePlayers, localByUuid, userMap);
+    const updated = prepared.map((p) =>
+      p.isStatic
+        ? p
+        : overlayLiveScores(p, {
+            usercacheName: userMap[String(p.uuid || "").toLowerCase()] || "",
+            scoreboardMap,
+          })
     );
 
     trace.stage = "done";
@@ -97,7 +163,7 @@ async function fetchLiveOverlay(basePlayers, trace) {
       source: "pebblehost-sftp",
       updatedAt: new Date().toISOString(),
       elapsedMs: Date.now() - started,
-      liveSynced: updated.filter((p) => p.hasLiveStats).length,
+      liveSynced: updated.filter((p) => p.hasLiveStats && !p.isStatic).length,
       scoreboardPlayers: Object.keys(scoreboardMap),
       players: sortAndRankPlayers(updated),
     };
@@ -120,9 +186,10 @@ function withTimeout(promise, ms, trace) {
 module.exports = async function handler(req, res) {
   res.setHeader("Content-Type", "application/json; charset=utf-8");
 
+  const rootDir = process.cwd();
   let snap = null;
   try {
-    const snapPath = path.join(process.cwd(), "players.json");
+    const snapPath = path.join(rootDir, "players.json");
     if (fs.existsSync(snapPath)) {
       snap = JSON.parse(fs.readFileSync(snapPath, "utf8"));
     }
@@ -131,12 +198,31 @@ module.exports = async function handler(req, res) {
   }
 
   const basePlayers = Array.isArray(snap?.players) ? snap.players : [];
+  const knownMcNames = {};
+  for (const p of basePlayers) {
+    if (p?.uuid && p?.mcName) knownMcNames[String(p.uuid).toLowerCase()] = p.mcName;
+  }
+  const localByUuid = loadLocalStaticPlayers(rootDir, knownMcNames);
+
+  // Global local-only mode: bypass SFTP completely and serve directly from ./playerdata/
+  if (playersConfig.useLocalPlayerdataOnly) {
+    const hidden = playersConfig.hiddenPlayers || [];
+    const localList = Object.values(localByUuid).filter((p) => !matchesPlayerList(hidden, p));
+    res.setHeader("Cache-Control", "public, s-maxage=60, stale-while-revalidate=300");
+    return res.status(200).json({
+      source: "local-playerdata",
+      updatedAt: snap?.updatedAt || new Date().toISOString(),
+      liveSynced: 0,
+      players: sortAndRankPlayers(localList),
+    });
+  }
+
   const trace = { stage: "init" };
   let sftpError = "";
 
   if (basePlayers.length) {
     try {
-      const live = await withTimeout(fetchLiveOverlay(basePlayers, trace), 18000, trace);
+      const live = await withTimeout(fetchLiveOverlay(basePlayers, localByUuid, trace), 18000, trace);
       if (live && live.players.length) {
         res.setHeader("Cache-Control", "public, s-maxage=60, stale-while-revalidate=300");
         return res.status(200).json(live);
@@ -148,8 +234,13 @@ module.exports = async function handler(req, res) {
   }
 
   if (snap) {
+    const fallbackPlayers = sortAndRankPlayers(applyRosterOverrides(basePlayers, localByUuid));
     res.setHeader("Cache-Control", "public, s-maxage=60, stale-while-revalidate=300");
-    return res.status(200).json(sftpError ? { ...snap, sftpError } : snap);
+    return res.status(200).json(
+      sftpError
+        ? { ...snap, players: fallbackPlayers, sftpError }
+        : { ...snap, players: fallbackPlayers }
+    );
   }
 
   return res.status(200).json({

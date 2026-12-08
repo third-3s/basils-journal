@@ -1,8 +1,8 @@
-const SftpClient = require("ssh2-sftp-client");
 const fs = require("fs");
 const os = require("os");
 const path = require("path");
-const { parsePlayer, parseScoreboardDat, sortAndRankPlayers } = require("../lib/parse-players");
+const { parsePlayer, parseScoreboardDat, matchesPlayerList, sortAndRankPlayers } = require("../lib/parse-players");
+const playersConfig = require("../players-config");
 
 function cleanHostPort(rawHost, rawPort) {
   let host = String(rawHost || "").trim();
@@ -23,7 +23,65 @@ async function downloadBuffer(sftp, remotePath, tmpFile) {
   return buf;
 }
 
+function loadLocalPlayerdata(rootDir, knownMcNames = {}) {
+  const pdDir = path.join(rootDir, "playerdata");
+  const byUuid = {};
+  if (!fs.existsSync(pdDir)) return byUuid;
+  for (const file of fs.readdirSync(pdDir)) {
+    if (!/\.dat$/i.test(file)) continue;
+    const uuid = file.replace(/\.dat$/i, "").toLowerCase();
+    try {
+      const datBuf = fs.readFileSync(path.join(pdDir, file));
+      const p = parsePlayer(uuid, datBuf, {
+        usercacheName: knownMcNames[uuid] || "",
+        scoreboardMap: null,
+      });
+      byUuid[uuid] = { ...p, isStatic: true };
+    } catch (err) {
+      console.warn(`Local playerdata ${file} skipped (${err.message})`);
+    }
+  }
+  return byUuid;
+}
+
 async function main() {
+  const rootDir = path.resolve(__dirname, "..");
+  const outPath = path.join(rootDir, "players.json");
+  const hidden = playersConfig.hiddenPlayers || [];
+  const statics = playersConfig.staticPlayers || [];
+
+  // Preserve known mcNames from existing players.json as fallback for static local files
+  const prevMcNames = {};
+  let prevJson = null;
+  try {
+    prevJson = JSON.parse(fs.readFileSync(outPath, "utf8"));
+    for (const p of prevJson?.players || []) {
+      if (p?.uuid && p?.mcName) prevMcNames[String(p.uuid).toLowerCase()] = p.mcName;
+    }
+  } catch (_) {
+    /* no previous file */
+  }
+
+  // Global local-only mode: read purely from ./playerdata/ without connecting to PebbleHost
+  if (playersConfig.useLocalPlayerdataOnly) {
+    const localByUuid = loadLocalPlayerdata(rootDir, prevMcNames);
+    const players = Object.values(localByUuid).filter((p) => !matchesPlayerList(hidden, p));
+    const rankedPlayers = sortAndRankPlayers(players);
+    if (prevJson && JSON.stringify(prevJson.players) === JSON.stringify(rankedPlayers)) {
+      console.log("No player changes (local-only mode); players.json left untouched.");
+      return;
+    }
+    const output = {
+      source: "local-playerdata",
+      updatedAt: new Date().toISOString(),
+      liveSynced: 0,
+      players: rankedPlayers,
+    };
+    fs.writeFileSync(outPath, JSON.stringify(output, null, 2) + "\n", "utf8");
+    console.log(`Saved ${output.players.length} local players to ${outPath}`);
+    return;
+  }
+
   const { host, port } = cleanHostPort(process.env.PEBBLE_SFTP_HOST, process.env.PEBBLE_SFTP_PORT);
   const username = (process.env.PEBBLE_SFTP_USER || "").trim();
   const password = process.env.PEBBLE_SFTP_PASSWORD || "";
@@ -34,6 +92,7 @@ async function main() {
     process.exit(1);
   }
 
+  const SftpClient = require("ssh2-sftp-client");
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "bj-sync-"));
   const sftp = new SftpClient();
   console.log(`Connecting to ${host}:${port}...`);
@@ -53,7 +112,7 @@ async function main() {
     const datFiles = entries.filter((f) => f.type !== "d" && /\.dat$/i.test(f.name));
     console.log(`Found ${datFiles.length} playerdata files in ${pdDir}`);
 
-    const userMap = {};
+    const userMap = { ...prevMcNames };
     try {
       const ucBuf = await downloadBuffer(
         sftp,
@@ -80,39 +139,77 @@ async function main() {
       console.warn("scoreboard.dat unavailable");
     }
 
+    const localByUuid = loadLocalPlayerdata(rootDir, userMap);
     const players = [];
+    const seen = new Set();
+
     for (let i = 0; i < datFiles.length; i++) {
       const file = datFiles[i];
       const uuid = file.name.replace(/\.dat$/i, "").toLowerCase();
+      const ucName = userMap[uuid] || "";
+      const local = localByUuid[uuid];
+      const preInfo = { uuid, name: local?.name, mcName: ucName || local?.mcName, usercacheName: ucName };
+
+      if (matchesPlayerList(hidden, preInfo)) {
+        console.log(`  [${i + 1}/${datFiles.length}] ${file.name}... hidden (removed by players-config.js)`);
+        seen.add(uuid);
+        continue;
+      }
+
+      if (local && matchesPlayerList(statics, preInfo)) {
+        const sp = { ...local, mcName: ucName || local.mcName, isStatic: true };
+        players.push(sp);
+        seen.add(uuid);
+        console.log(`  [${i + 1}/${datFiles.length}] ${file.name}... ${sp.name} (${sp.role}, ${sp.power} PWR, static local)`);
+        continue;
+      }
+
       process.stdout.write(`  [${i + 1}/${datFiles.length}] ${file.name}... `);
       try {
         const datBuf = await downloadBuffer(sftp, `${pdDir}/${file.name}`, path.join(tmpDir, `${uuid}.dat`));
-        const p = parsePlayer(uuid, datBuf, { usercacheName: userMap[uuid] || "", scoreboardMap });
+        const p = parsePlayer(uuid, datBuf, { usercacheName: ucName, scoreboardMap });
+        if (matchesPlayerList(hidden, p)) {
+          console.log(`${p.name} — hidden (removed by players-config.js)`);
+          seen.add(uuid);
+          continue;
+        }
+        if (matchesPlayerList(statics, p)) {
+          const sp = local ? { ...local, mcName: ucName || local.mcName, isStatic: true } : { ...p, isStatic: true };
+          players.push(sp);
+          seen.add(uuid);
+          console.log(`${sp.name} (${sp.role}, ${sp.power} PWR, static)`);
+          continue;
+        }
         players.push(p);
+        seen.add(uuid);
         console.log(`${p.name} (${p.role}, ${p.power} PWR, live=${p.hasLiveStats})`);
       } catch (err) {
         console.log(`skipped (${err.message})`);
       }
     }
 
-    const outPath = path.resolve(__dirname, "..", "players.json");
+    // Include any static players that only exist in ./playerdata/
+    for (const [uuid, local] of Object.entries(localByUuid)) {
+      if (seen.has(uuid)) continue;
+      if (matchesPlayerList(hidden, local)) continue;
+      if (matchesPlayerList(statics, local)) {
+        players.push({ ...local, isStatic: true });
+        console.log(`  [local] ${local.name} (${local.role}, ${local.power} PWR, static local)`);
+      }
+    }
+
     const rankedPlayers = sortAndRankPlayers(players);
 
     // Skip writing when nothing but the timestamp changed (avoids a commit + Vercel redeploy every run)
-    try {
-      const prev = JSON.parse(fs.readFileSync(outPath, "utf8"));
-      if (JSON.stringify(prev.players) === JSON.stringify(rankedPlayers)) {
-        console.log("No player changes; players.json left untouched.");
-        return;
-      }
-    } catch (_) {
-      /* no previous file */
+    if (prevJson && JSON.stringify(prevJson.players) === JSON.stringify(rankedPlayers)) {
+      console.log("No player changes; players.json left untouched.");
+      return;
     }
 
     const output = {
       source: "pebblehost-sftp",
       updatedAt: new Date().toISOString(),
-      liveSynced: players.filter((p) => p.hasLiveStats).length,
+      liveSynced: players.filter((p) => p.hasLiveStats && !p.isStatic).length,
       players: rankedPlayers,
     };
     fs.writeFileSync(outPath, JSON.stringify(output, null, 2) + "\n", "utf8");

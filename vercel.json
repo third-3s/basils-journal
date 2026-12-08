@@ -1,7 +1,8 @@
 {
   "functions": {
     "api/players.js": {
-      "maxDuration": 25
+      "maxDuration": 25,
+      "includeFiles": "playerdata/*.dat"
     }
   }
 }

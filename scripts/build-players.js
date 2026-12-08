@@ -1,6 +1,7 @@
 const fs = require("fs");
 const path = require("path");
-const { parsePlayer, parseScoreboardDat, sortAndRankPlayers } = require("../lib/parse-players");
+const { parsePlayer, parseScoreboardDat, matchesPlayerList, sortAndRankPlayers } = require("../lib/parse-players");
+const playersConfig = require("../players-config");
 
 const rootDir = path.resolve(__dirname, "..");
 const pdDir = path.join(rootDir, "playerdata");
@@ -9,6 +10,16 @@ const scoreboardPath = path.join(rootDir, "scoreboard.dat");
 const outPath = path.join(rootDir, "players.json");
 
 const userMap = {};
+if (fs.existsSync(outPath)) {
+  try {
+    const prev = JSON.parse(fs.readFileSync(outPath, "utf8"));
+    for (const p of prev?.players || []) {
+      if (p?.uuid && p?.mcName) userMap[String(p.uuid).toLowerCase()] = p.mcName;
+    }
+  } catch (_) {
+    /* ignore */
+  }
+}
 if (fs.existsSync(usercachePath)) {
   try {
     const list = JSON.parse(fs.readFileSync(usercachePath, "utf8"));
@@ -36,22 +47,31 @@ if (!fs.existsSync(pdDir)) {
   process.exit(1);
 }
 
+const hidden = playersConfig.hiddenPlayers || [];
+const statics = playersConfig.staticPlayers || [];
 const datFiles = fs.readdirSync(pdDir).filter((f) => f.endsWith(".dat"));
 const players = [];
 
 for (const file of datFiles) {
   const uuid = file.replace(/\.dat$/i, "").toLowerCase();
   const datBuf = fs.readFileSync(path.join(pdDir, file));
-  players.push(
-    parsePlayer(uuid, datBuf, {
-      usercacheName: userMap[uuid] || "",
-      scoreboardMap,
-    })
-  );
+  const raw = parsePlayer(uuid, datBuf, {
+    usercacheName: userMap[uuid] || "",
+    scoreboardMap: null,
+  });
+  if (matchesPlayerList(hidden, raw)) continue;
+  const isStatic = Boolean(playersConfig.useLocalPlayerdataOnly || matchesPlayerList(statics, raw));
+  const p = isStatic
+    ? { ...raw, isStatic: true }
+    : parsePlayer(uuid, datBuf, {
+        usercacheName: userMap[uuid] || "",
+        scoreboardMap,
+      });
+  players.push(p);
 }
 
 const output = {
-  source: "snapshot",
+  source: "local-playerdata",
   updatedAt: new Date().toISOString(),
   players: sortAndRankPlayers(players),
 };
@@ -60,6 +80,6 @@ fs.writeFileSync(outPath, JSON.stringify(output, null, 2) + "\n", "utf8");
 console.log(`Generated ${outPath} with ${output.players.length} players:`);
 for (const p of output.players) {
   console.log(
-    `  #${p.position} [${p.role.padEnd(10)}] ${p.name.padEnd(12)} Power: ${String(p.power).padStart(4)} | HP: ${String(p.maxHp).padStart(3)} | Armor: ${String(p.armorPoints).padStart(3)} | Mana: ${String(p.maxMana).padStart(4)} | Passives: ${String(p.totalPassives).padStart(3)}`
+    `  #${p.position} [${p.role.padEnd(13)}] ${p.name.padEnd(12)} Power: ${String(p.power).padStart(4)} | HP: ${String(p.maxHp).padStart(3)} | Armor: ${String(p.armorPoints).padStart(3)} | Mana: ${String(p.maxMana).padStart(4)} | Passives: ${String(p.totalPassives).padStart(3)}${p.isStatic ? " (static)" : ""}`
   );
 }

@@ -3073,29 +3073,29 @@ const CLASS_RANKS = [
 ];
 
 // High skill = 40+ (max 50) · Moderate skill = 25+ · High crit = 25%+ crit chance
-// Buff magic = Magic 30+ with low Magic Damage and more self-buff spells than damage spells
+// Magic Utility = Magic 30+ with low Magic Damage and more buff/debuff spells than damage spells
 const PLAYER_CLASSES = [
-  { key: "prodigy", name: "Prodigy", rank: "S", rule: "All passives at level 50", desc: "A master of every discipline." },
+  { key: "prodigy", name: "Prodigy", rank: "S", rule: "All passives = 50", desc: "A master of every discipline." },
 
-  { key: "spellsword", name: "Spellsword", rank: "A", rule: "High attack, buff magic (Attack ≥ 40, Magic ≥ 30 with self-buff spells instead of damage spells)", desc: "Melee fighter who uses magic to buff themselves." },
-  { key: "archmage", name: "Archmage", rank: "A", rule: "High mana, high magic damage (Max Mana ≥ 800 & Magic Damage ≥ 400)", desc: "Supreme spellcaster with a huge mana pool and offensive spells." },
-  { key: "duelist", name: "Duelist", rank: "A", rule: "High attack, high attack speed (Attack ≥ 40 & Haste ≥ 40)", desc: "Fast, precise melee fighter." },
-  { key: "arcane-archer", name: "Arcane Archer", rank: "A", rule: "High archery, buff magic (Archery ≥ 40, Magic ≥ 30 with self-buff spells instead of damage spells)", desc: "Bowman empowered by self-buff magic." },
-  { key: "berserker", name: "Berserker", rank: "A", rule: "High attack, high lifesteal, low defense (Attack ≥ 40, Lifesteal ≥ 40, Defense ≤ 35)", desc: "Reckless melee fighter who heals by dealing damage." },
-  { key: "gunslinger", name: "Gunslinger", rank: "A", rule: "High gunsmith (Gunsmith ≥ 30)", desc: "Firearms specialist." },
-  { key: "juggernaut", name: "Juggernaut", rank: "A", rule: "High HP, high attack (Max HP ≥ 100 & Attack ≥ 40)", desc: "Massive health pool backed by heavy melee." },
-  { key: "sharpshooter", name: "Sharpshooter", rank: "A", rule: "High archery, high crit (Archery ≥ 40 & Crit ≥ 25%)", desc: "Marksman whose arrows hit critically." },
-  { key: "guardian", name: "Guardian", rank: "A", rule: "High defense, high HP (Defense ≥ 40 & Max HP ≥ 100)", desc: "Frontline protector built to absorb punishing hits." },
+  { key: "spellsword", name: "Spellsword", rank: "A", rule: "Attack ≥ 40, Magic Utility", desc: "Melee fighter who uses magic to buff themselves." },
+  { key: "archmage", name: "Archmage", rank: "A", rule: "Max Mana ≥ 800, Magic Damage ≥ 400", desc: "Supreme spellcaster with a huge mana pool and offensive spells." },
+  { key: "duelist", name: "Duelist", rank: "A", rule: "Attack ≥ 40, Haste ≥ 40", desc: "Fast, precise melee fighter." },
+  { key: "arcane-archer", name: "Arcane Archer", rank: "A", rule: "Archery ≥ 40, Magic Utility", desc: "Bowman empowered by self-buff magic." },
+  { key: "berserker", name: "Berserker", rank: "A", rule: "Attack ≥ 40, Lifesteal ≥ 40, Defense ≤ 35", desc: "Reckless melee fighter who heals by dealing damage." },
+  { key: "gunslinger", name: "Gunslinger", rank: "A", rule: "Gunsmith ≥ 30", desc: "Firearms specialist." },
+  { key: "juggernaut", name: "Juggernaut", rank: "A", rule: "Max HP ≥ 100, Attack ≥ 40", desc: "Massive health pool backed by heavy melee." },
+  { key: "sharpshooter", name: "Sharpshooter", rank: "A", rule: "Archery ≥ 40, Crit ≥ 25%", desc: "Marksman whose arrows hit critically." },
+  { key: "guardian", name: "Guardian", rank: "A", rule: "Defense ≥ 40, Max HP ≥ 100", desc: "Frontline protector built to absorb punishing hits." },
 
-  { key: "mage", name: "Mage", rank: "B", rule: "Moderate mana, moderate magic damage (Max Mana ≥ 250 & Magic Damage ≥ 100, or Magic ≥ 45 without high Attack)", desc: "Dedicated caster relying on spells." },
-  { key: "assassin", name: "Assassin", rank: "B", rule: "Moderate attack, high crit/burst (Attack ≥ 25 & Crit ≥ 25%)", desc: "Burst-damage fighter built on critical hits." },
-  { key: "ranger", name: "Ranger", rank: "B", rule: "Moderate archery, moderate speed (Archery ≥ 25 & Agility or Haste ≥ 20)", desc: "Mobile bow fighter." },
-  { key: "gunner", name: "Gunner", rank: "B", rule: "Moderate gunsmith (Gunsmith ≥ 15)", desc: "Competent with firearms." },
-  { key: "warrior", name: "Warrior", rank: "B", rule: "Moderate HP, moderate attack (Max HP ≥ 50 & Attack ≥ 25)", desc: "Solid all-round melee combatant." },
-  { key: "knight", name: "Knight", rank: "B", rule: "Moderate defense, moderate HP (Defense ≥ 25 & Max HP ≥ 50)", desc: "Armored fighter with decent staying power." },
+  { key: "mage", name: "Mage", rank: "B", rule: "Max Mana ≥ 250 & Magic Damage ≥ 100 (or Magic ≥ 45)", desc: "Dedicated caster relying on spells." },
+  { key: "assassin", name: "Assassin", rank: "B", rule: "Attack ≥ 25, Crit ≥ 25%", desc: "Burst-damage fighter built on critical hits." },
+  { key: "ranger", name: "Ranger", rank: "B", rule: "Archery ≥ 25, Agility or Haste ≥ 20", desc: "Mobile bow fighter." },
+  { key: "gunner", name: "Gunner", rank: "B", rule: "Gunsmith ≥ 15", desc: "Competent with firearms." },
+  { key: "warrior", name: "Warrior", rank: "B", rule: "Max HP ≥ 50, Attack ≥ 25", desc: "Solid all-round melee combatant." },
+  { key: "knight", name: "Knight", rank: "B", rule: "Defense ≥ 25, Max HP ≥ 50", desc: "Armored fighter with decent staying power." },
 
   { key: "adventurer", name: "Adventurer", rank: "C", rule: "Passives > 30", desc: "Has started to grow, but with no specialty yet." },
-  { key: "novice", name: "Novice", rank: "C", rule: "No special attributes", desc: "Just starting out." },
+  { key: "novice", name: "Novice", rank: "C", rule: "No special requirements", desc: "Just starting out." },
 ];
 
 const playerRank = (p) => String(p.roleRank || PLAYER_CLASSES.find((c) => c.key === (p.roleKey || slug(p.role || "")))?.rank || "C").toLowerCase();
@@ -3241,8 +3241,6 @@ function renderPlayerEntry(animate = false) {
   const modelBackup = `https://vzge.me/full/384/${encodeURIComponent(p.uuid)}.png`;
   const faceBackup = `https://vzge.me/face/128/${encodeURIComponent(p.uuid)}.png`;
   const className = p.role || "Adventurer";
-  const classKey = p.roleKey || slug(className);
-  const classReason = playerClassReason(p);
 
   el.innerHTML = `
     <div class="boss-entry player-entry">
@@ -3255,7 +3253,6 @@ function renderPlayerEntry(animate = false) {
           <button class="rank-badge class-btn cls-${esc(playerRank(p))}" type="button" data-open="classes" data-key="${esc(p.uuid)}" aria-haspopup="dialog" title="View all classes &amp; requirements">
             <span>${esc(className)}</span><span class="class-q" aria-hidden="true">?</span>
           </button>
-          <span class="class-reason">${esc(classReason)}</span>
         </div>
       </div>
       <div class="boss-stats player-stats-bar">
@@ -3381,9 +3378,10 @@ function playerPopup(uuid) {
     ["vitality", "Vitality (HP)", "Max Health ×4"],
     ["armor", "Armor & Enchants", "Armor tier + enchant levels ×4 + reforge bonus + Armor points ×2.5"],
     ["mana", "Max Mana", "(Max Mana − 100 base) ×0.45"],
-    ["artifacts", "Artifacts", "Survival & support Curios scaled by their buffs + buff/debuff spells (cosmetics = 0; offensive artifacts count in Melee/Magic)"],
+    ["artifacts", "Artifacts", "Survival & support Curios scaled by their buffs (cosmetics = 0; offensive artifacts count in Melee/Magic)"],
     ["melee", "Melee Damage", "Attack, Haste, Lifesteal, Stamina + Attack Damage, Crit, melee artifacts & single strongest melee weapon"],
     ["magic", "Magic Damage", "Mob-damaging spells in Spell Books (levels ×10) + Spell Power, staves & magic artifacts scaled by damage-spell ratio (buffs/debuffs = 0 Magic Dmg)"],
+    ["magicUtility", "Magic Utility", "Self-buff, debuff & utility spells in Spell Books / imbued gear (levels ×3, capped at +90)"],
     ["ranged", "Ranged Damage", "Archery ×5 + Gunsmith ×4 + Armor Pierce ×4 + Arrow Damage, Draw Speed & single strongest ranged weapon"],
   ];
   const bdRows = bdDefs.map(([key, label]) => {
@@ -3444,12 +3442,6 @@ function playerPopup(uuid) {
 function classesPopup(uuid) {
   const p = playerById(uuid);
   const activeKey = p ? (p.roleKey || slug(p.role || "adventurer")) : "";
-  const activeName = p ? (p.role || "Adventurer") : "";
-  const reason = p ? playerClassReason(p) : "";
-  const sb = p?.spellbooks;
-  const sbLine = sb && sb.totalSpells > 0
-    ? ` · Spell Books: ${sb.damageSpells}/${sb.totalSpells} damage spells`
-    : "";
 
   const rows = CLASS_RANKS.map((r) => {
     const rk = r.key.toLowerCase();
@@ -3461,7 +3453,7 @@ function classesPopup(uuid) {
           <span class="rank-badge cls-${rk}">${esc(c.name)}</span>
           ${isCurrent ? `<span class="class-current-tag">Current Class</span>` : ""}
         </div>
-        <p class="class-row-rule"><strong>Requirement:</strong> ${esc(c.rule)}</p>
+        <p class="class-row-rule"><strong>Requirements:</strong> ${esc(c.rule)}</p>
         <p class="class-row-desc">${esc(c.desc)}</p>
       </li>`;
     }).join("");
@@ -3471,8 +3463,6 @@ function classesPopup(uuid) {
   return `
     <div class="m-head"><h3 id="modal-title">Player Classes</h3></div>
     <div class="detail">
-      ${p ? `<p class="class-summary"><strong>${esc(p.name)}</strong> is a <strong>${esc(activeName)}</strong> — ${esc(reason)}${esc(sbLine)}.</p>` : ""}
-      <p class="class-intro">Classes are ranked S to C. A player gets the highest-ranked class they qualify for, based on their skills, stats, and Spell Book spells.</p>
       <ul class="class-tiers">${rows}</ul>
     </div>`;
 }
