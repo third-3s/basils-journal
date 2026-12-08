@@ -3417,28 +3417,18 @@ function statBreakdownPopup(uuid) {
   const p = playerById(uuid);
   if (!p) return "";
   const combatStats = getPlayerCombatStats(p);
-  const cards = combatStats.map((s) => {
-    const parts = String(s.detail || "").includes(" · ")
-      ? String(s.detail).split(" · ").filter(Boolean)
-      : [s.detail];
-    const body = parts.length > 1
-      ? `<div class="stat-bd-tags">${parts.map((part) => `<span class="stat-bd-tag">${esc(part)}</span>`).join("")}</div>`
-      : `<p class="stat-bd-text">${esc(parts[0] || "")}</p>`;
-    return `
-      <li class="stat-bd-card${s.num === 0 ? " is-zero" : ""}">
-        <div class="stat-bd-head">
-          <span class="stat-bd-name">${esc(s.label)}</span>
-          <span class="stat-bd-score"><b>${esc(s.displayVal)}</b><small>/ ${fmtNum(s.max)} max</small></span>
-        </div>
-        <div class="pwr-track combat-stat-track"><i style="width:${s.pct}%"></i></div>
-        ${body}
-      </li>`;
-  }).join("");
+  const rows = combatStats.map((s) => `
+    <li class="bd-row${s.num === 0 ? " is-zero" : ""}">
+      <div class="bd-row-head">
+        <strong>${esc(s.label)}</strong>
+        <span class="bd-row-val"><b>${esc(s.displayVal)}</b><small>/ ${fmtNum(s.max)}</small></span>
+      </div>
+      <p class="bd-row-note">${esc(s.detail)}</p>
+    </li>`).join("");
   return `
     <div class="m-head"><h3 id="modal-title">${esc(p.name)} — Stat breakdown</h3></div>
     <div class="detail">
-      <p class="stat-bd-intro">Bars scale against the highest value on the server for each stat.</p>
-      <ul class="stat-bd-list">${cards}</ul>
+      <ul class="bd-list">${rows}</ul>
     </div>`;
 }
 
@@ -3448,17 +3438,17 @@ function playerPopup(uuid) {
   const bd = p.breakdown || {};
   const bn = p.breakdownNotes || {};
   const bdDefs = [
-    ["passives", "Passives", "Combat passive levels ×2 + Utility levels ×1 (excluding starting lv 1)"],
-    ["combatPassives", "Combat Passives", "Epic Fight skill tree nodes unlocked ×10"],
+    ["passives", "Passives", "Combat lv ×2 + Utility lv ×1"],
+    ["combatPassives", "Combat Passives", "Unlocked skill tree nodes ×10"],
     ["vitality", "Vitality (HP)", "Max Health ×4"],
-    ["armor", "Armor & Enchants", "Per piece: base tier (20–75) + enchants (lv ×4, cap 20/pc) + reforge (+10/+18/+30), plus Armor ×2.5"],
-    ["mana", "Max Mana", "(Max Mana − 100 base) ×0.45"],
-    ["artifacts", "Artifacts", "Survival & support curios scaled by buff (cosmetics = 0; offensive & speed curios count in Melee/Magic/Mobility)"],
-    ["melee", "Melee Damage", "Attack ×3 + Lifesteal ×2 + Stamina ×1 + Attack Damage + Crit + Lifesteal + melee curios + strongest melee weapon"],
-    ["magic", "Magic Damage", "Book damage spells (lv ×10, cap 60) + Spell Power, staves & offensive magic curios scaled by damage-spell ratio"],
-    ["magicUtility", "Magic Utility", "Buff, debuff & utility spells (lv ×3, cap 30) + casting curios (Cooldown/Cast Time Rings, Concentration Amulet, Spell Books)"],
-    ["ranged", "Ranged Damage", "Archery ×5 + Gunsmith ×4 + Armor Pierce ×4 + Arrow Damage, Draw Speed & strongest ranged weapon"],
-    ["mobility", "Mobility", "Haste ×3 + Agility ×3 + attack speed & movement speed curios (Feral Claws, Bunny Hoppers, Silver Cat Tail, etc.)"],
+    ["armor", "Armor & Enchants", "Piece tier + enchants ×4 + reforges + Armor ×2.5"],
+    ["mana", "Max Mana", "(Max Mana − 100) ×0.45"],
+    ["artifacts", "Artifacts", "Survival & support curios"],
+    ["melee", "Melee Damage", "Melee skills, stats, curios & best weapon"],
+    ["magic", "Magic Damage", "Damage spells, spell power & magic weapons"],
+    ["magicUtility", "Magic Utility", "Buff/debuff spells & casting curios"],
+    ["ranged", "Ranged Damage", "Archery, Gunsmith, pierce, arrow dmg & weapon"],
+    ["mobility", "Mobility", "Haste ×3 + Agility ×3 + speed curios"],
   ];
   const maxBd = Math.max(...bdDefs.map(([key]) => Number(bd[key] || 0)), 1);
   const bdRows = bdDefs.map(([key, label]) => {
@@ -3471,16 +3461,16 @@ function playerPopup(uuid) {
     const val = Number(bd[key] || 0);
     const note = bn[key] || "None";
     const subPieces = key === "armor" && Array.isArray(bn.armorPieces) && bn.armorPieces.length
-      ? `<div class="formula-pieces">${bn.armorPieces.map((pc) => `<span class="formula-piece">${esc(pc)}</span>`).join("")}</div>`
+      ? `<p class="bd-row-sub">${esc(bn.armorPieces.join(" · "))}</p>`
       : "";
     return `
-      <li class="formula-item${val === 0 ? " is-zero" : ""}">
-        <div class="formula-item-head">
+      <li class="bd-row${val === 0 ? " is-zero" : ""}">
+        <div class="bd-row-head">
           <strong>${esc(label)}</strong>
-          <span class="formula-pts">+${fmtNum(val)}</span>
+          <span class="bd-row-val"><b>+${fmtNum(val)}</b></span>
         </div>
-        <p class="formula-rule">${esc(rule)}</p>
-        <p class="formula-calc">${esc(note)}</p>
+        <p class="bd-row-rule">${esc(rule)}</p>
+        <p class="bd-row-note">${esc(note)}</p>
         ${subPieces}
       </li>`;
   }).join("");

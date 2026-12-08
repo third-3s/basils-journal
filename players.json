@@ -49,7 +49,7 @@
           "label": "Magic Damage",
           "num": 80,
           "value": "80",
-          "detail": "1/8 damage spell (8 lv: Guiding Bolt)"
+          "detail": "1/8 damage spell (8 lv)"
         },
         {
           "key": "ranged",
@@ -120,21 +120,21 @@
         "mobility": 149
       },
       "breakdownNotes": {
-        "passives": "256 combat lv ×2 (+512) + 16 utility lv ×1 (+16)",
-        "combatPassives": "30 Epic Fight nodes ×10 (+300)",
-        "vitality": "168 Max HP ×4 (+672)",
-        "armor": "4 pieces base (+300) + 25 ench lv ×4 (+100) = 400 gear + 336 Armor ×2.5 (+840)",
+        "passives": "256 combat (+512) + 16 utility (+16)",
+        "combatPassives": "30 nodes ×10 (+300)",
+        "vitality": "168 HP ×4 (+672)",
+        "armor": "300 tier + 100 enchants = 400 gear + 840 Armor (336×2.5)",
         "armorPieces": [
-          "Helmet 103 (75 base + 7×4 ench (+28))",
-          "Chestplate 103 (75 base + 7×4 ench (+28))",
-          "Leggings 103 (75 base + 7×4 ench (+28))",
-          "Boots 91 (75 base + 4×4 ench (+16))"
+          "Helmet 103 (75+28)",
+          "Chestplate 103 (75+28)",
+          "Leggings 103 (75+28)",
+          "Boots 91 (75+16)"
         ],
-        "mana": "(950 Max Mana − 100 base) ×0.45 (+383)",
+        "mana": "(950 − 100) ×0.45 (+383)",
         "artifacts": "Fractured Nullstone (+35), Ghast Eye (+25), Cross Necklace (+35), Thermal Resistance Ring (+15), Steadfast Spikes (+20), Sun Stone (+25), Shiny Stone (+20), Still Beating Heart (+35)",
-        "melee": "Attack lv50 (+147) + Lifesteal lv29 (+56) + Stamina lv20 (+19) + 16.5 Atk Dmg (+217) + 25% Crit (+80) + 28% Lifesteal (+56) + Soul Great Sword (+120)",
-        "magic": "1/8 book damage spells (8 lv ×10 = +80)",
-        "magicUtility": "7 book utility spells (30 lv ×3 = +90) + Villager Spell Book (+15)",
+        "melee": "Attack lv50 (+147) + Lifesteal lv29 (+56) + Stamina lv20 (+19) + 16.5 Atk (+217) + 25% Crit (+80) + 28% Lifesteal (+56) + Soul Great Sword (+120)",
+        "magic": "1/8 damage spells (+80)",
+        "magicUtility": "7 utility spells (+90) + Villager Spell Book (+15)",
         "ranged": "Arrow Dmg +22% (+44)",
         "mobility": "Haste lv20 (+57) + Agility lv20 (+57) + Feral Claws (+35)"
       },
@@ -364,7 +364,7 @@
           "label": "Magic Damage",
           "num": 648,
           "value": "648",
-          "detail": "13/34 damage spells (80 lv: Thunder Dragon, Chain Lightning, Thunderstorm, Ball Lightning +9) · +30% Spell Power (×38% dmg ratio) · Weapon: Sculptor Staff"
+          "detail": "13/34 damage spells (80 lv) · +30% Spell Power · Sculptor Staff"
         },
         {
           "key": "ranged",
@@ -461,21 +461,21 @@
         "mobility": 164
       },
       "breakdownNotes": {
-        "passives": "226 combat lv ×2 (+452) + 46 utility lv ×1 (+46)",
-        "combatPassives": "56 Epic Fight nodes ×10 (+560)",
-        "vitality": "74 Max HP ×4 (+296)",
-        "armor": "4 pieces base (+220) + 32 ench lv ×4 (+128) = 348 gear + 148 Armor ×2.5 (+370)",
+        "passives": "226 combat (+452) + 46 utility (+46)",
+        "combatPassives": "56 nodes ×10 (+560)",
+        "vitality": "74 HP ×4 (+296)",
+        "armor": "220 tier + 128 enchants = 348 gear + 370 Armor (148×2.5)",
         "armorPieces": [
-          "Helmet 59 (35 base + 6×4 ench (+24))",
-          "Chestplate 99 (75 base + 6×4 ench (+24))",
-          "Leggings 111 (75 base + 9×4 ench (+36))",
-          "Boots 79 (35 base + 11×4 ench (+44))"
+          "Helmet 59 (35+24)",
+          "Chestplate 99 (75+24)",
+          "Leggings 111 (75+36)",
+          "Boots 79 (35+44)"
         ],
-        "mana": "(1,300 Max Mana − 100 base) ×0.45 (+540)",
+        "mana": "(1,300 − 100) ×0.45 (+540)",
         "artifacts": "Thermal Resistance Ring (+15), Sun Stone (+25)",
-        "melee": "Attack lv50 (+147) + 6.3 Atk Dmg (+74) + 25% Crit (+80) + 1% Lifesteal (+2) + Soul Great Sword (+155)",
-        "magic": "13/34 book damage spells (60 lv ×10 = +600) + Spell Power +30% ×38% dmg ratio (+29) + Sculptor Staff (+19)",
-        "magicUtility": "21 book utility spells (30 lv ×3 = +90) + Concentration Amulet (+20), 2× Cooldown Ring (+50), Netherite Spell Book (+15)",
+        "melee": "Attack lv50 (+147) + 6.3 Atk (+74) + 25% Crit (+80) + 1% Lifesteal (+2) + Soul Great Sword (+155)",
+        "magic": "13/34 damage spells (+600) + Spell Power +30% (+29) + Sculptor Staff (+19)",
+        "magicUtility": "21 utility spells (+90) + Concentration Amulet (+20), 2× Cooldown Ring (+50), Netherite Spell Book (+15)",
         "ranged": "Archery lv9 (+40) + Arrow Dmg +38% (+76)",
         "mobility": "Haste lv25 (+72) + Agility lv25 (+72) + Bunny Hoppers (+20)"
       },
@@ -721,7 +721,7 @@
           "label": "Magic Damage",
           "num": 90,
           "value": "90",
-          "detail": "1/10 damage spell (9 lv: Ambush Thorns)"
+          "detail": "1/10 damage spell (9 lv)"
         },
         {
           "key": "ranged",
@@ -794,21 +794,21 @@
         "mobility": 92
       },
       "breakdownNotes": {
-        "passives": "217 combat lv ×2 (+434) + 36 utility lv ×1 (+36)",
-        "combatPassives": "55 Epic Fight nodes ×10 (+550)",
-        "vitality": "68 Max HP ×4 (+272)",
-        "armor": "4 pieces base (+300) + 62 ench lv ×4 (+248) + 4 reforges (+120) = 668 gear + 104 Armor ×2.5 (+260)",
+        "passives": "217 combat (+434) + 36 utility (+36)",
+        "combatPassives": "55 nodes ×10 (+550)",
+        "vitality": "68 HP ×4 (+272)",
+        "armor": "300 tier + 248 enchants + 120 reforges = 668 gear + 260 Armor (104×2.5)",
         "armorPieces": [
-          "Helmet 181 (75 base + 19×4 ench (+76) + Masterful (+30))",
-          "Chestplate 157 (75 base + 13×4 ench (+52) + Masterful (+30))",
-          "Leggings 161 (75 base + 14×4 ench (+56) + Masterful (+30))",
-          "Boots 169 (75 base + 16×4 ench (+64) + Masterful (+30))"
+          "Helmet 181 (75+76+30)",
+          "Chestplate 157 (75+52+30)",
+          "Leggings 161 (75+56+30)",
+          "Boots 169 (75+64+30)"
         ],
-        "mana": "(480 Max Mana − 100 base) ×0.45 (+171)",
+        "mana": "(480 − 100) ×0.45 (+171)",
         "artifacts": "Cross Necklace (+35), Antidote Vessel (+25), Still Beating Heart (+35), Sun Stone (+25)",
-        "melee": "Attack lv50 (+147) + Lifesteal lv20 (+38) + Stamina lv20 (+19) + 34.6 Atk Dmg (+470) + 45% Crit (+160) + 170% Crit Dmg (+24) + 20% Lifesteal (+40) + Ring of Grudged (+35), Devil's Eyeball (+35) + Netherite Longsword (+170)",
-        "magic": "1/10 book damage spells (9 lv ×10 = +90)",
-        "magicUtility": "9 book utility spells (30 lv ×3 = +90) + Concentration Amulet (+20), Cooldown Ring (+25), Villager Spell Book (+15)",
+        "melee": "Attack lv50 (+147) + Lifesteal lv20 (+38) + Stamina lv20 (+19) + 34.6 Atk (+470) + 45% Crit (+160) + 170% Crit Dmg (+24) + 20% Lifesteal (+40) + Ring of Grudged (+35), Devil's Eyeball (+35) + Netherite Longsword (+170)",
+        "magic": "1/10 damage spells (+90)",
+        "magicUtility": "9 utility spells (+90) + Concentration Amulet (+20), Cooldown Ring (+25), Villager Spell Book (+15)",
         "ranged": "Arrow Dmg +22% (+44)",
         "mobility": "Haste lv20 (+57) + Feral Claws (+35)"
       },
@@ -1088,7 +1088,7 @@
           "label": "Magic Damage",
           "num": 0,
           "value": "0",
-          "detail": "No offensive magic bonuses"
+          "detail": "None"
         },
         {
           "key": "ranged",
@@ -1149,21 +1149,21 @@
         "mobility": 349
       },
       "breakdownNotes": {
-        "passives": "239 combat lv ×2 (+478) + 16 utility lv ×1 (+16)",
-        "combatPassives": "74 Epic Fight nodes ×10 (+740)",
-        "vitality": "70 Max HP ×4 (+280)",
-        "armor": "4 pieces base (+300) + 49 ench lv ×4 (+196) + 4 reforges (+120) = 616 gear + 87 Armor ×2.5 (+218)",
+        "passives": "239 combat (+478) + 16 utility (+16)",
+        "combatPassives": "74 nodes ×10 (+740)",
+        "vitality": "70 HP ×4 (+280)",
+        "armor": "300 tier + 196 enchants + 120 reforges = 616 gear + 218 Armor (87×2.5)",
         "armorPieces": [
-          "Helmet 153 (75 base + 12×4 ench (+48) + Masterful (+30))",
-          "Chestplate 137 (75 base + 8×4 ench (+32) + Masterful (+30))",
-          "Leggings 149 (75 base + 11×4 ench (+44) + Masterful (+30))",
-          "Boots 177 (75 base + 18×4 ench (+72) + Masterful (+30))"
+          "Helmet 153 (75+48+30)",
+          "Chestplate 137 (75+32+30)",
+          "Leggings 149 (75+44+30)",
+          "Boots 177 (75+72+30)"
         ],
-        "mana": "(1,300 Max Mana − 100 base) ×0.45 (+540)",
+        "mana": "(1,300 − 100) ×0.45 (+540)",
         "artifacts": "Cross Necklace (+35), Fractured Nullstone (+35), Thermal Resistance Ring (+15), 2× Unbreakable Skull (+80), Shiny Stone (+20)",
-        "melee": "Attack lv50 (+147) + Stamina lv30 (+29) + 7.5 Atk Dmg (+91) + 1% Lifesteal (+2) + Rage Mind (+40), Belt of Beginner (+20) + Soul Great Sword (+165)",
-        "magic": "No offensive magic bonuses",
-        "magicUtility": "Imbued/scroll utility (5 lv ×3 = +15) + Betrayer Signet (+20)",
+        "melee": "Attack lv50 (+147) + Stamina lv30 (+29) + 7.5 Atk (+91) + 1% Lifesteal (+2) + Rage Mind (+40), Belt of Beginner (+20) + Soul Great Sword (+165)",
+        "magic": "None",
+        "magicUtility": "Scroll utility (+15) + Betrayer Signet (+20)",
         "ranged": "Arrow Dmg +2% (+4)",
         "mobility": "Haste lv50 (+147) + Agility lv50 (+147) + Feral Claws (+35), Bunny Hoppers (+20)"
       },
@@ -1426,14 +1426,14 @@
           "label": "Magic Damage",
           "num": 0,
           "value": "0",
-          "detail": "No offensive magic bonuses"
+          "detail": "None"
         },
         {
           "key": "ranged",
           "label": "Ranged Damage",
           "num": 24,
           "value": "24",
-          "detail": "5 Armor Pierce · +2% Arrow Dmg"
+          "detail": "5 Pierce · +2% Arrow Dmg"
         },
         {
           "key": "mobility",
@@ -1487,22 +1487,22 @@
         "mobility": 259
       },
       "breakdownNotes": {
-        "passives": "233 combat lv ×2 (+466) + 26 utility lv ×1 (+26)",
-        "combatPassives": "76 Epic Fight nodes ×10 (+760)",
-        "vitality": "63 Max HP ×4 (+252)",
-        "armor": "4 pieces base (+300) + 39 ench lv ×4 (+156) = 456 gear + 46 Armor ×2.5 (+115)",
+        "passives": "233 combat (+466) + 26 utility (+26)",
+        "combatPassives": "76 nodes ×10 (+760)",
+        "vitality": "63 HP ×4 (+252)",
+        "armor": "300 tier + 156 enchants = 456 gear + 115 Armor (46×2.5)",
         "armorPieces": [
-          "Helmet 111 (75 base + 9×4 ench (+36))",
-          "Chestplate 111 (75 base + 9×4 ench (+36))",
-          "Leggings 111 (75 base + 9×4 ench (+36))",
-          "Boots 123 (75 base + 12×4 ench (+48))"
+          "Helmet 111 (75+36)",
+          "Chestplate 111 (75+36)",
+          "Leggings 111 (75+36)",
+          "Boots 123 (75+48)"
         ],
-        "mana": "(100 Max Mana − 100 base) ×0.45 (+0)",
+        "mana": "Base 100 mana (+0)",
         "artifacts": "Fireward Ring (+25), Thermal Resistance Ring (+15), 2× Unbreakable Skull (+80), Still Beating Heart (+35)",
-        "melee": "Attack lv50 (+147) + Lifesteal lv50 (+98) + Stamina lv20 (+19) + 16.5 Atk Dmg (+217) + 50% Lifesteal (+100) + Devil's Eyeball (+35), Rage Mind (+40), Berserker Amulet (+45), Ring of Grudged (+35), Belt of Beginner (+20), Guillotine Blade (+35), Shark Tooth (+30) + Diamond Axe (+105)",
-        "magic": "No offensive magic bonuses",
-        "magicUtility": "No magic utility bonuses",
-        "ranged": "5 Armor Pierce (+20) + Arrow Dmg +2% (+4)",
+        "melee": "Attack lv50 (+147) + Lifesteal lv50 (+98) + Stamina lv20 (+19) + 16.5 Atk (+217) + 50% Lifesteal (+100) + Devil's Eyeball (+35), Rage Mind (+40), Berserker Amulet (+45), Ring of Grudged (+35), Belt of Beginner (+20), Guillotine Blade (+35), Shark Tooth (+30) + Diamond Axe (+105)",
+        "magic": "None",
+        "magicUtility": "None",
+        "ranged": "5 Pierce (+20) + Arrow Dmg +2% (+4)",
         "mobility": "Haste lv20 (+57) + Agility lv50 (+147) + Feral Claws (+35), Bunny Hoppers (+20)"
       },
       "maxHp": 63,
@@ -1759,14 +1759,14 @@
           "label": "Magic Damage",
           "num": 0,
           "value": "0",
-          "detail": "No offensive magic bonuses"
+          "detail": "None"
         },
         {
           "key": "ranged",
           "label": "Ranged Damage",
           "num": 311,
           "value": "311",
-          "detail": "Archery lv8 · Gunsmith lv32 · 18 Armor Pierce · Best weapon: Modern Kinetic Gun"
+          "detail": "Archery lv8 · Gunsmith lv32 · 18 Pierce · Modern Kinetic Gun"
         },
         {
           "key": "mobility",
@@ -1820,22 +1820,22 @@
         "mobility": 113
       },
       "breakdownNotes": {
-        "passives": "168 combat lv ×2 (+336) + 29 utility lv ×1 (+29)",
-        "combatPassives": "14 Epic Fight nodes ×10 (+140)",
-        "vitality": "62 Max HP ×4 (+248)",
-        "armor": "4 pieces base (+300) + 11 ench lv ×4 (+44) = 344 gear + 65 Armor ×2.5 (+163)",
+        "passives": "168 combat (+336) + 29 utility (+29)",
+        "combatPassives": "14 nodes ×10 (+140)",
+        "vitality": "62 HP ×4 (+248)",
+        "armor": "300 tier + 44 enchants = 344 gear + 163 Armor (65×2.5)",
         "armorPieces": [
-          "Helmet 75 (75 base)",
-          "Chestplate 91 (75 base + 4×4 ench (+16))",
-          "Leggings 91 (75 base + 4×4 ench (+16))",
-          "Boots 87 (75 base + 3×4 ench (+12))"
+          "Helmet 75",
+          "Chestplate 91 (75+16)",
+          "Leggings 91 (75+16)",
+          "Boots 87 (75+12)"
         ],
-        "mana": "(100 Max Mana − 100 base) ×0.45 (+0)",
+        "mana": "Base 100 mana (+0)",
         "artifacts": "Cross Necklace (+35), Cold Resistance Ring (+15)",
-        "melee": "(Attack lv20 (+57) + Lifesteal lv2 (+2) + Stamina lv20 (+19) + 4 Atk Dmg (+42) + Uchigatana (+30)) ×1.20 Attack perk",
-        "magic": "No offensive magic bonuses",
-        "magicUtility": "No magic utility bonuses",
-        "ranged": "Archery lv8 (+35) + Gunsmith lv32 (+124) + 18 Armor Pierce (+72) + Modern Kinetic Gun (+80)",
+        "melee": "(Attack lv20 (+57) + Lifesteal lv2 (+2) + Stamina lv20 (+19) + 4 Atk (+42) + Uchigatana (+30)) ×1.20 Attack perk",
+        "magic": "None",
+        "magicUtility": "None",
+        "ranged": "Archery lv8 (+35) + Gunsmith lv32 (+124) + 18 Pierce (+72) + Modern Kinetic Gun (+80)",
         "mobility": "Haste lv10 (+27) + Agility lv23 (+66) + Durable Spring (+20)"
       },
       "maxHp": 62,
@@ -2004,7 +2004,7 @@
           "label": "Ranged Damage",
           "num": 124,
           "value": "124",
-          "detail": "Gunsmith lv20 · 12 Armor Pierce"
+          "detail": "Gunsmith lv20 · 12 Pierce"
         },
         {
           "key": "mobility",
@@ -2058,17 +2058,17 @@
         "mobility": 174
       },
       "breakdownNotes": {
-        "passives": "247 combat lv ×2 (+494) + 37 utility lv ×1 (+37)",
-        "combatPassives": "22 Epic Fight nodes ×10 (+220)",
-        "vitality": "44 Max HP ×4 (+176)",
-        "armor": "No armor equipped",
+        "passives": "247 combat (+494) + 37 utility (+37)",
+        "combatPassives": "22 nodes ×10 (+220)",
+        "vitality": "44 HP ×4 (+176)",
+        "armor": "None",
         "armorPieces": [],
-        "mana": "(200 Max Mana − 100 base) ×0.45 (+45)",
-        "artifacts": "No survival/utility artifacts",
+        "mana": "(200 − 100) ×0.45 (+45)",
+        "artifacts": "None",
         "melee": "(Attack lv50 (+147)) ×1.50 Attack perk",
-        "magic": "3 learned damage spells (+30)",
-        "magicUtility": "No magic utility bonuses",
-        "ranged": "Gunsmith lv20 (+76) + 12 Armor Pierce (+48)",
+        "magic": "3 learned spells (+30)",
+        "magicUtility": "None",
+        "ranged": "Gunsmith lv20 (+76) + 12 Pierce (+48)",
         "mobility": "Haste lv50 (+147) + Agility lv10 (+27)"
       },
       "maxHp": 44,
@@ -2156,14 +2156,14 @@
           "label": "Magic Damage",
           "num": 0,
           "value": "0",
-          "detail": "No offensive magic bonuses"
+          "detail": "None"
         },
         {
           "key": "ranged",
           "label": "Ranged Damage",
           "num": 84,
           "value": "84",
-          "detail": "+2% Arrow Dmg · Best weapon: Arc Heavens"
+          "detail": "+2% Arrow Dmg · Arc Heavens"
         },
         {
           "key": "mobility",
@@ -2217,16 +2217,16 @@
         "mobility": 129
       },
       "breakdownNotes": {
-        "passives": "240 combat lv ×2 (+480) + 20 utility lv ×1 (+20)",
-        "combatPassives": "27 Epic Fight nodes ×10 (+270)",
-        "vitality": "65 Max HP ×4 (+260)",
-        "armor": "No armor equipped",
+        "passives": "240 combat (+480) + 20 utility (+20)",
+        "combatPassives": "27 nodes ×10 (+270)",
+        "vitality": "65 HP ×4 (+260)",
+        "armor": "None",
         "armorPieces": [],
-        "mana": "(200 Max Mana − 100 base) ×0.45 (+45)",
-        "artifacts": "No survival/utility artifacts",
-        "melee": "Attack lv30 (+87) + Lifesteal lv10 (+18) + Stamina lv20 (+19) + 1.3 Atk Dmg (+4) + 10% Lifesteal (+20) + Stone Greatsword (+30)",
-        "magic": "No offensive magic bonuses",
-        "magicUtility": "No magic utility bonuses",
+        "mana": "(200 − 100) ×0.45 (+45)",
+        "artifacts": "None",
+        "melee": "Attack lv30 (+87) + Lifesteal lv10 (+18) + Stamina lv20 (+19) + 1.3 Atk (+4) + 10% Lifesteal (+20) + Stone Greatsword (+30)",
+        "magic": "None",
+        "magicUtility": "None",
         "ranged": "Arrow Dmg +2% (+4) + Arc Heavens (+80)",
         "mobility": "Haste lv25 (+72) + Agility lv20 (+57)"
       },
@@ -2315,7 +2315,7 @@
           "label": "Magic Damage",
           "num": 0,
           "value": "0",
-          "detail": "No offensive magic bonuses"
+          "detail": "None"
         },
         {
           "key": "ranged",
@@ -2376,16 +2376,16 @@
         "mobility": 126
       },
       "breakdownNotes": {
-        "passives": "227 combat lv ×2 (+454) + 31 utility lv ×1 (+31)",
-        "combatPassives": "20 Epic Fight nodes ×10 (+200)",
-        "vitality": "50 Max HP ×4 (+200)",
-        "armor": "No armor equipped",
+        "passives": "227 combat (+454) + 31 utility (+31)",
+        "combatPassives": "20 nodes ×10 (+200)",
+        "vitality": "50 HP ×4 (+200)",
+        "armor": "None",
         "armorPieces": [],
-        "mana": "(180 Max Mana − 100 base) ×0.45 (+36)",
-        "artifacts": "No survival/utility artifacts",
+        "mana": "(180 − 100) ×0.45 (+36)",
+        "artifacts": "None",
         "melee": "(Attack lv20 (+57) + Stamina lv10 (+9)) ×1.20 Attack perk",
-        "magic": "No offensive magic bonuses",
-        "magicUtility": "No magic utility bonuses",
+        "magic": "None",
+        "magicUtility": "None",
         "ranged": "Archery lv50 (+245)",
         "mobility": "Haste lv10 (+27) + Agility lv34 (+99)"
       },
@@ -2481,14 +2481,14 @@
           "label": "Magic Damage",
           "num": 35,
           "value": "35",
-          "detail": "1 learned damage spell · Weapon: Staff Of Magic Arrows"
+          "detail": "1 learned damage spell · Staff Of Magic Arrows"
         },
         {
           "key": "ranged",
           "label": "Ranged Damage",
           "num": 0,
           "value": "0",
-          "detail": "No ranged bonuses"
+          "detail": "None"
         },
         {
           "key": "mobility",
@@ -2542,17 +2542,17 @@
         "mobility": 27
       },
       "breakdownNotes": {
-        "passives": "131 combat lv ×2 (+262) + 21 utility lv ×1 (+21)",
-        "combatPassives": "10 Epic Fight nodes ×10 (+100)",
-        "vitality": "54 Max HP ×4 (+216)",
-        "armor": "No armor equipped",
+        "passives": "131 combat (+262) + 21 utility (+21)",
+        "combatPassives": "10 nodes ×10 (+100)",
+        "vitality": "54 HP ×4 (+216)",
+        "armor": "None",
         "armorPieces": [],
-        "mana": "(200 Max Mana − 100 base) ×0.45 (+45)",
-        "artifacts": "No survival/utility artifacts",
+        "mana": "(200 − 100) ×0.45 (+45)",
+        "artifacts": "None",
         "melee": "(Attack lv12 (+33)) ×1.10 Attack perk",
-        "magic": "1 learned damage spells (+10) + Staff Of Magic Arrows (+25)",
-        "magicUtility": "No magic utility bonuses",
-        "ranged": "No ranged bonuses",
+        "magic": "1 learned spells (+10) + Staff Of Magic Arrows (+25)",
+        "magicUtility": "None",
+        "ranged": "None",
         "mobility": "Agility lv10 (+27)"
       },
       "maxHp": 54,
@@ -2646,21 +2646,21 @@
           "label": "Magic Damage",
           "num": 0,
           "value": "0",
-          "detail": "No offensive magic bonuses"
+          "detail": "None"
         },
         {
           "key": "ranged",
           "label": "Ranged Damage",
           "num": 0,
           "value": "0",
-          "detail": "No ranged bonuses"
+          "detail": "None"
         },
         {
           "key": "mobility",
           "label": "Mobility",
           "num": 0,
           "value": "0",
-          "detail": "No mobility bonuses"
+          "detail": "None"
         }
       ],
       "weaponScores": {
@@ -2707,18 +2707,18 @@
         "mobility": 0
       },
       "breakdownNotes": {
-        "passives": "4 combat lv ×2 (+8) + 2 utility lv ×1 (+2)",
-        "combatPassives": "0 Epic Fight nodes ×10 (+0)",
-        "vitality": "20 Max HP ×4 (+80)",
-        "armor": "No armor equipped",
+        "passives": "4 combat (+8) + 2 utility (+2)",
+        "combatPassives": "None",
+        "vitality": "20 HP ×4 (+80)",
+        "armor": "None",
         "armorPieces": [],
-        "mana": "(100 Max Mana − 100 base) ×0.45 (+0)",
-        "artifacts": "No survival/utility artifacts",
+        "mana": "Base 100 mana (+0)",
+        "artifacts": "None",
         "melee": "Attack lv4 (+9)",
-        "magic": "No offensive magic bonuses",
-        "magicUtility": "No magic utility bonuses",
-        "ranged": "No ranged bonuses",
-        "mobility": "No mobility bonuses"
+        "magic": "None",
+        "magicUtility": "None",
+        "ranged": "None",
+        "mobility": "None"
       },
       "maxHp": 20,
       "armorPoints": 0,

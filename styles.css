@@ -72,10 +72,6 @@
 :root[data-theme="dark"] .stat-pill,
 :root[data-theme="dark"] .skill-cell,
 :root[data-theme="dark"] .pwr-formula,
-:root[data-theme="dark"] .stat-bd-card,
-:root[data-theme="dark"] .stat-bd-tag,
-:root[data-theme="dark"] .formula-item,
-:root[data-theme="dark"] .formula-piece,
 :root[data-theme="dark"] .class-row,
 :root[data-theme="dark"] .pwr-track { border-color: #74694f; }
 /* ==========================================================
@@ -403,31 +399,20 @@ nav { position: relative; z-index: 1; order: -1; }
 .pwr-formula summary::-webkit-details-marker { display: none; }
 .pwr-formula summary::after { content: "▾"; font-size: .95rem; color: var(--ink-soft); transition: transform .2s; }
 .pwr-formula[open] summary::after { transform: rotate(180deg); }
-.formula-list { list-style: none; margin: .6rem 0 .15rem; padding: 0; display: flex; flex-direction: column; gap: .5rem; }
-.formula-item { padding: .5rem .65rem; background: var(--paper-hi); border: 1px solid var(--tan); border-radius: 7px; }
-.formula-item.is-zero { opacity: .72; }
-.formula-item-head { display: flex; align-items: baseline; justify-content: space-between; gap: .5rem; }
-.formula-item-head strong { font-size: .88rem; color: var(--slate); }
-.formula-pts { font-weight: 700; font-size: .86rem; color: var(--amber-deep); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.formula-item.is-zero .formula-pts { color: var(--ink-soft); font-weight: 600; }
-.formula-rule { margin: .12rem 0 0; font-size: .76rem; color: var(--ink-soft); line-height: 1.35; }
-.formula-calc { margin: .28rem 0 0; font-size: .84rem; color: var(--slate); line-height: 1.42; }
-.formula-pieces { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .35rem; }
-.formula-piece { display: inline-block; padding: .1rem .45rem; font-size: .74rem; line-height: 1.35; color: var(--ink); background: var(--paper); border: 1px solid var(--tan); border-radius: 5px; }
-
-.stat-bd-intro { margin: 0 0 .7rem; font-size: .84rem; color: var(--ink-soft); }
-.stat-bd-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .55rem; }
-.stat-bd-card { padding: .58rem .72rem; background: var(--paper); border: 1px solid var(--ink-soft); border-radius: 8px; }
-.stat-bd-card.is-zero { opacity: .78; }
-.stat-bd-head { display: flex; align-items: baseline; justify-content: space-between; gap: .6rem; margin-bottom: .28rem; }
-.stat-bd-name { font-weight: 700; font-size: .92rem; color: var(--slate); }
-.stat-bd-score { display: inline-flex; align-items: baseline; gap: .3rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.stat-bd-score b { font-size: .95rem; color: var(--amber-deep); }
-.stat-bd-card.is-zero .stat-bd-score b { color: var(--ink-soft); }
-.stat-bd-score small { font-size: .75rem; color: var(--ink-soft); }
-.stat-bd-text { margin: .42rem 0 0; font-size: .84rem; line-height: 1.45; color: var(--slate); }
-.stat-bd-tags { display: flex; flex-wrap: wrap; gap: .32rem; margin-top: .45rem; }
-.stat-bd-tag { display: inline-block; padding: .12rem .48rem; font-size: .78rem; line-height: 1.35; color: var(--slate); background: var(--paper-hi); border: 1px solid var(--tan); border-radius: 5px; }
+.bd-list, .formula-list { list-style: none; margin: .35rem 0 0; padding: 0; }
+.bd-row { padding: .58rem 0; border-bottom: 1px dashed var(--tan); }
+.bd-row:first-child { padding-top: .35rem; }
+.bd-row:last-child { padding-bottom: .15rem; border-bottom: 0; }
+.bd-row.is-zero { opacity: .68; }
+.bd-row-head { display: flex; align-items: baseline; justify-content: space-between; gap: .6rem; }
+.bd-row-head strong { font-size: .9rem; color: var(--slate); }
+.bd-row-val { display: inline-flex; align-items: baseline; gap: .28rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bd-row-val b { font-size: .9rem; color: var(--amber-deep); }
+.bd-row.is-zero .bd-row-val b { color: var(--ink-soft); font-weight: 600; }
+.bd-row-val small { font-size: .75rem; color: var(--ink-soft); }
+.bd-row-rule { margin: .1rem 0 0; font-size: .77rem; color: var(--ink-soft); line-height: 1.35; }
+.bd-row-note { margin: .22rem 0 0; font-size: .85rem; color: var(--slate); line-height: 1.45; }
+.bd-row-sub { margin: .2rem 0 0; font-size: .78rem; color: var(--ink-soft); line-height: 1.4; }
 .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: .4rem; margin-top: .4rem; }
 .skill-cell { display: flex; align-items: center; justify-content: space-between; padding: .28rem .55rem; font-size: .86rem; background: var(--paper); border: 1px solid var(--ink-soft); border-radius: 6px; }
 .skill-cell b { color: var(--amber-deep); }
