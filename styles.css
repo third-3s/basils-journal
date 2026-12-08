@@ -72,7 +72,10 @@
 :root[data-theme="dark"] .stat-pill,
 :root[data-theme="dark"] .skill-cell,
 :root[data-theme="dark"] .pwr-formula,
-:root[data-theme="dark"] .stat-popover,
+:root[data-theme="dark"] .stat-bd-card,
+:root[data-theme="dark"] .stat-bd-tag,
+:root[data-theme="dark"] .formula-item,
+:root[data-theme="dark"] .formula-piece,
 :root[data-theme="dark"] .class-row,
 :root[data-theme="dark"] .pwr-track { border-color: #74694f; }
 /* ==========================================================
@@ -353,6 +356,8 @@ nav { position: relative; z-index: 1; order: -1; }
 .player-entry { padding-bottom: 1rem; }
 .player-stats-bar { flex-wrap: wrap; row-gap: .5rem; }
 .player-stats-bar div { flex: 1 1 82px; }
+.rank-stat { color: var(--role-fg, var(--ink)); }
+.rank-stat.cls-s { text-shadow: 0 0 8px rgba(232, 183, 48, .4); }
 
 /* Tall portrait frame (no tape, no gradient); falls back cleanly to 3D MC player model */
 .player-body { align-items: stretch; }
@@ -365,19 +370,11 @@ nav { position: relative; z-index: 1; order: -1; }
 .player-details-col h4 { margin: 0 0 .35rem; line-height: var(--rule); }
 .player-details-col h4:not(:first-child) { margin-top: .75rem; }
 .player-details-col .btn { margin-top: .85rem; }
-.combat-stats-head { position: relative; display: flex; align-items: center; gap: .38rem; margin: 0 0 .35rem; }
+.combat-stats-head { display: flex; align-items: center; gap: .38rem; margin: 0 0 .35rem; }
 .combat-stats-head h4 { margin: 0; }
-.stat-pop-wrap { position: static; display: inline-flex; align-items: center; }
 .stat-q-btn { display: inline-flex; align-items: center; padding: 0; background: none; border: 0; cursor: pointer; line-height: 1; transition: opacity .15s, transform .15s; }
 .stat-q-btn .class-q { margin-left: 0; }
 @media (hover: hover) { .stat-q-btn:hover { opacity: .82; transform: translateY(-1px); } }
-.stat-popover { display: none; position: absolute; top: calc(100% + .28rem); left: 0; right: 0; z-index: 15; max-height: 280px; overflow-y: auto; padding: .55rem .7rem; font-size: .8rem; line-height: 1.4; color: var(--slate); background: var(--paper-hi); border: 1px solid var(--ink); border-radius: 8px; box-shadow: 0 6px 18px rgba(75, 58, 40, .24); }
-.stat-popover::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: .4rem; }
-.stat-pop-wrap.is-open .stat-popover { display: block; }
-@media (hover: hover) { .stat-pop-wrap:hover .stat-popover { display: block; } }
-.more-details p.stat-popover-title { margin: 0 0 .32rem; padding-bottom: .16rem; font-family: var(--font-display); font-size: .92rem; line-height: 1.25; color: var(--amber-deep); border-bottom: 1px dashed var(--ink-soft); }
-.more-details ul.stat-popover-list { margin: 0; padding-left: 1rem; line-height: 1.4; }
-.more-details ul.stat-popover-list li { margin: .2rem 0; }
 .combat-stat-bars { display: flex; flex-direction: column; gap: .42rem; margin: 0 0 .75rem; }
 .combat-stat-row { display: flex; flex-direction: column; gap: .16rem; }
 .combat-stat-top { display: flex; align-items: baseline; justify-content: space-between; gap: .5rem; font-size: .84rem; line-height: 1.25; }
@@ -394,19 +391,43 @@ nav { position: relative; z-index: 1; order: -1; }
 .gear-tag { display: inline-block; padding: 0 .4rem; font-size: .74rem; font-weight: 700; background: var(--moss-tint); color: var(--badge-fg); border: 1px solid var(--badge-bd); border-radius: 999px; }
 .muted-note { margin: 0 0 .4rem; font-size: .9rem; color: var(--ink-soft); font-style: italic; }
 
-/* Player detail modal */
+/* Player detail & stat breakdown modals */
 .pwr-bars { display: flex; flex-direction: column; gap: .45rem; margin-top: .4rem; }
-.pwr-bar-row { display: grid; grid-template-columns: 125px minmax(0, 1fr) 54px; align-items: center; gap: .6rem; font-size: .88rem; }
-.pwr-bar-row b { text-align: right; color: var(--amber-deep); }
+.pwr-bar-row { display: grid; grid-template-columns: 125px minmax(0, 1fr) 58px; align-items: center; gap: .6rem; font-size: .88rem; }
+.pwr-bar-row b { text-align: right; color: var(--amber-deep); font-variant-numeric: tabular-nums; }
+.pwr-bar-row b.is-zero { color: var(--ink-soft); font-weight: 600; }
 .pwr-track { height: 10px; overflow: hidden; background: var(--paper); border: 1px solid var(--ink-soft); border-radius: 999px; }
 .pwr-track i { display: block; height: 100%; background: linear-gradient(90deg, var(--honey), var(--amber)); border-radius: 999px; }
-.pwr-formula { margin-top: .7rem; padding: .45rem .7rem; font-size: .83rem; background: var(--paper); border: 1px dashed var(--ink-soft); border-radius: 6px; }
+.pwr-formula { margin-top: .75rem; padding: .5rem .75rem; font-size: .84rem; background: var(--paper); border: 1px dashed var(--ink-soft); border-radius: 8px; }
 .pwr-formula summary { cursor: pointer; font-weight: 700; color: var(--amber-deep); list-style: none; display: flex; align-items: center; justify-content: space-between; }
 .pwr-formula summary::-webkit-details-marker { display: none; }
 .pwr-formula summary::after { content: "▾"; font-size: .95rem; color: var(--ink-soft); transition: transform .2s; }
 .pwr-formula[open] summary::after { transform: rotate(180deg); }
-.pwr-formula ul { margin: .5rem 0 .15rem; padding-left: 1.15rem; line-height: 1.5; color: var(--slate); }
-.pwr-formula li { margin: .2rem 0; }
+.formula-list { list-style: none; margin: .6rem 0 .15rem; padding: 0; display: flex; flex-direction: column; gap: .5rem; }
+.formula-item { padding: .5rem .65rem; background: var(--paper-hi); border: 1px solid var(--tan); border-radius: 7px; }
+.formula-item.is-zero { opacity: .72; }
+.formula-item-head { display: flex; align-items: baseline; justify-content: space-between; gap: .5rem; }
+.formula-item-head strong { font-size: .88rem; color: var(--slate); }
+.formula-pts { font-weight: 700; font-size: .86rem; color: var(--amber-deep); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.formula-item.is-zero .formula-pts { color: var(--ink-soft); font-weight: 600; }
+.formula-rule { margin: .12rem 0 0; font-size: .76rem; color: var(--ink-soft); line-height: 1.35; }
+.formula-calc { margin: .28rem 0 0; font-size: .84rem; color: var(--slate); line-height: 1.42; }
+.formula-pieces { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .35rem; }
+.formula-piece { display: inline-block; padding: .1rem .45rem; font-size: .74rem; line-height: 1.35; color: var(--ink); background: var(--paper); border: 1px solid var(--tan); border-radius: 5px; }
+
+.stat-bd-intro { margin: 0 0 .7rem; font-size: .84rem; color: var(--ink-soft); }
+.stat-bd-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .55rem; }
+.stat-bd-card { padding: .58rem .72rem; background: var(--paper); border: 1px solid var(--ink-soft); border-radius: 8px; }
+.stat-bd-card.is-zero { opacity: .78; }
+.stat-bd-head { display: flex; align-items: baseline; justify-content: space-between; gap: .6rem; margin-bottom: .28rem; }
+.stat-bd-name { font-weight: 700; font-size: .92rem; color: var(--slate); }
+.stat-bd-score { display: inline-flex; align-items: baseline; gap: .3rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.stat-bd-score b { font-size: .95rem; color: var(--amber-deep); }
+.stat-bd-card.is-zero .stat-bd-score b { color: var(--ink-soft); }
+.stat-bd-score small { font-size: .75rem; color: var(--ink-soft); }
+.stat-bd-text { margin: .42rem 0 0; font-size: .84rem; line-height: 1.45; color: var(--slate); }
+.stat-bd-tags { display: flex; flex-wrap: wrap; gap: .32rem; margin-top: .45rem; }
+.stat-bd-tag { display: inline-block; padding: .12rem .48rem; font-size: .78rem; line-height: 1.35; color: var(--slate); background: var(--paper-hi); border: 1px solid var(--tan); border-radius: 5px; }
 .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: .4rem; margin-top: .4rem; }
 .skill-cell { display: flex; align-items: center; justify-content: space-between; padding: .28rem .55rem; font-size: .86rem; background: var(--paper); border: 1px solid var(--ink-soft); border-radius: 6px; }
 .skill-cell b { color: var(--amber-deep); }
@@ -525,6 +546,7 @@ body.modal-open { overflow: hidden; }
 .modal-close:active { transform: scale(.92); }
 @media (pointer: coarse) { .modal-close { width: 40px; height: 40px; } }   /* a little bigger on touch screens */
 @media (hover: hover) { .modal-close:hover { background: var(--tan); } }
+.modal-window.compact { width: min(520px, 100%); }  /* small window: stat breakdown */
 .modal-window.medium { width: min(780px, 100%); }   /* boss full entry */
 /* Photos & Boss picture zoom: only the picture floats over the blurred page (no frame, title or X). Click it to close. */
 .modal-window.bare { width: auto; background: none; border: 0; box-shadow: none; }

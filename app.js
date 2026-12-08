@@ -3279,16 +3279,14 @@ function renderPlayerEntry(animate = false) {
       </div>
       <div class="pwr-track combat-stat-track"><i style="width:${s.pct}%"></i></div>
     </div>`).join("");
-  const statPopoverItems = combatStats
-    .map((s) => `<li><strong>${esc(s.label)} (${esc(s.displayVal)}):</strong> ${esc(s.detail)}</li>`)
-    .join("");
 
   const portraitSrc = playerImg(p);
   const modelSrc = p.body || `https://mc-heads.net/body/${encodeURIComponent(p.uuid)}/right`;
   const modelBackup = `https://vzge.me/full/384/${encodeURIComponent(p.uuid)}.png`;
   const faceBackup = `https://vzge.me/face/128/${encodeURIComponent(p.uuid)}.png`;
   const className = p.role || "Adventurer";
-  const rankNum = p.position || (shown.indexOf(p) + 1);
+  const rk = playerRank(p);
+  const rankLabel = `Rank-${rk.toUpperCase()}`;
 
   el.innerHTML = `
     <div class="boss-entry player-entry">
@@ -3298,13 +3296,13 @@ function renderPlayerEntry(animate = false) {
           ${p.displayedTitle ? `<p class="player-title">${esc(p.displayedTitle)}</p>` : ""}
         </div>
         <div class="player-class-wrap">
-          <button class="rank-badge class-btn cls-${esc(playerRank(p))}" type="button" data-open="classes" data-key="${esc(p.uuid)}" aria-haspopup="dialog" title="View all classes &amp; requirements">
+          <button class="rank-badge class-btn cls-${esc(rk)}" type="button" data-open="classes" data-key="${esc(p.uuid)}" aria-haspopup="dialog" title="View all classes &amp; requirements">
             <span>${esc(className)}</span><span class="class-q" aria-hidden="true">?</span>
           </button>
         </div>
       </div>
       <div class="boss-stats player-stats-bar">
-        <div><b>#${fmtNum(rankNum)}</b><small>Rank</small></div>
+        <div><b class="rank-stat cls-${esc(rk)}">${esc(rankLabel)}</b><small>Rank</small></div>
         <div><b>${fmtNum(p.power)}</b><small>Power</small></div>
         <div><b>${fmtNum(p.totalPassives)}</b><small>Passives</small></div>
       </div>
@@ -3319,15 +3317,9 @@ function renderPlayerEntry(animate = false) {
         <div class="more-details player-details-col">
           <div class="combat-stats-head">
             <h4>Combat Stats</h4>
-            <div class="stat-pop-wrap">
-              <button class="stat-q-btn" type="button" data-stat-pop aria-expanded="false" aria-label="View combat stat breakdown" title="Combat stat breakdown">
-                <span class="class-q" aria-hidden="true">?</span>
-              </button>
-              <div class="stat-popover" role="region" aria-label="Combat stat breakdown">
-                <p class="stat-popover-title">Stat breakdown</p>
-                <ul class="stat-popover-list">${statPopoverItems}</ul>
-              </div>
-            </div>
+            <button class="stat-q-btn" type="button" data-open="stats" data-key="${esc(p.uuid)}" aria-haspopup="dialog" aria-label="View stat breakdown" title="View stat breakdown">
+              <span class="class-q" aria-hidden="true">?</span>
+            </button>
           </div>
           <div class="combat-stat-bars">${combatStatBars}</div>
           <h4>Top Passive Skills</h4>
@@ -3421,35 +3413,76 @@ async function loadPlayers() {
   }
 }
 
+function statBreakdownPopup(uuid) {
+  const p = playerById(uuid);
+  if (!p) return "";
+  const combatStats = getPlayerCombatStats(p);
+  const cards = combatStats.map((s) => {
+    const parts = String(s.detail || "").includes(" · ")
+      ? String(s.detail).split(" · ").filter(Boolean)
+      : [s.detail];
+    const body = parts.length > 1
+      ? `<div class="stat-bd-tags">${parts.map((part) => `<span class="stat-bd-tag">${esc(part)}</span>`).join("")}</div>`
+      : `<p class="stat-bd-text">${esc(parts[0] || "")}</p>`;
+    return `
+      <li class="stat-bd-card${s.num === 0 ? " is-zero" : ""}">
+        <div class="stat-bd-head">
+          <span class="stat-bd-name">${esc(s.label)}</span>
+          <span class="stat-bd-score"><b>${esc(s.displayVal)}</b><small>/ ${fmtNum(s.max)} max</small></span>
+        </div>
+        <div class="pwr-track combat-stat-track"><i style="width:${s.pct}%"></i></div>
+        ${body}
+      </li>`;
+  }).join("");
+  return `
+    <div class="m-head"><h3 id="modal-title">${esc(p.name)} — Stat breakdown</h3></div>
+    <div class="detail">
+      <p class="stat-bd-intro">Bars scale against the highest value on the server for each stat.</p>
+      <ul class="stat-bd-list">${cards}</ul>
+    </div>`;
+}
+
 function playerPopup(uuid) {
   const p = playerById(uuid);
   if (!p) return "";
   const bd = p.breakdown || {};
   const bn = p.breakdownNotes || {};
-  const totalPwr = Math.max(p.power || 1, 1);
   const bdDefs = [
     ["passives", "Passives", "Combat passive levels ×2 + Utility levels ×1 (excluding starting lv 1)"],
     ["combatPassives", "Combat Passives", "Epic Fight skill tree nodes unlocked ×10"],
     ["vitality", "Vitality (HP)", "Max Health ×4"],
-    ["armor", "Armor & Enchants", "Armor tier + enchant levels ×4 + reforge bonus + Armor points ×2.5"],
+    ["armor", "Armor & Enchants", "Per piece: base tier (20–75) + enchants (lv ×4, cap 20/pc) + reforge (+10/+18/+30), plus Armor ×2.5"],
     ["mana", "Max Mana", "(Max Mana − 100 base) ×0.45"],
-    ["artifacts", "Artifacts", "Survival & support Curios scaled by their buffs (cosmetics = 0; offensive & speed curios count in Melee/Magic/Mobility)"],
-    ["melee", "Melee Damage", "Attack, Lifesteal, Stamina + Attack Damage, Crit, melee artifacts & single strongest melee weapon"],
-    ["magic", "Magic Damage", "Mob-damaging spells in Spell Books (levels ×10) + Spell Power, staves & offensive magic curios scaled by damage-spell ratio (buffs/debuffs = 0 Magic Dmg)"],
-    ["magicUtility", "Magic Utility", "Self-buff, debuff & utility spells in Spell Books (levels ×3, max +90) + casting-utility curios (Cooldown/Cast Time Rings, Concentration Amulet, Spell Books)"],
-    ["ranged", "Ranged Damage", "Archery ×5 + Gunsmith ×4 + Armor Pierce ×4 + Arrow Damage, Draw Speed & single strongest ranged weapon"],
+    ["artifacts", "Artifacts", "Survival & support curios scaled by buff (cosmetics = 0; offensive & speed curios count in Melee/Magic/Mobility)"],
+    ["melee", "Melee Damage", "Attack ×3 + Lifesteal ×2 + Stamina ×1 + Attack Damage + Crit + Lifesteal + melee curios + strongest melee weapon"],
+    ["magic", "Magic Damage", "Book damage spells (lv ×10, cap 60) + Spell Power, staves & offensive magic curios scaled by damage-spell ratio"],
+    ["magicUtility", "Magic Utility", "Buff, debuff & utility spells (lv ×3, cap 30) + casting curios (Cooldown/Cast Time Rings, Concentration Amulet, Spell Books)"],
+    ["ranged", "Ranged Damage", "Archery ×5 + Gunsmith ×4 + Armor Pierce ×4 + Arrow Damage, Draw Speed & strongest ranged weapon"],
     ["mobility", "Mobility", "Haste ×3 + Agility ×3 + attack speed & movement speed curios (Feral Claws, Bunny Hoppers, Silver Cat Tail, etc.)"],
   ];
+  const maxBd = Math.max(...bdDefs.map(([key]) => Number(bd[key] || 0)), 1);
   const bdRows = bdDefs.map(([key, label]) => {
-    const val = bd[key] || 0;
-    const pct = Math.min(100, Math.round((val / totalPwr) * 100));
-    return `<div class="pwr-bar-row"><span>${esc(label)}</span><div class="pwr-track"><i style="width:${pct}%"></i></div><b>+${fmtNum(val)}</b></div>`;
+    const val = Number(bd[key] || 0);
+    const pct = val > 0 ? Math.max(2, Math.min(100, Math.round((val / maxBd) * 100))) : 0;
+    return `<div class="pwr-bar-row"><span>${esc(label)}</span><div class="pwr-track"><i style="width:${pct}%"></i></div><b${val === 0 ? ' class="is-zero"' : ""}>+${fmtNum(val)}</b></div>`;
   }).join("");
 
-  const formulaRows = bdDefs.map(([key, label, fallback]) => {
-    const val = bd[key] || 0;
-    const note = bn[key] || fallback;
-    return `<li><strong>${esc(label)} (+${fmtNum(val)}):</strong> ${esc(note)}</li>`;
+  const formulaRows = bdDefs.map(([key, label, rule]) => {
+    const val = Number(bd[key] || 0);
+    const note = bn[key] || "None";
+    const subPieces = key === "armor" && Array.isArray(bn.armorPieces) && bn.armorPieces.length
+      ? `<div class="formula-pieces">${bn.armorPieces.map((pc) => `<span class="formula-piece">${esc(pc)}</span>`).join("")}</div>`
+      : "";
+    return `
+      <li class="formula-item${val === 0 ? " is-zero" : ""}">
+        <div class="formula-item-head">
+          <strong>${esc(label)}</strong>
+          <span class="formula-pts">+${fmtNum(val)}</span>
+        </div>
+        <p class="formula-rule">${esc(rule)}</p>
+        <p class="formula-calc">${esc(note)}</p>
+        ${subPieces}
+      </li>`;
   }).join("");
 
   const allSkills = Object.entries(p.skills || {})
@@ -3483,7 +3516,7 @@ function playerPopup(uuid) {
       <div class="pwr-bars">${bdRows}</div>
       <details class="pwr-formula">
         <summary>How power is calculated</summary>
-        <ul>${formulaRows}</ul>
+        <ul class="formula-list">${formulaRows}</ul>
       </details>
       <h4>All passive skills (${fmtNum(p.totalPassives)} total)</h4>
       <div class="skills-grid">${allSkills}</div>
@@ -3992,7 +4025,8 @@ const modalWindow = modal.querySelector(".modal-window"), modalContent = $("moda
 // POP-UP KINDS: a button with data-open="<kind>" data-key="<key>" opens the builder listed here. Each builder lives in its
 // category section above and returns HTML (or "" if the key is unknown). To add a kind: write xxxPopup(key) in your
 // category, then add one line to POPUPS.
-const POPUPS = { boss: bossPopup, image: bossImagePopup, player: playerPopup, classes: classesPopup, structure: structurePopup, photo: photoPopup, card: cardPopup, tiers: tiersPopup };
+const POPUPS = { boss: bossPopup, image: bossImagePopup, player: playerPopup, stats: statBreakdownPopup, classes: classesPopup, structure: structurePopup, photo: photoPopup, card: cardPopup, tiers: tiersPopup };
+const COMPACT_POPUPS = ["stats"];            // small pop-up window (stat breakdown)
 const MEDIUM_POPUPS = ["boss", "player"];    // boss & player full entries: a bit wider than normal so tables fit
 const BARE_POPUPS = ["photo", "image"]; // Photos & Boss pictures: only the zoomed picture, no window, title or X
 
@@ -4000,6 +4034,7 @@ let lastFocus = null;
 function openModal(kind, key) {
   const html = POPUPS[kind]?.(key);
   if (!html) return;
+  modalWindow.classList.toggle("compact", COMPACT_POPUPS.includes(kind));
   modalWindow.classList.toggle("medium", MEDIUM_POPUPS.includes(kind));
   modalWindow.classList.toggle("bare", BARE_POPUPS.includes(kind));
   modalContent.innerHTML = html;
@@ -4236,36 +4271,8 @@ main.addEventListener("click", (e) => {
   if (realm) return setRealm(realm.dataset.realm);
   const pl = e.target.closest("[data-player]");
   if (pl) return selectPlayer(pl.dataset.player);
-  const statPop = e.target.closest("[data-stat-pop]");
-  if (statPop) {
-    const wrap = statPop.closest(".stat-pop-wrap");
-    const openNow = wrap && !wrap.classList.contains("is-open");
-    document.querySelectorAll(".stat-pop-wrap.is-open").forEach((w) => {
-      w.classList.remove("is-open");
-      w.querySelector("[data-stat-pop]")?.setAttribute("aria-expanded", "false");
-    });
-    if (wrap && openNow) {
-      wrap.classList.add("is-open");
-      statPop.setAttribute("aria-expanded", "true");
-    }
-    return;
-  }
   const psort = e.target.closest("[data-player-sort]");
   if (psort) setPlayerSort(psort.dataset.playerSort);
-});
-document.addEventListener("click", (e) => {
-  if (e.target.closest(".stat-pop-wrap")) return;
-  document.querySelectorAll(".stat-pop-wrap.is-open").forEach((w) => {
-    w.classList.remove("is-open");
-    w.querySelector("[data-stat-pop]")?.setAttribute("aria-expanded", "false");
-  });
-});
-document.addEventListener("keydown", (e) => {
-  if (e.key !== "Escape") return;
-  document.querySelectorAll(".stat-pop-wrap.is-open").forEach((w) => {
-    w.classList.remove("is-open");
-    w.querySelector("[data-stat-pop]")?.setAttribute("aria-expanded", "false");
-  });
 });
 main.addEventListener("input", (e) => {   // boss search box
   if (e.target.id !== "boss-search") return;
