@@ -71,9 +71,9 @@
 :root[data-theme="dark"] .player-portrait,
 :root[data-theme="dark"] .stat-pill,
 :root[data-theme="dark"] .skill-cell,
-:root[data-theme="dark"] .pwr-formula,
-:root[data-theme="dark"] .class-row,
-:root[data-theme="dark"] .pwr-track { border-color: #74694f; }
+:root[data-theme="dark"] .boss-ready-card,
+:root[data-theme="dark"] .stat-bd-row,
+:root[data-theme="dark"] .class-row { border-color: #74694f; }
 /* ==========================================================
    2. BASE: reset, page background, text defaults
    ========================================================== */
@@ -351,7 +351,11 @@ nav { position: relative; z-index: 1; order: -1; }
 .class-reason { font-size: .76rem; color: var(--ink-soft); line-height: 1.25; max-width: 22ch; }
 .player-entry { padding-bottom: 1rem; }
 .player-stats-bar { flex-wrap: wrap; row-gap: .5rem; }
-.player-stats-bar div { flex: 1 1 82px; }
+.player-stats-bar div, .player-stats-bar .stat-tier-btn { flex: 1 1 82px; }
+.stat-tier-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0; font: inherit; color: inherit; background: none; border: 0; cursor: pointer; transition: opacity .15s, transform .15s; }
+.stat-tier-btn b { display: block; font-size: 1.05rem; color: var(--amber-deep); }
+.stat-tier-btn small { display: inline-flex; align-items: center; gap: .2rem; font-size: .78rem; color: var(--ink-soft); }
+@media (hover: hover) { .stat-tier-btn:hover { opacity: .82; transform: translateY(-1px); } }
 
 /* Tall portrait frame (no tape, no gradient); falls back cleanly to 3D MC player model */
 .player-body { align-items: stretch; }
@@ -374,18 +378,17 @@ nav { position: relative; z-index: 1; order: -1; }
 .muted-note { margin: 0 0 .4rem; font-size: .9rem; color: var(--ink-soft); font-style: italic; }
 
 /* Player detail modal */
-.pwr-bars { display: flex; flex-direction: column; gap: .45rem; margin-top: .4rem; }
-.pwr-bar-row { display: grid; grid-template-columns: 125px minmax(0, 1fr) 54px; align-items: center; gap: .6rem; font-size: .88rem; }
-.pwr-bar-row b { text-align: right; color: var(--amber-deep); }
-.pwr-track { height: 10px; overflow: hidden; background: var(--paper); border: 1px solid var(--ink-soft); border-radius: 999px; }
-.pwr-track i { display: block; height: 100%; background: linear-gradient(90deg, var(--honey), var(--amber)); border-radius: 999px; }
-.pwr-formula { margin-top: .7rem; padding: .45rem .7rem; font-size: .83rem; background: var(--paper); border: 1px dashed var(--ink-soft); border-radius: 6px; }
-.pwr-formula summary { cursor: pointer; font-weight: 700; color: var(--amber-deep); list-style: none; display: flex; align-items: center; justify-content: space-between; }
-.pwr-formula summary::-webkit-details-marker { display: none; }
-.pwr-formula summary::after { content: "▾"; font-size: .95rem; color: var(--ink-soft); transition: transform .2s; }
-.pwr-formula[open] summary::after { transform: rotate(180deg); }
-.pwr-formula ul { margin: .5rem 0 .15rem; padding-left: 1.15rem; line-height: 1.5; color: var(--slate); }
-.pwr-formula li { margin: .2rem 0; }
+.boss-ready-card { display: flex; align-items: center; gap: .85rem; margin-top: .4rem; padding: .7rem .85rem; background: var(--paper); border: 1px solid var(--ink-soft); border-left: 4px solid var(--amber); border-radius: 8px; }
+.boss-ready-info { min-width: 0; }
+.boss-ready-info strong { display: block; font-size: .98rem; color: var(--ink); }
+.boss-ready-info p { margin: .15rem 0 0; font-size: .86rem; color: var(--slate); }
+.boss-ready-info small { display: block; margin-top: .2rem; font-size: .8rem; color: var(--ink-soft); font-style: italic; }
+.stat-breakdown { list-style: none; margin: .45rem 0 0; padding: 0; display: flex; flex-direction: column; gap: .45rem; }
+.stat-bd-row { padding: .55rem .75rem; background: var(--paper); border: 1px solid var(--ink-soft); border-radius: 8px; }
+.stat-bd-head { display: flex; align-items: baseline; justify-content: space-between; gap: .75rem; }
+.stat-bd-head span { font-weight: 700; font-size: .92rem; color: var(--ink); }
+.stat-bd-head b { font-size: .94rem; color: var(--amber-deep); text-align: right; }
+.stat-bd-detail { margin: .2rem 0 0; font-size: .83rem; line-height: 1.45; color: var(--ink-soft); }
 .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: .4rem; margin-top: .4rem; }
 .skill-cell { display: flex; align-items: center; justify-content: space-between; padding: .28rem .55rem; font-size: .86rem; background: var(--paper); border: 1px solid var(--ink-soft); border-radius: 6px; }
 .skill-cell b { color: var(--amber-deep); }
