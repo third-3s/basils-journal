@@ -1,8 +1,258 @@
 {
   "source": "pebblehost-sftp",
-  "updatedAt": "2026-12-07T17:14:46.885Z",
-  "liveSynced": 6,
+  "updatedAt": "2026-12-08T01:55:07.862Z",
+  "liveSynced": 7,
   "players": [
+    {
+      "uuid": "1c383886-c873-4fbc-b586-eb846f9c19e2",
+      "name": "tebots",
+      "mcName": "tebots",
+      "avatar": "https://mc-heads.net/avatar/1c383886-c873-4fbc-b586-eb846f9c19e2/128",
+      "body": "https://mc-heads.net/body/1c383886-c873-4fbc-b586-eb846f9c19e2/right",
+      "displayedTitle": "☀ Sunwalker Royal Guard ☀",
+      "power": 4329,
+      "role": "Tank",
+      "roleKey": "tank",
+      "classReason": "168 Max HP (≥ 100)",
+      "weaponScores": {
+        "melee": 120,
+        "magic": 0,
+        "ranged": 0
+      },
+      "combatAttrs": {
+        "critChance": 0.25,
+        "critDamage": 1.5,
+        "lifestealAttr": 0.28,
+        "arrowDamage": 1.22,
+        "drawSpeed": 1,
+        "armorPierce": 0,
+        "spellPowerBonus": 0,
+        "obscureMagicDmg": 0
+      },
+      "spellbooks": {
+        "totalSpells": 8,
+        "damageSpells": 1,
+        "utilitySpells": 7,
+        "damageSpellLevels": 8,
+        "utilitySpellLevels": 35,
+        "otherDamageLevels": 0,
+        "learnedDamageSpells": 0,
+        "damageMajority": false,
+        "damageSpellNames": [
+          "Guiding Bolt"
+        ],
+        "utilitySpellNames": [
+          "Heal",
+          "Ram",
+          "Bulwark",
+          "Taunt",
+          "Blessing Of Life",
+          "Fortify",
+          "Spectral Hammer"
+        ]
+      },
+      "breakdown": {
+        "passives": 528,
+        "combatPassives": 300,
+        "vitality": 672,
+        "armor": 1240,
+        "mana": 383,
+        "artifacts": 318,
+        "melee": 744,
+        "magic": 86,
+        "ranged": 58
+      },
+      "breakdownNotes": {
+        "passives": "256 combat lv ×2 + 16 utility lv",
+        "combatPassives": "30 Combat Passive nodes ×10",
+        "vitality": "168 Max HP ×4",
+        "armor": "400 gear/enchants/reforges + 336 Armor ×2.5",
+        "mana": "(950 Max Mana − 100) ×0.45",
+        "artifacts": "Fractured Nullstone, Ghast Eye, Cross Necklace, Thermal Resistance Ring +5 (+228) + 7 buff/debuff spells (+90)",
+        "melee": "Atk lv50 + Haste lv20 + Lifesteal lv29 + 16.5 Atk Dmg + 25% Crit + melee artifacts (+20) + best weapon (+120)",
+        "magic": "1/8 book damage spells (+80) + magic artifacts (+6)",
+        "ranged": "Arrow Dmg +22%"
+      },
+      "maxHp": 168,
+      "armorPoints": 336,
+      "maxMana": 950,
+      "attackDamage": 16.5,
+      "stamina": 1024,
+      "hasLiveStats": true,
+      "totalPassives": 272,
+      "epicNodesUnlocked": 30,
+      "skills": {
+        "Mining": 8,
+        "Survival": 10,
+        "Attack": 50,
+        "Defense": 50,
+        "Gunsmith": 1,
+        "Farming": 1,
+        "Agility": 20,
+        "Magic": 25,
+        "Lifesteal": 29,
+        "Stamina": 20,
+        "Luck": 1,
+        "Vigor": 50,
+        "Archery": 1,
+        "Haste": 20
+      },
+      "equippedSkills": {
+        "guard": "Parry",
+        "dodge": "Precise Roll",
+        "mover": "Phantom Ascent",
+        "identity": "",
+        "passives": [
+          "Meditation",
+          "Heart Shield",
+          "Indestructible"
+        ]
+      },
+      "armor": [
+        {
+          "slot": "Helmet",
+          "id": "armoroftheages:holy_armor_head",
+          "name": "Holy Armor Head",
+          "reforge": "",
+          "enchants": [
+            {
+              "name": "Protection",
+              "lvl": 4
+            },
+            {
+              "name": "Thorns",
+              "lvl": 3
+            }
+          ],
+          "score": 103
+        },
+        {
+          "slot": "Chestplate",
+          "id": "armoroftheages:holy_armor_chest",
+          "name": "Holy Armor Chest",
+          "reforge": "",
+          "enchants": [
+            {
+              "name": "Thorns",
+              "lvl": 3
+            },
+            {
+              "name": "Protection",
+              "lvl": 4
+            }
+          ],
+          "score": 103
+        },
+        {
+          "slot": "Leggings",
+          "id": "armoroftheages:holy_armor_legs",
+          "name": "Holy Armor Legs",
+          "reforge": "",
+          "enchants": [
+            {
+              "name": "Thorns",
+              "lvl": 3
+            },
+            {
+              "name": "Protection",
+              "lvl": 4
+            }
+          ],
+          "score": 103
+        },
+        {
+          "slot": "Boots",
+          "id": "armoroftheages:holy_armor_feet",
+          "name": "Holy Armor Feet",
+          "reforge": "",
+          "enchants": [
+            {
+              "name": "Protection",
+              "lvl": 4
+            }
+          ],
+          "score": 91
+        }
+      ],
+      "artifacts": [
+        {
+          "slot": "Curio",
+          "id": "nameless_trinkets:fractured_nullstone",
+          "name": "Fractured Nullstone"
+        },
+        {
+          "slot": "Head",
+          "id": "nameless_trinkets:ghast_eye",
+          "name": "Ghast Eye"
+        },
+        {
+          "slot": "Necklace",
+          "id": "artifacts:cross_necklace",
+          "name": "Cross Necklace"
+        },
+        {
+          "slot": "Back",
+          "id": "sophisticatedbackpacks:netherite_backpack",
+          "name": "Netherite Backpack"
+        },
+        {
+          "slot": "Hands",
+          "id": "artifacts:power_glove",
+          "name": "Power Glove"
+        },
+        {
+          "slot": "Hands",
+          "id": "artifacts:feral_claws",
+          "name": "Feral Claws"
+        },
+        {
+          "slot": "Ring",
+          "id": "legendarysurvivaloverhaul:thermal_resistance_ring",
+          "name": "Thermal Resistance Ring"
+        },
+        {
+          "slot": "Belt",
+          "id": "artifacts:crystal_heart",
+          "name": "Crystal Heart"
+        },
+        {
+          "slot": "Feet",
+          "id": "artifacts:steadfast_spikes",
+          "name": "Steadfast Spikes"
+        },
+        {
+          "slot": "Charm",
+          "id": "uniqueaccessories:sun_stone",
+          "name": "Sun Stone"
+        },
+        {
+          "slot": "Charm",
+          "id": "uniqueaccessories:shiny_stone",
+          "name": "Shiny Stone"
+        },
+        {
+          "slot": "Charm",
+          "id": "uniqueaccessories:still_beating_heart",
+          "name": "Still Beating Heart"
+        },
+        {
+          "slot": "Endeye",
+          "id": "endrem:cryptic_eye",
+          "name": "Cryptic Eye"
+        },
+        {
+          "slot": "Spellbook",
+          "id": "irons_spellbooks:villager_spell_book",
+          "name": "Villager Spell Book"
+        },
+        {
+          "slot": "Glider",
+          "id": "vc_gliders:paraglider_iron",
+          "name": "Paraglider Iron"
+        }
+      ],
+      "position": 1
+    },
     {
       "uuid": "cabea03c-1a80-4e8f-b7bb-e9176ad9f331",
       "name": "Vergil",
@@ -285,7 +535,7 @@
           "name": "Paraglider Netherite"
         }
       ],
-      "position": 1
+      "position": 2
     },
     {
       "uuid": "e26298cd-6311-419d-869e-7e1c35de9b4d",
@@ -294,7 +544,7 @@
       "avatar": "https://mc-heads.net/avatar/e26298cd-6311-419d-869e-7e1c35de9b4d/128",
       "body": "https://mc-heads.net/body/e26298cd-6311-419d-869e-7e1c35de9b4d/right",
       "displayedTitle": "✦ Tyr's Scholar ✦",
-      "power": 4139,
+      "power": 3923,
       "role": "Archmage",
       "roleKey": "archmage",
       "classReason": "1,300 Max Mana (> 1,000)",
@@ -304,10 +554,10 @@
         "ranged": 0
       },
       "combatAttrs": {
-        "critChance": 0.25,
+        "critChance": 0.05,
         "critDamage": 1.5,
         "lifestealAttr": 0.01,
-        "arrowDamage": 1.38,
+        "arrowDamage": 1.18,
         "drawSpeed": 1,
         "armorPierce": 0,
         "spellPowerBonus": 0.3,
@@ -323,10 +573,6 @@
         "learnedDamageSpells": 0,
         "damageMajority": false,
         "damageSpellNames": [
-          "Annihilation Bomb",
-          "Annihilation Beam",
-          "Pillar Of The Resounding Earth",
-          "Black Zoltraak",
           "Thunder Dragon",
           "Chain Lightning",
           "Thunderstorm",
@@ -335,17 +581,21 @@
           "Thunder Fanburst",
           "Lightning Lance",
           "Nimbus Array",
-          "Triple Nimbus Array"
+          "Triple Nimbus Array",
+          "Annihilation Bomb",
+          "Annihilation Beam",
+          "Pillar Of The Resounding Earth",
+          "Black Zoltraak"
         ],
         "utilitySpellNames": [
+          "Ascension",
+          "Charge",
           "Reckoning",
           "Geo Conductor",
           "Crystalline Conduit",
           "Spider Aspect",
           "Echoing Strikes",
           "Firefly Swarm",
-          "Ascension",
-          "Charge",
           "Skybreak",
           "Teleport",
           "Greater Heal",
@@ -365,28 +615,28 @@
         "passives": 498,
         "combatPassives": 560,
         "vitality": 296,
-        "armor": 718,
+        "armor": 678,
         "mana": 540,
-        "artifacts": 184,
-        "melee": 494,
+        "artifacts": 199,
+        "melee": 343,
         "magic": 715,
-        "ranged": 134
+        "ranged": 94
       },
       "breakdownNotes": {
         "passives": "226 combat lv ×2 + 46 utility lv",
         "combatPassives": "56 Combat Passive nodes ×10",
         "vitality": "74 Max HP ×4",
-        "armor": "348 gear/enchants/reforges + 148 Armor ×2.5",
+        "armor": "348 gear/enchants/reforges + 132 Armor ×2.5",
         "mana": "(1300 Max Mana − 100) ×0.45",
-        "artifacts": "Cooldown Ring, Concentration Amulet, Cooldown Ring, Cooldown Ring +2 (+94) + 21 buff/debuff spells (+90)",
-        "melee": "Atk lv50 + Haste lv25 + 6.3 Atk Dmg + 25% Crit + best weapon (+155)",
+        "artifacts": "Cooldown Ring, Concentration Amulet, Cooldown Ring, Cooldown Ring +3 (+109) + 21 buff/debuff spells (+90)",
+        "melee": "Atk lv50 + Haste lv25 + 1.2 Atk Dmg + best weapon (+155)",
         "magic": "13/34 book damage spells (+600) + Spell Power +30% ×38% dmg ratio (+29) + magic artifacts (+67) + best magic weapon (+19)",
-        "ranged": "Archery lv9 + Arrow Dmg +38%"
+        "ranged": "Archery lv9 + Arrow Dmg +18%"
       },
       "maxHp": 74,
-      "armorPoints": 148,
+      "armorPoints": 132,
       "maxMana": 1300,
-      "attackDamage": 6.3,
+      "attackDamage": 1.2,
       "stamina": 1024,
       "hasLiveStats": true,
       "totalPassives": 272,
@@ -552,6 +802,11 @@
           "name": "Crystal Heart"
         },
         {
+          "slot": "Feet",
+          "id": "artifacts:bunny_hoppers",
+          "name": "Bunny Hoppers"
+        },
+        {
           "slot": "Charm",
           "id": "uniqueaccessories:sun_stone",
           "name": "Sun Stone"
@@ -565,9 +820,14 @@
           "slot": "Spellbook",
           "id": "irons_spellbooks:netherite_spell_book",
           "name": "Netherite Spell Book"
+        },
+        {
+          "slot": "Glider",
+          "id": "vc_gliders:paraglider_iron",
+          "name": "Paraglider Iron"
         }
       ],
-      "position": 2
+      "position": 3
     },
     {
       "uuid": "dee90261-b90b-4fd4-a716-e813480f78db",
@@ -867,256 +1127,6 @@
           "slot": "Extra",
           "id": "artifacts:whoopee_cushion",
           "name": "Whoopee Cushion"
-        }
-      ],
-      "position": 3
-    },
-    {
-      "uuid": "1c383886-c873-4fbc-b586-eb846f9c19e2",
-      "name": "tebots",
-      "mcName": "tebots",
-      "avatar": "https://mc-heads.net/avatar/1c383886-c873-4fbc-b586-eb846f9c19e2/128",
-      "body": "https://mc-heads.net/body/1c383886-c873-4fbc-b586-eb846f9c19e2/right",
-      "displayedTitle": "☀ Sunwalker Royal Guard ☀",
-      "power": 3470,
-      "role": "Tank",
-      "roleKey": "tank",
-      "classReason": "168 Max HP (≥ 100)",
-      "weaponScores": {
-        "melee": 120,
-        "magic": 0,
-        "ranged": 0
-      },
-      "combatAttrs": {
-        "critChance": 0.05,
-        "critDamage": 1.5,
-        "lifestealAttr": 0,
-        "arrowDamage": 1,
-        "drawSpeed": 1,
-        "armorPierce": 0,
-        "spellPowerBonus": 0,
-        "obscureMagicDmg": 0
-      },
-      "spellbooks": {
-        "totalSpells": 8,
-        "damageSpells": 1,
-        "utilitySpells": 7,
-        "damageSpellLevels": 8,
-        "utilitySpellLevels": 35,
-        "otherDamageLevels": 0,
-        "learnedDamageSpells": 0,
-        "damageMajority": false,
-        "damageSpellNames": [
-          "Guiding Bolt"
-        ],
-        "utilitySpellNames": [
-          "Heal",
-          "Ram",
-          "Bulwark",
-          "Taunt",
-          "Blessing Of Life",
-          "Fortify",
-          "Spectral Hammer"
-        ]
-      },
-      "breakdown": {
-        "passives": 528,
-        "combatPassives": 300,
-        "vitality": 712,
-        "armor": 660,
-        "mana": 68,
-        "artifacts": 318,
-        "melee": 784,
-        "magic": 86,
-        "ranged": 14
-      },
-      "breakdownNotes": {
-        "passives": "256 combat lv ×2 + 16 utility lv",
-        "combatPassives": "30 Combat Passive nodes ×10",
-        "vitality": "168 Max HP ×4 + Crystal Heart (+40)",
-        "armor": "400 gear/enchants/reforges + 104 Armor ×2.5",
-        "mana": "(250 Max Mana − 100) ×0.45",
-        "artifacts": "Fractured Nullstone, Ghast Eye, Cross Necklace, Thermal Resistance Ring +5 (+228) + 7 buff/debuff spells (+90)",
-        "melee": "Atk lv50 + Haste lv20 + Lifesteal lv29 + 5 Atk Dmg + melee artifacts (+96) + best weapon (+120)",
-        "magic": "1/8 book damage spells (+80) + magic artifacts (+6)",
-        "ranged": "No ranged bonuses"
-      },
-      "maxHp": 168,
-      "armorPoints": 104,
-      "maxMana": 250,
-      "attackDamage": 5,
-      "stamina": 25,
-      "hasLiveStats": false,
-      "totalPassives": 272,
-      "epicNodesUnlocked": 30,
-      "skills": {
-        "Mining": 8,
-        "Survival": 10,
-        "Attack": 50,
-        "Defense": 50,
-        "Gunsmith": 1,
-        "Farming": 1,
-        "Agility": 20,
-        "Magic": 25,
-        "Lifesteal": 29,
-        "Stamina": 20,
-        "Luck": 1,
-        "Vigor": 50,
-        "Archery": 1,
-        "Haste": 20
-      },
-      "equippedSkills": {
-        "guard": "Parry",
-        "dodge": "Precise Roll",
-        "mover": "Phantom Ascent",
-        "identity": "",
-        "passives": [
-          "Meditation",
-          "Heart Shield",
-          "Indestructible"
-        ]
-      },
-      "armor": [
-        {
-          "slot": "Helmet",
-          "id": "armoroftheages:holy_armor_head",
-          "name": "Holy Armor Head",
-          "reforge": "",
-          "enchants": [
-            {
-              "name": "Protection",
-              "lvl": 4
-            },
-            {
-              "name": "Thorns",
-              "lvl": 3
-            }
-          ],
-          "score": 103
-        },
-        {
-          "slot": "Chestplate",
-          "id": "armoroftheages:holy_armor_chest",
-          "name": "Holy Armor Chest",
-          "reforge": "",
-          "enchants": [
-            {
-              "name": "Thorns",
-              "lvl": 3
-            },
-            {
-              "name": "Protection",
-              "lvl": 4
-            }
-          ],
-          "score": 103
-        },
-        {
-          "slot": "Leggings",
-          "id": "armoroftheages:holy_armor_legs",
-          "name": "Holy Armor Legs",
-          "reforge": "",
-          "enchants": [
-            {
-              "name": "Thorns",
-              "lvl": 3
-            },
-            {
-              "name": "Protection",
-              "lvl": 4
-            }
-          ],
-          "score": 103
-        },
-        {
-          "slot": "Boots",
-          "id": "armoroftheages:holy_armor_feet",
-          "name": "Holy Armor Feet",
-          "reforge": "",
-          "enchants": [
-            {
-              "name": "Protection",
-              "lvl": 4
-            }
-          ],
-          "score": 91
-        }
-      ],
-      "artifacts": [
-        {
-          "slot": "Curio",
-          "id": "nameless_trinkets:fractured_nullstone",
-          "name": "Fractured Nullstone"
-        },
-        {
-          "slot": "Head",
-          "id": "nameless_trinkets:ghast_eye",
-          "name": "Ghast Eye"
-        },
-        {
-          "slot": "Necklace",
-          "id": "artifacts:cross_necklace",
-          "name": "Cross Necklace"
-        },
-        {
-          "slot": "Back",
-          "id": "sophisticatedbackpacks:netherite_backpack",
-          "name": "Netherite Backpack"
-        },
-        {
-          "slot": "Hands",
-          "id": "artifacts:power_glove",
-          "name": "Power Glove"
-        },
-        {
-          "slot": "Hands",
-          "id": "artifacts:feral_claws",
-          "name": "Feral Claws"
-        },
-        {
-          "slot": "Ring",
-          "id": "legendarysurvivaloverhaul:thermal_resistance_ring",
-          "name": "Thermal Resistance Ring"
-        },
-        {
-          "slot": "Belt",
-          "id": "artifacts:crystal_heart",
-          "name": "Crystal Heart"
-        },
-        {
-          "slot": "Feet",
-          "id": "artifacts:steadfast_spikes",
-          "name": "Steadfast Spikes"
-        },
-        {
-          "slot": "Charm",
-          "id": "uniqueaccessories:sun_stone",
-          "name": "Sun Stone"
-        },
-        {
-          "slot": "Charm",
-          "id": "uniqueaccessories:shiny_stone",
-          "name": "Shiny Stone"
-        },
-        {
-          "slot": "Charm",
-          "id": "uniqueaccessories:still_beating_heart",
-          "name": "Still Beating Heart"
-        },
-        {
-          "slot": "Endeye",
-          "id": "endrem:cryptic_eye",
-          "name": "Cryptic Eye"
-        },
-        {
-          "slot": "Spellbook",
-          "id": "irons_spellbooks:villager_spell_book",
-          "name": "Villager Spell Book"
-        },
-        {
-          "slot": "Glider",
-          "id": "vc_gliders:paraglider_iron",
-          "name": "Paraglider Iron"
         }
       ],
       "position": 4
