@@ -10,14 +10,15 @@
       "avatar": "https://mc-heads.net/avatar/1c383886-c873-4fbc-b586-eb846f9c19e2/128",
       "body": "https://mc-heads.net/body/1c383886-c873-4fbc-b586-eb846f9c19e2/right",
       "displayedTitle": "☀ Sunwalker Royal Guard ☀",
-      "power": 4329,
+      "power": 4320,
       "role": "Juggernaut",
       "roleKey": "juggernaut",
-      "classReason": "168 Max HP (≥ 100) & Attack 50 (≥ 40)",
+      "classReason": "168 Max HP (≥ 100) & Defense 50 (≥ 40)",
       "weaponScores": {
         "melee": 120,
         "magic": 0,
-        "ranged": 0
+        "ranged": 0,
+        "meleeName": "Soul Great Sword"
       },
       "combatAttrs": {
         "critChance": 0.25,
@@ -57,10 +58,10 @@
         "vitality": 672,
         "armor": 1240,
         "mana": 383,
-        "artifacts": 228,
+        "artifacts": 210,
         "melee": 744,
-        "magic": 86,
-        "magicUtility": 90,
+        "magic": 80,
+        "magicUtility": 105,
         "ranged": 58
       },
       "breakdownNotes": {
@@ -69,10 +70,10 @@
         "vitality": "168 Max HP ×4",
         "armor": "400 gear/enchants/reforges + 336 Armor ×2.5",
         "mana": "(950 Max Mana − 100) ×0.45",
-        "artifacts": "Fractured Nullstone, Ghast Eye, Cross Necklace, Thermal Resistance Ring +5 (+228)",
+        "artifacts": "Fractured Nullstone, Ghast Eye, Cross Necklace, Thermal Resistance Ring +4 (+210)",
         "melee": "Atk lv50 + Haste lv20 + Lifesteal lv29 + 16.5 Atk Dmg + 25% Crit + melee artifacts (+20) + best weapon (+120)",
-        "magic": "1/8 book damage spells (+80) + magic artifacts (+6)",
-        "magicUtility": "7 buff/debuff spells (35 lv ×3, max +90)",
+        "magic": "1/8 book damage spells (+80)",
+        "magicUtility": "7 buff/debuff spells (35 lv ×3, max +90) + Villager Spell Book (+15)",
         "ranged": "Arrow Dmg +22%"
       },
       "maxHp": 168,
@@ -254,7 +255,51 @@
         }
       ],
       "position": 1,
-      "roleRank": "A"
+      "roleRank": "A",
+      "statBreakdown": [
+        {
+          "key": "hp",
+          "label": "Max Health",
+          "num": 168,
+          "value": "168 HP",
+          "detail": "20 base + Vigor lv50 (+49) + Crystal Heart (+10) + Gear & buffs (+89)"
+        },
+        {
+          "key": "armor",
+          "label": "Armor",
+          "num": 336,
+          "value": "336",
+          "detail": "4 armor pieces (~84 base) × Defense lv50 (×4)"
+        },
+        {
+          "key": "mana",
+          "label": "Max Mana",
+          "num": 950,
+          "value": "950",
+          "detail": "100 base + Magic lv25 (+50) + Villager Spell Book (+100) + Armor & enchants (+700)"
+        },
+        {
+          "key": "melee",
+          "label": "Melee Damage",
+          "num": 744,
+          "value": "744",
+          "detail": "16.5 Atk Dmg · Attack lv50 (+50% melee) · Haste lv20 · Lifesteal lv29 · 25% Crit (150% dmg) · 28% Lifesteal · Power Glove, Feral Claws · Best weapon: Soul Great Sword"
+        },
+        {
+          "key": "magic",
+          "label": "Magic Damage",
+          "num": 80,
+          "value": "80",
+          "detail": "1/8 damage spell (8 lv: Guiding Bolt)"
+        },
+        {
+          "key": "ranged",
+          "label": "Ranged Damage",
+          "num": 58,
+          "value": "58",
+          "detail": "+22% Arrow Dmg"
+        }
+      ]
     },
     {
       "uuid": "cabea03c-1a80-4e8f-b7bb-e9176ad9f331",
@@ -263,7 +308,7 @@
       "avatar": "https://mc-heads.net/avatar/cabea03c-1a80-4e8f-b7bb-e9176ad9f331/128",
       "body": "https://mc-heads.net/body/cabea03c-1a80-4e8f-b7bb-e9176ad9f331/right",
       "displayedTitle": "❧ Knaves slayer ❧",
-      "power": 4187,
+      "power": 4172,
       "role": "Duelist",
       "roleKey": "duelist",
       "classReason": "Attack 50 & Haste 50",
@@ -300,10 +345,10 @@
         "vitality": 328,
         "armor": 818,
         "mana": 540,
-        "artifacts": 260,
+        "artifacts": 235,
         "melee": 794,
         "magic": 138,
-        "magicUtility": 0,
+        "magicUtility": 10,
         "ranged": 41
       },
       "breakdownNotes": {
@@ -312,10 +357,10 @@
         "vitality": "82 Max HP ×4",
         "armor": "600 gear/enchants/reforges + 87 Armor ×2.5",
         "mana": "(1300 Max Mana − 100) ×0.45",
-        "artifacts": "Goggles, Cross Necklace, Fractured Nullstone, Thermal Resistance Ring +6 (+260)",
+        "artifacts": "Cross Necklace, Fractured Nullstone, Thermal Resistance Ring, Unbreakable Skull +4 (+235)",
         "melee": "Atk lv50 + Haste lv50 + Lifesteal lv16 + 10.5 Atk Dmg + 25% Crit + melee artifacts (+115) + best weapon (+130)",
         "magic": "Spell Power +79% ×50% dmg ratio (+99) + damage scrolls/imbued (+16) + magic artifacts (+23)",
-        "magicUtility": "No buff/debuff spells",
+        "magicUtility": "Betrayer Signet (+10)",
         "ranged": "Arrow Dmg +2%"
       },
       "maxHp": 82,
@@ -541,7 +586,51 @@
         }
       ],
       "position": 2,
-      "roleRank": "A"
+      "roleRank": "A",
+      "statBreakdown": [
+        {
+          "key": "hp",
+          "label": "Max Health",
+          "num": 82,
+          "value": "82 HP",
+          "detail": "20 base + Vigor lv32 (+31) + Crystal Heart (+10) + Gear & buffs (+21)"
+        },
+        {
+          "key": "armor",
+          "label": "Armor",
+          "num": 87,
+          "value": "87",
+          "detail": "4 armor pieces (~28.1 base) incl. 4 reforged × Defense lv35 (×3.1)"
+        },
+        {
+          "key": "mana",
+          "label": "Max Mana",
+          "num": 1300,
+          "value": "1300",
+          "detail": "100 base + Armor & enchants (+1200)"
+        },
+        {
+          "key": "melee",
+          "label": "Melee Damage",
+          "num": 794,
+          "value": "794",
+          "detail": "10.5 Atk Dmg · Attack lv50 (+50% melee) · Haste lv50 · Lifesteal lv16 · 25% Crit (170% dmg) · 16% Lifesteal · Rage Mind, Feral Claws, Power Glove, Belt Of Beginner, Devils Eyeball · Melee weapon (+130)"
+        },
+        {
+          "key": "magic",
+          "label": "Magic Damage",
+          "num": 138,
+          "value": "138",
+          "detail": "+79% Spell Power (×50% dmg ratio) · Imbued/scroll damage (4 lv) · Betrayer Signet"
+        },
+        {
+          "key": "ranged",
+          "label": "Ranged Damage",
+          "num": 41,
+          "value": "41",
+          "detail": "+2% Arrow Dmg"
+        }
+      ]
     },
     {
       "uuid": "e26298cd-6311-419d-869e-7e1c35de9b4d",
@@ -550,14 +639,16 @@
       "avatar": "https://mc-heads.net/avatar/e26298cd-6311-419d-869e-7e1c35de9b4d/128",
       "body": "https://mc-heads.net/body/e26298cd-6311-419d-869e-7e1c35de9b4d/right",
       "displayedTitle": "✦ Tyr's Scholar ✦",
-      "power": 3923,
+      "power": 3897,
       "role": "Archmage",
       "roleKey": "archmage",
-      "classReason": "1,300 Max Mana & 715 Magic Damage",
+      "classReason": "1,300 Max Mana & 648 Magic Damage",
       "weaponScores": {
         "melee": 155,
         "magic": 50,
-        "ranged": 0
+        "ranged": 0,
+        "meleeName": "Soul Great Sword",
+        "magicName": "Sculptor Staff"
       },
       "combatAttrs": {
         "critChance": 0.05,
@@ -623,10 +714,10 @@
         "vitality": 296,
         "armor": 678,
         "mana": 540,
-        "artifacts": 109,
+        "artifacts": 40,
         "melee": 343,
-        "magic": 715,
-        "magicUtility": 90,
+        "magic": 648,
+        "magicUtility": 200,
         "ranged": 94
       },
       "breakdownNotes": {
@@ -635,10 +726,10 @@
         "vitality": "74 Max HP ×4",
         "armor": "348 gear/enchants/reforges + 132 Armor ×2.5",
         "mana": "(1300 Max Mana − 100) ×0.45",
-        "artifacts": "Cooldown Ring, Concentration Amulet, Cooldown Ring, Cooldown Ring +3 (+109)",
+        "artifacts": "Bunny Hoppers, Sun Stone (+40)",
         "melee": "Atk lv50 + Haste lv25 + 1.2 Atk Dmg + best weapon (+155)",
-        "magic": "13/34 book damage spells (+600) + Spell Power +30% ×38% dmg ratio (+29) + magic artifacts (+67) + best magic weapon (+19)",
-        "magicUtility": "21 buff/debuff spells (109 lv ×3, max +90)",
+        "magic": "13/34 book damage spells (+600) + Spell Power +30% ×38% dmg ratio (+29) + best magic weapon (+19)",
+        "magicUtility": "21 buff/debuff spells (109 lv ×3, max +90) + Cooldown Ring, Concentration Amulet, Cooldown Ring, Cooldown Ring +1 (+110)",
         "ranged": "Archery lv9 + Arrow Dmg +18%"
       },
       "maxHp": 74,
@@ -836,7 +927,51 @@
         }
       ],
       "position": 3,
-      "roleRank": "A"
+      "roleRank": "A",
+      "statBreakdown": [
+        {
+          "key": "hp",
+          "label": "Max Health",
+          "num": 74,
+          "value": "74 HP",
+          "detail": "20 base + Vigor lv24 (+23) + Crystal Heart (+10) + Gear & buffs (+21)"
+        },
+        {
+          "key": "armor",
+          "label": "Armor",
+          "num": 132,
+          "value": "132",
+          "detail": "4 armor pieces (~33 base) × Defense lv50 (×4)"
+        },
+        {
+          "key": "mana",
+          "label": "Max Mana",
+          "num": 1300,
+          "value": "1300",
+          "detail": "100 base + Magic lv50 (+100) + Netherite Spell Book (+200) + Armor & enchants (+900)"
+        },
+        {
+          "key": "melee",
+          "label": "Melee Damage",
+          "num": 343,
+          "value": "343",
+          "detail": "1.2 Atk Dmg · Attack lv50 (+50% melee) · Haste lv25 · 1% Lifesteal · Best weapon: Soul Great Sword"
+        },
+        {
+          "key": "magic",
+          "label": "Magic Damage",
+          "num": 648,
+          "value": "648",
+          "detail": "13/34 damage spells (80 lv: Thunder Dragon, Chain Lightning, Thunderstorm, Ball Lightning +9) · +30% Spell Power (×38% dmg ratio) · Weapon: Sculptor Staff"
+        },
+        {
+          "key": "ranged",
+          "label": "Ranged Damage",
+          "num": 94,
+          "value": "94",
+          "detail": "Archery lv9 · +18% Arrow Dmg"
+        }
+      ]
     },
     {
       "uuid": "dee90261-b90b-4fd4-a716-e813480f78db",
@@ -845,14 +980,15 @@
       "avatar": "https://mc-heads.net/avatar/dee90261-b90b-4fd4-a716-e813480f78db/128",
       "body": "https://mc-heads.net/body/dee90261-b90b-4fd4-a716-e813480f78db/right",
       "displayedTitle": "",
-      "power": 3803,
+      "power": 3792,
       "role": "Spellsword",
       "roleKey": "spellsword",
       "classReason": "Attack 50 & Magic Utility",
       "weaponScores": {
         "melee": 170,
         "magic": 0,
-        "ranged": 0
+        "ranged": 0,
+        "meleeName": "Netherite Longsword"
       },
       "combatAttrs": {
         "critChance": 0.45,
@@ -894,10 +1030,10 @@
         "vitality": 272,
         "armor": 928,
         "mana": 171,
-        "artifacts": 179,
+        "artifacts": 120,
         "melee": 997,
-        "magic": 102,
-        "magicUtility": 90,
+        "magic": 90,
+        "magicUtility": 150,
         "ranged": 44
       },
       "breakdownNotes": {
@@ -906,10 +1042,10 @@
         "vitality": "68 Max HP ×4",
         "armor": "668 gear/enchants/reforges + 104 Armor ×2.5",
         "mana": "(480 Max Mana − 100) ×0.45",
-        "artifacts": "Concentration Amulet, Cross Necklace, Cooldown Ring, Antidote Vessel +3 (+179)",
+        "artifacts": "Cross Necklace, Antidote Vessel, Still Beating Heart, Sun Stone (+120)",
         "melee": "Atk lv50 + Haste lv20 + Lifesteal lv20 + 21 Atk Dmg + 45% Crit + melee artifacts (+90) + best weapon (+170)",
-        "magic": "1/10 book damage spells (+90) + magic artifacts (+12)",
-        "magicUtility": "9 buff/debuff spells (63 lv ×3, max +90)",
+        "magic": "1/10 book damage spells (+90)",
+        "magicUtility": "9 buff/debuff spells (63 lv ×3, max +90) + Concentration Amulet, Cooldown Ring, Villager Spell Book (+60)",
         "ranged": "Arrow Dmg +22%"
       },
       "maxHp": 68,
@@ -1141,7 +1277,51 @@
         }
       ],
       "position": 4,
-      "roleRank": "A"
+      "roleRank": "A",
+      "statBreakdown": [
+        {
+          "key": "hp",
+          "label": "Max Health",
+          "num": 68,
+          "value": "68 HP",
+          "detail": "20 base + Vigor lv24 (+23) + Gear & buffs (+25)"
+        },
+        {
+          "key": "armor",
+          "label": "Armor",
+          "num": 104,
+          "value": "104",
+          "detail": "4 armor pieces (~26 base) incl. 4 reforged × Defense lv50 (×4)"
+        },
+        {
+          "key": "mana",
+          "label": "Max Mana",
+          "num": 480,
+          "value": "480",
+          "detail": "100 base + Magic lv40 (+80) + Mana Ring (+150) + Villager Spell Book (+100) + Armor & enchants (+50)"
+        },
+        {
+          "key": "melee",
+          "label": "Melee Damage",
+          "num": 997,
+          "value": "997",
+          "detail": "21 Atk Dmg · Attack lv50 (+50% melee) · Haste lv20 · Lifesteal lv20 · 45% Crit (170% dmg) · 20% Lifesteal · Ring Of Grudged, Power Glove, Feral Claws, Devils Eyeball · Best weapon: Netherite Longsword"
+        },
+        {
+          "key": "magic",
+          "label": "Magic Damage",
+          "num": 90,
+          "value": "90",
+          "detail": "1/10 damage spell (9 lv: Ambush Thorns)"
+        },
+        {
+          "key": "ranged",
+          "label": "Ranged Damage",
+          "num": 44,
+          "value": "44",
+          "detail": "+22% Arrow Dmg"
+        }
+      ]
     },
     {
       "uuid": "f71328ae-7cc6-430e-8875-ef2a43c7b62f",
@@ -1157,7 +1337,8 @@
       "weaponScores": {
         "melee": 105,
         "magic": 0,
-        "ranged": 0
+        "ranged": 0,
+        "meleeName": "Diamond Axe"
       },
       "combatAttrs": {
         "critChance": 0.05,
@@ -1202,7 +1383,7 @@
         "artifacts": "Fireward Ring, Thermal Resistance Ring, Unbreakable Skull, Unbreakable Skull +2 (+170)",
         "melee": "Atk lv50 + Haste lv20 + Lifesteal lv50 + 13.9 Atk Dmg + melee artifacts (+260) + best weapon (+105)",
         "magic": "No offensive magic bonuses",
-        "magicUtility": "No buff/debuff spells",
+        "magicUtility": "No magic utility bonuses",
         "ranged": "5 Armor Pierce + Arrow Dmg +2%"
       },
       "maxHp": 60,
@@ -1391,7 +1572,51 @@
         }
       ],
       "position": 5,
-      "roleRank": "A"
+      "roleRank": "A",
+      "statBreakdown": [
+        {
+          "key": "hp",
+          "label": "Max Health",
+          "num": 60,
+          "value": "60 HP",
+          "detail": "20 base + Vigor lv20 (+19) + Gear & buffs (+21)"
+        },
+        {
+          "key": "armor",
+          "label": "Armor",
+          "num": 48,
+          "value": "48",
+          "detail": "4 armor pieces (~17.1 base) incl. 3 reforged × Defense lv30 (×2.8)"
+        },
+        {
+          "key": "mana",
+          "label": "Max Mana",
+          "num": 100,
+          "value": "100",
+          "detail": "100 base"
+        },
+        {
+          "key": "melee",
+          "label": "Melee Damage",
+          "num": 938,
+          "value": "938",
+          "detail": "13.9 Atk Dmg · Attack lv50 (+50% melee) · Haste lv20 · Lifesteal lv50 · 50% Lifesteal · Devils Eyeball, Rage Mind, Berserker Soul Amulet, Ring Of Grudged, Feral Claws, Power Glove, Belt Of Beginner, Rusty Guillotine Blade, Fossil Shark Tooth · Best weapon: Diamond Axe"
+        },
+        {
+          "key": "magic",
+          "label": "Magic Damage",
+          "num": 0,
+          "value": "0",
+          "detail": "No offensive magic bonuses"
+        },
+        {
+          "key": "ranged",
+          "label": "Ranged Damage",
+          "num": 61,
+          "value": "61",
+          "detail": "5 Armor Pierce · +2% Arrow Dmg"
+        }
+      ]
     },
     {
       "uuid": "474b6470-d5ea-442c-87f2-e402cf8da025",
@@ -1400,14 +1625,16 @@
       "avatar": "https://mc-heads.net/avatar/474b6470-d5ea-442c-87f2-e402cf8da025/128",
       "body": "https://mc-heads.net/body/474b6470-d5ea-442c-87f2-e402cf8da025/right",
       "displayedTitle": "♛ Elden Rat ♛",
-      "power": 3082,
+      "power": 3055,
       "role": "Archmage",
       "roleKey": "archmage",
-      "classReason": "1,000 Max Mana & 515 Magic Damage",
+      "classReason": "1,000 Max Mana & 480 Magic Damage",
       "weaponScores": {
         "melee": 85,
         "magic": 80,
-        "ranged": 0
+        "ranged": 0,
+        "meleeName": "Eternal Night Scythe",
+        "magicName": "Artificer Cane"
       },
       "combatAttrs": {
         "critChance": 0.05,
@@ -1454,10 +1681,10 @@
         "vitality": 260,
         "armor": 603,
         "mana": 405,
-        "artifacts": 132,
+        "artifacts": 80,
         "melee": 289,
-        "magic": 515,
-        "magicUtility": 90,
+        "magic": 480,
+        "magicUtility": 150,
         "ranged": 18
       },
       "breakdownNotes": {
@@ -1466,10 +1693,10 @@
         "vitality": "65 Max HP ×4",
         "armor": "348 gear/enchants/reforges + 102 Armor ×2.5",
         "mana": "(1000 Max Mana − 100) ×0.45",
-        "artifacts": "Thermal Resistance Ring, Concentration Amulet, Pocket Piston, Cast Time Ring +5 (+132)",
+        "artifacts": "Thermal Resistance Ring, Pocket Piston, Silver Cat Tail, Sturdy Boots +1 (+80)",
         "melee": "Atk lv30 + Haste lv25 + Lifesteal lv10 + 1.3 Atk Dmg + melee artifacts (+20) + best weapon (+85)",
-        "magic": "7/15 book damage spells (+420) + Spell Power +20% ×47% dmg ratio (+23) + magic artifacts (+35) + best magic weapon (+37)",
-        "magicUtility": "8 buff/debuff spells (34 lv ×3, max +90)",
+        "magic": "7/15 book damage spells (+420) + Spell Power +20% ×47% dmg ratio (+23) + best magic weapon (+37)",
+        "magicUtility": "8 buff/debuff spells (34 lv ×3, max +90) + Concentration Amulet, Cast Time Ring, Netherite Spell Book (+60)",
         "ranged": "Arrow Dmg +2%"
       },
       "maxHp": 65,
@@ -1672,7 +1899,51 @@
         }
       ],
       "position": 6,
-      "roleRank": "A"
+      "roleRank": "A",
+      "statBreakdown": [
+        {
+          "key": "hp",
+          "label": "Max Health",
+          "num": 65,
+          "value": "65 HP",
+          "detail": "20 base + Vigor lv43 (+42) + Gear & buffs (+3)"
+        },
+        {
+          "key": "armor",
+          "label": "Armor",
+          "num": 102,
+          "value": "102",
+          "detail": "4 armor pieces (~25.5 base) incl. 4 reforged × Defense lv50 (×4)"
+        },
+        {
+          "key": "mana",
+          "label": "Max Mana",
+          "num": 1000,
+          "value": "1000",
+          "detail": "100 base + Magic lv50 (+100) + Mana Ring (+150) + Netherite Spell Book (+200) + Armor & enchants (+450)"
+        },
+        {
+          "key": "melee",
+          "label": "Melee Damage",
+          "num": 289,
+          "value": "289",
+          "detail": "1.3 Atk Dmg · Attack lv30 (+30% melee) · Haste lv25 · Lifesteal lv10 · 10% Lifesteal · Feral Claws · Best weapon: Eternal Night Scythe"
+        },
+        {
+          "key": "magic",
+          "label": "Magic Damage",
+          "num": 480,
+          "value": "480",
+          "detail": "7/15 damage spells (42 lv: Frostwave, Black Zoltraak, Black Zoltraak, Starfall +3) · +20% Spell Power (×47% dmg ratio) · Weapon: Artificer Cane"
+        },
+        {
+          "key": "ranged",
+          "label": "Ranged Damage",
+          "num": 18,
+          "value": "18",
+          "detail": "+2% Arrow Dmg"
+        }
+      ]
     },
     {
       "uuid": "f8e47680-ac54-4f3a-a8a1-092beacd917c",
@@ -1688,7 +1959,9 @@
       "weaponScores": {
         "melee": 30,
         "magic": 0,
-        "ranged": 80
+        "ranged": 80,
+        "meleeName": "Uchigatana",
+        "rangedName": "Modern Kinetic Gun"
       },
       "combatAttrs": {
         "critChance": 0.05,
@@ -1733,7 +2006,7 @@
         "artifacts": "Cross Necklace, Cold Resistance Ring, Durable Spring (+65)",
         "melee": "Atk lv20 + Haste lv10 + Lifesteal lv2 + 4 Atk Dmg + best weapon (+30)",
         "magic": "No offensive magic bonuses",
-        "magicUtility": "No buff/debuff spells",
+        "magicUtility": "No magic utility bonuses",
         "ranged": "Archery lv8 + Gunsmith lv32 + 18 Armor Pierce + best ranged weapon (+80)"
       },
       "maxHp": 62,
@@ -1848,7 +2121,51 @@
         }
       ],
       "position": 7,
-      "roleRank": "A"
+      "roleRank": "A",
+      "statBreakdown": [
+        {
+          "key": "hp",
+          "label": "Max Health",
+          "num": 62,
+          "value": "62 HP",
+          "detail": "20 base + Vigor lv35 (+34) + Gear & buffs (+8)"
+        },
+        {
+          "key": "armor",
+          "label": "Armor",
+          "num": 65,
+          "value": "65",
+          "detail": "4 armor pieces (~26 base) × Defense lv27 (×2.5)"
+        },
+        {
+          "key": "mana",
+          "label": "Max Mana",
+          "num": 100,
+          "value": "100",
+          "detail": "100 base"
+        },
+        {
+          "key": "melee",
+          "label": "Melee Damage",
+          "num": 196,
+          "value": "196",
+          "detail": "4 Atk Dmg · Attack lv20 (+20% melee) · Haste lv10 · Lifesteal lv2 · Best weapon: Uchigatana"
+        },
+        {
+          "key": "magic",
+          "label": "Magic Damage",
+          "num": 0,
+          "value": "0",
+          "detail": "No offensive magic bonuses"
+        },
+        {
+          "key": "ranged",
+          "label": "Ranged Damage",
+          "num": 328,
+          "value": "328",
+          "detail": "Archery lv8 · Gunsmith lv32 · 18 Armor Pierce · Best weapon: Modern Kinetic Gun"
+        }
+      ]
     },
     {
       "uuid": "1d5161f6-1f09-4ed1-a958-6e08d8518e12",
@@ -1909,7 +2226,7 @@
         "artifacts": "No survival/utility artifacts",
         "melee": "Atk lv50 + Haste lv50",
         "magic": "3 learned damage spells (+30)",
-        "magicUtility": "No buff/debuff spells",
+        "magicUtility": "No magic utility bonuses",
         "ranged": "Gunsmith lv20 + 12 Armor Pierce"
       },
       "maxHp": 44,
@@ -1950,7 +2267,51 @@
       "armor": [],
       "artifacts": [],
       "position": 8,
-      "roleRank": "A"
+      "roleRank": "A",
+      "statBreakdown": [
+        {
+          "key": "hp",
+          "label": "Max Health",
+          "num": 44,
+          "value": "44 HP",
+          "detail": "20 base + Vigor lv24 (+23) + Gear & buffs (+1)"
+        },
+        {
+          "key": "armor",
+          "label": "Armor",
+          "num": 0,
+          "value": "0",
+          "detail": "No armor equipped (Defense lv50 grants ×4 with armor)"
+        },
+        {
+          "key": "mana",
+          "label": "Max Mana",
+          "num": 200,
+          "value": "200",
+          "detail": "100 base + Magic lv50 (+100)"
+        },
+        {
+          "key": "melee",
+          "label": "Melee Damage",
+          "num": 331,
+          "value": "331",
+          "detail": "Attack lv50 (+50% melee) · Haste lv50"
+        },
+        {
+          "key": "magic",
+          "label": "Magic Damage",
+          "num": 30,
+          "value": "30",
+          "detail": "3 learned damage spells"
+        },
+        {
+          "key": "ranged",
+          "label": "Ranged Damage",
+          "num": 131,
+          "value": "131",
+          "detail": "Gunsmith lv20 · 12 Armor Pierce"
+        }
+      ]
     },
     {
       "uuid": "b60fb99a-e68b-442e-a51a-1f9eaf41062e",
@@ -2012,7 +2373,7 @@
         "artifacts": "No survival/utility artifacts",
         "melee": "Atk lv20 + Haste lv10",
         "magic": "No offensive magic bonuses",
-        "magicUtility": "No buff/debuff spells",
+        "magicUtility": "No magic utility bonuses",
         "ranged": "Archery lv50"
       },
       "maxHp": 50,
@@ -2059,7 +2420,51 @@
         }
       ],
       "isStatic": true,
-      "position": 9
+      "position": 9,
+      "statBreakdown": [
+        {
+          "key": "hp",
+          "label": "Max Health",
+          "num": 50,
+          "value": "50 HP",
+          "detail": "20 base + Vigor lv30 (+29) + Gear & buffs (+1)"
+        },
+        {
+          "key": "armor",
+          "label": "Armor",
+          "num": 0,
+          "value": "0",
+          "detail": "No armor equipped (Defense lv30 grants ×2.8 with armor)"
+        },
+        {
+          "key": "mana",
+          "label": "Max Mana",
+          "num": 180,
+          "value": "180",
+          "detail": "100 base + Magic lv40 (+80)"
+        },
+        {
+          "key": "melee",
+          "label": "Melee Damage",
+          "num": 95,
+          "value": "95",
+          "detail": "Attack lv20 (+20% melee) · Haste lv10"
+        },
+        {
+          "key": "magic",
+          "label": "Magic Damage",
+          "num": 0,
+          "value": "0",
+          "detail": "No offensive magic bonuses"
+        },
+        {
+          "key": "ranged",
+          "label": "Ranged Damage",
+          "num": 270,
+          "value": "270",
+          "detail": "Archery lv50"
+        }
+      ]
     },
     {
       "uuid": "282c2bca-e15b-49f0-8f83-a538b9a64ff9",
@@ -2075,7 +2480,8 @@
       "weaponScores": {
         "melee": 0,
         "magic": 50,
-        "ranged": 0
+        "ranged": 0,
+        "magicName": "Staff Of Magic Arrows"
       },
       "combatAttrs": {
         "critChance": 0.05,
@@ -2120,7 +2526,7 @@
         "artifacts": "No survival/utility artifacts",
         "melee": "Atk lv12",
         "magic": "1 learned damage spells (+10) + best magic weapon (+25)",
-        "magicUtility": "No buff/debuff spells",
+        "magicUtility": "No magic utility bonuses",
         "ranged": "No ranged bonuses"
       },
       "maxHp": 54,
@@ -2167,7 +2573,51 @@
         }
       ],
       "position": 10,
-      "roleRank": "B"
+      "roleRank": "B",
+      "statBreakdown": [
+        {
+          "key": "hp",
+          "label": "Max Health",
+          "num": 54,
+          "value": "54 HP",
+          "detail": "20 base + Vigor lv24 (+23) + Gear & buffs (+11)"
+        },
+        {
+          "key": "armor",
+          "label": "Armor",
+          "num": 0,
+          "value": "0",
+          "detail": "No armor equipped (Defense lv40 grants ×3.4 with armor)"
+        },
+        {
+          "key": "mana",
+          "label": "Max Mana",
+          "num": 200,
+          "value": "200",
+          "detail": "100 base + Magic lv50 (+100)"
+        },
+        {
+          "key": "melee",
+          "label": "Melee Damage",
+          "num": 36,
+          "value": "36",
+          "detail": "Attack lv12 (+10% melee)"
+        },
+        {
+          "key": "magic",
+          "label": "Magic Damage",
+          "num": 35,
+          "value": "35",
+          "detail": "1 learned damage spell · Weapon: Staff Of Magic Arrows"
+        },
+        {
+          "key": "ranged",
+          "label": "Ranged Damage",
+          "num": 7,
+          "value": "7",
+          "detail": "No ranged bonuses"
+        }
+      ]
     },
     {
       "uuid": "6300612b-9181-44c1-b8b5-a31f14de3368",
@@ -2228,7 +2678,7 @@
         "artifacts": "No survival/utility artifacts",
         "melee": "Atk lv4",
         "magic": "No offensive magic bonuses",
-        "magicUtility": "No buff/debuff spells",
+        "magicUtility": "No magic utility bonuses",
         "ranged": "No ranged bonuses"
       },
       "maxHp": 20,
@@ -2267,7 +2717,51 @@
       "armor": [],
       "artifacts": [],
       "position": 11,
-      "roleRank": "C"
+      "roleRank": "C",
+      "statBreakdown": [
+        {
+          "key": "hp",
+          "label": "Max Health",
+          "num": 20,
+          "value": "20 HP",
+          "detail": "20 base"
+        },
+        {
+          "key": "armor",
+          "label": "Armor",
+          "num": 0,
+          "value": "0",
+          "detail": "No armor equipped"
+        },
+        {
+          "key": "mana",
+          "label": "Max Mana",
+          "num": 100,
+          "value": "100",
+          "detail": "100 base"
+        },
+        {
+          "key": "melee",
+          "label": "Melee Damage",
+          "num": 9,
+          "value": "9",
+          "detail": "Attack lv4"
+        },
+        {
+          "key": "magic",
+          "label": "Magic Damage",
+          "num": 0,
+          "value": "0",
+          "detail": "No offensive magic bonuses"
+        },
+        {
+          "key": "ranged",
+          "label": "Ranged Damage",
+          "num": 0,
+          "value": "0",
+          "detail": "No ranged bonuses"
+        }
+      ]
     }
   ]
 }

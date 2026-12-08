@@ -3075,27 +3075,27 @@ const CLASS_RANKS = [
 // High skill = 40+ (max 50) · Moderate skill = 25+ · High crit = 25%+ crit chance
 // Magic Utility = Magic 30+ with low Magic Damage and more buff/debuff spells than damage spells
 const PLAYER_CLASSES = [
-  { key: "prodigy", name: "Prodigy", rank: "S", rule: "All passives = 50", desc: "A master of every discipline." },
+  { key: "prodigy", name: "Prodigy", rank: "S", rule: "All passives = 50" },
 
-  { key: "spellsword", name: "Spellsword", rank: "A", rule: "Attack ≥ 40, Magic Utility", desc: "Melee fighter who uses magic to buff themselves." },
-  { key: "archmage", name: "Archmage", rank: "A", rule: "Max Mana ≥ 800, Magic Damage ≥ 400", desc: "Supreme spellcaster with a huge mana pool and offensive spells." },
-  { key: "duelist", name: "Duelist", rank: "A", rule: "Attack ≥ 40, Haste ≥ 40", desc: "Fast, precise melee fighter." },
-  { key: "arcane-archer", name: "Arcane Archer", rank: "A", rule: "Archery ≥ 40, Magic Utility", desc: "Bowman empowered by self-buff magic." },
-  { key: "berserker", name: "Berserker", rank: "A", rule: "Attack ≥ 40, Lifesteal ≥ 40, Defense ≤ 35", desc: "Reckless melee fighter who heals by dealing damage." },
-  { key: "gunslinger", name: "Gunslinger", rank: "A", rule: "Gunsmith ≥ 30", desc: "Firearms specialist." },
-  { key: "juggernaut", name: "Juggernaut", rank: "A", rule: "Max HP ≥ 100, Attack ≥ 40", desc: "Massive health pool backed by heavy melee." },
-  { key: "sharpshooter", name: "Sharpshooter", rank: "A", rule: "Archery ≥ 40, Crit ≥ 25%", desc: "Marksman whose arrows hit critically." },
-  { key: "guardian", name: "Guardian", rank: "A", rule: "Defense ≥ 40, Max HP ≥ 100", desc: "Frontline protector built to absorb punishing hits." },
+  { key: "spellsword", name: "Spellsword", rank: "A", rule: "Attack ≥ 40, Magic Utility" },
+  { key: "archmage", name: "Archmage", rank: "A", rule: "Max Mana ≥ 800, Magic Damage ≥ 400" },
+  { key: "duelist", name: "Duelist", rank: "A", rule: "Attack ≥ 40, Haste ≥ 40" },
+  { key: "arcane-archer", name: "Arcane Archer", rank: "A", rule: "Archery ≥ 40, Magic Utility" },
+  { key: "berserker", name: "Berserker", rank: "A", rule: "Attack ≥ 40, Lifesteal ≥ 40, Defense ≤ 35" },
+  { key: "gunslinger", name: "Gunslinger", rank: "A", rule: "Gunsmith ≥ 30" },
+  { key: "juggernaut", name: "Juggernaut", rank: "A", rule: "Max HP ≥ 100, Defense ≥ 40" },
+  { key: "sharpshooter", name: "Sharpshooter", rank: "A", rule: "Archery ≥ 40, Crit ≥ 25%" },
+  { key: "champion", name: "Champion", rank: "A", rule: "Max HP ≥ 100, Attack ≥ 40" },
 
-  { key: "mage", name: "Mage", rank: "B", rule: "Max Mana ≥ 250 & Magic Damage ≥ 100 (or Magic ≥ 45)", desc: "Dedicated caster relying on spells." },
-  { key: "assassin", name: "Assassin", rank: "B", rule: "Attack ≥ 25, Crit ≥ 25%", desc: "Burst-damage fighter built on critical hits." },
-  { key: "ranger", name: "Ranger", rank: "B", rule: "Archery ≥ 25, Agility or Haste ≥ 20", desc: "Mobile bow fighter." },
-  { key: "gunner", name: "Gunner", rank: "B", rule: "Gunsmith ≥ 15", desc: "Competent with firearms." },
-  { key: "warrior", name: "Warrior", rank: "B", rule: "Max HP ≥ 50, Attack ≥ 25", desc: "Solid all-round melee combatant." },
-  { key: "knight", name: "Knight", rank: "B", rule: "Defense ≥ 25, Max HP ≥ 50", desc: "Armored fighter with decent staying power." },
+  { key: "mage", name: "Mage", rank: "B", rule: "Max Mana ≥ 250 & Magic Damage ≥ 100 (or Magic ≥ 45)" },
+  { key: "assassin", name: "Assassin", rank: "B", rule: "Attack ≥ 25, Crit ≥ 25%" },
+  { key: "ranger", name: "Ranger", rank: "B", rule: "Archery ≥ 25, Agility or Haste ≥ 20" },
+  { key: "gunner", name: "Gunner", rank: "B", rule: "Gunsmith ≥ 15" },
+  { key: "warrior", name: "Warrior", rank: "B", rule: "Max HP ≥ 50, Attack ≥ 25" },
+  { key: "knight", name: "Knight", rank: "B", rule: "Defense ≥ 25, Max HP ≥ 50" },
 
-  { key: "adventurer", name: "Adventurer", rank: "C", rule: "Passives > 30", desc: "Has started to grow, but with no specialty yet." },
-  { key: "novice", name: "Novice", rank: "C", rule: "No special requirements", desc: "Just starting out." },
+  { key: "adventurer", name: "Adventurer", rank: "C", rule: "Passives > 30" },
+  { key: "novice", name: "Novice", rank: "C", rule: "No special requirements" },
 ];
 
 const playerRank = (p) => String(p.roleRank || PLAYER_CLASSES.find((c) => c.key === (p.roleKey || slug(p.role || "")))?.rank || "C").toLowerCase();
@@ -3203,6 +3203,45 @@ function renderPlayerList() {
   }).join("");
 }
 
+function getPlayerCombatStats(p) {
+  const list = playerState.list.length ? playerState.list : [p];
+  const maxes = {
+    hp: Math.max(...list.map((x) => Number(x.maxHp || 0)), 1),
+    armor: Math.max(...list.map((x) => Number(x.armorPoints || 0)), 1),
+    mana: Math.max(...list.map((x) => Number(x.maxMana || 0)), 1),
+    melee: Math.max(...list.map((x) => Number(x.breakdown?.melee || 0)), 1),
+    magic: Math.max(...list.map((x) => Number(x.breakdown?.magic || 0)), 1),
+    ranged: Math.max(...list.map((x) => Number(x.breakdown?.ranged || 0)), 1),
+  };
+  const byKey = {};
+  for (const row of p.statBreakdown || []) byKey[row.key] = row;
+  const bn = p.breakdownNotes || {};
+  const defs = [
+    { key: "hp", label: "Max Health", num: Number(p.maxHp || 0), suffix: " HP", fallbackDetail: bn.vitality || `${fmtNum(p.maxHp || 0)} Max HP` },
+    { key: "armor", label: "Armor", num: Number(p.armorPoints || 0), suffix: "", fallbackDetail: bn.armor || `${fmtNum(p.armorPoints || 0)} Armor` },
+    { key: "mana", label: "Max Mana", num: Number(p.maxMana || 0), suffix: "", fallbackDetail: bn.mana || `${fmtNum(p.maxMana || 0)} Max Mana` },
+    { key: "melee", label: "Melee Damage", num: Number(p.breakdown?.melee || 0), suffix: "", fallbackDetail: bn.melee || "Base melee stats" },
+    { key: "magic", label: "Magic Damage", num: Number(p.breakdown?.magic || 0), suffix: "", fallbackDetail: bn.magic || "No offensive magic bonuses" },
+    { key: "ranged", label: "Ranged Damage", num: Number(p.breakdown?.ranged || 0), suffix: "", fallbackDetail: bn.ranged || "No ranged bonuses" },
+  ];
+  return defs.map((d) => {
+    const raw = byKey[d.key];
+    const num = Number(raw?.num ?? d.num);
+    const max = maxes[d.key] || 1;
+    const pct = num > 0 ? Math.max(2, Math.min(100, Math.round((num / max) * 100))) : 0;
+    const displayVal = `${fmtNum(num)}${d.suffix}`;
+    return {
+      key: d.key,
+      label: d.label,
+      num,
+      max,
+      pct,
+      displayVal,
+      detail: raw?.detail || d.fallbackDetail,
+    };
+  });
+}
+
 function renderPlayerEntry(animate = false) {
   const el = $("player-detail");
   if (!el) return;
@@ -3229,12 +3268,18 @@ function renderPlayerEntry(animate = false) {
     .map((k) => `<span class="stat-pill"><b>${esc(k)}</b> ${esc(p.skills[k])}</span>`)
     .join("");
 
-  const armorList = (p.armor || []).length
-    ? `<ul class="player-gear-list">${p.armor.map((a) => `<li><strong>${esc(a.name)}</strong>${a.reforge ? ` <span class="gear-tag">${esc(a.reforge)}</span>` : ""}${a.enchants?.length ? ` <small>(${a.enchants.length} ench)</small>` : ""}</li>`).join("")}</ul>`
-    : `<p class="muted-note">No armor currently equipped.</p>`;
-
-  const artifactNames = (p.artifacts || []).slice(0, 6).map((a) => `<span class="stat-pill">${esc(a.name)}</span>`).join("");
-  const moreArtifacts = (p.artifacts || []).length > 6 ? `<span class="stat-pill stat-pill-more">+${p.artifacts.length - 6} more</span>` : "";
+  const combatStats = getPlayerCombatStats(p);
+  const combatStatBars = combatStats.map((s) => `
+    <div class="combat-stat-row">
+      <div class="combat-stat-top">
+        <span class="combat-stat-label">${esc(s.label)}</span>
+        <b class="combat-stat-val${s.num === 0 ? " is-zero" : ""}">${esc(s.displayVal)}</b>
+      </div>
+      <div class="pwr-track combat-stat-track"><i style="width:${s.pct}%"></i></div>
+    </div>`).join("");
+  const statPopoverItems = combatStats
+    .map((s) => `<li><strong>${esc(s.label)} (${esc(s.displayVal)}):</strong> ${esc(s.detail)}</li>`)
+    .join("");
 
   const portraitSrc = playerImg(p);
   const modelSrc = p.body || `https://mc-heads.net/body/${encodeURIComponent(p.uuid)}/right`;
@@ -3271,12 +3316,21 @@ function renderPlayerEntry(animate = false) {
           </div>
         </div>
         <div class="more-details player-details-col">
+          <div class="combat-stats-head">
+            <h4>Combat Stats</h4>
+            <div class="stat-pop-wrap">
+              <button class="stat-q-btn" type="button" data-stat-pop aria-expanded="false" aria-label="View combat stat breakdown" title="Combat stat breakdown">
+                <span class="class-q" aria-hidden="true">?</span>
+              </button>
+              <div class="stat-popover" role="region" aria-label="Combat stat breakdown">
+                <p class="stat-popover-title">Stat breakdown</p>
+                <ul class="stat-popover-list">${statPopoverItems}</ul>
+              </div>
+            </div>
+          </div>
+          <div class="combat-stat-bars">${combatStatBars}</div>
           <h4>Top Passive Skills</h4>
           <div class="stat-pills">${skillPills || '<span class="muted-note">None recorded.</span>'}</div>
-          <h4>Equipped Armor</h4>
-          ${armorList}
-          <h4>Artifacts &amp; curios (${(p.artifacts || []).length})</h4>
-          <div class="stat-pills">${artifactNames || '<span class="muted-note">None equipped.</span>'}${moreArtifacts}</div>
           <button class="btn" type="button" data-open="player" data-key="${esc(p.uuid)}" aria-haspopup="dialog">More details</button>
         </div>
       </div>
@@ -3380,8 +3434,8 @@ function playerPopup(uuid) {
     ["mana", "Max Mana", "(Max Mana − 100 base) ×0.45"],
     ["artifacts", "Artifacts", "Survival & support Curios scaled by their buffs (cosmetics = 0; offensive artifacts count in Melee/Magic)"],
     ["melee", "Melee Damage", "Attack, Haste, Lifesteal, Stamina + Attack Damage, Crit, melee artifacts & single strongest melee weapon"],
-    ["magic", "Magic Damage", "Mob-damaging spells in Spell Books (levels ×10) + Spell Power, staves & magic artifacts scaled by damage-spell ratio (buffs/debuffs = 0 Magic Dmg)"],
-    ["magicUtility", "Magic Utility", "Self-buff, debuff & utility spells in Spell Books / imbued gear (levels ×3, capped at +90)"],
+    ["magic", "Magic Damage", "Mob-damaging spells in Spell Books (levels ×10) + Spell Power, staves & offensive magic curios scaled by damage-spell ratio (buffs/debuffs = 0 Magic Dmg)"],
+    ["magicUtility", "Magic Utility", "Self-buff, debuff & utility spells in Spell Books (levels ×3, max +90) + casting-utility curios (Cooldown/Cast Time Rings, Concentration Amulet, Spell Books)"],
     ["ranged", "Ranged Damage", "Archery ×5 + Gunsmith ×4 + Armor Pierce ×4 + Arrow Damage, Draw Speed & single strongest ranged weapon"],
   ];
   const bdRows = bdDefs.map(([key, label]) => {
@@ -3395,6 +3449,10 @@ function playerPopup(uuid) {
     const note = bn[key] || fallback;
     return `<li><strong>${esc(label)} (+${fmtNum(val)}):</strong> ${esc(note)}</li>`;
   }).join("");
+
+  const statBreakdownRows = getPlayerCombatStats(p)
+    .map((s) => `<li><strong>${esc(s.label)} (${esc(s.displayVal)}):</strong> ${esc(s.detail)}</li>`)
+    .join("");
 
   const allSkills = Object.entries(p.skills || {})
     .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
@@ -3429,6 +3487,10 @@ function playerPopup(uuid) {
         <summary>How power is calculated</summary>
         <ul>${formulaRows}</ul>
       </details>
+      <details class="pwr-formula stat-breakdown-details">
+        <summary>Stat breakdown</summary>
+        <ul>${statBreakdownRows}</ul>
+      </details>
       <h4>All passive skills (${fmtNum(p.totalPassives)} total)</h4>
       <div class="skills-grid">${allSkills}</div>
       ${efLines ? `<h4>Combat Skills</h4><ul>${efLines}</ul>` : ""}
@@ -3454,7 +3516,6 @@ function classesPopup(uuid) {
           ${isCurrent ? `<span class="class-current-tag">Current Class</span>` : ""}
         </div>
         <p class="class-row-rule"><strong>Requirements:</strong> ${esc(c.rule)}</p>
-        <p class="class-row-desc">${esc(c.desc)}</p>
       </li>`;
     }).join("");
     return `<li class="class-tier cls-${rk}"><h4 class="class-tier-title">${esc(r.label)}</h4><ul class="class-list">${items}</ul></li>`;
@@ -4181,8 +4242,36 @@ main.addEventListener("click", (e) => {
   if (realm) return setRealm(realm.dataset.realm);
   const pl = e.target.closest("[data-player]");
   if (pl) return selectPlayer(pl.dataset.player);
+  const statPop = e.target.closest("[data-stat-pop]");
+  if (statPop) {
+    const wrap = statPop.closest(".stat-pop-wrap");
+    const openNow = wrap && !wrap.classList.contains("is-open");
+    document.querySelectorAll(".stat-pop-wrap.is-open").forEach((w) => {
+      w.classList.remove("is-open");
+      w.querySelector("[data-stat-pop]")?.setAttribute("aria-expanded", "false");
+    });
+    if (wrap && openNow) {
+      wrap.classList.add("is-open");
+      statPop.setAttribute("aria-expanded", "true");
+    }
+    return;
+  }
   const psort = e.target.closest("[data-player-sort]");
   if (psort) setPlayerSort(psort.dataset.playerSort);
+});
+document.addEventListener("click", (e) => {
+  if (e.target.closest(".stat-pop-wrap")) return;
+  document.querySelectorAll(".stat-pop-wrap.is-open").forEach((w) => {
+    w.classList.remove("is-open");
+    w.querySelector("[data-stat-pop]")?.setAttribute("aria-expanded", "false");
+  });
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Escape") return;
+  document.querySelectorAll(".stat-pop-wrap.is-open").forEach((w) => {
+    w.classList.remove("is-open");
+    w.querySelector("[data-stat-pop]")?.setAttribute("aria-expanded", "false");
+  });
 });
 main.addEventListener("input", (e) => {   // boss search box
   if (e.target.id !== "boss-search") return;
