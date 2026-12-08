@@ -627,20 +627,6 @@ function structurePopup(key) {
    Boss data, then the code for the boss browser (Contents page, boss page, pop-ups, saved ticks).
    ============================================================================ */
 
-// Gradients (the first and last hex values create the starting and ending colors):
-//   "linear-gradient(135deg,#ffdab9,#ff9f43)"  orange
-//   "linear-gradient(135deg,#f3d9a4,#e6a15a)"  gold
-//   "linear-gradient(135deg,#cfe3dc,#9fc3bd)"  aqua
-//   "linear-gradient(135deg,#e8c9a8,#b97a56)"  brown
-//   "linear-gradient(135deg,#d8c8b5,#8b6f47)"  tan
-//   "linear-gradient(135deg,#f1b6b4,#9f3e52)"  red
-//   "linear-gradient(135deg,#cdb4db,#7a4fa3)"  purple
-//   "linear-gradient(135deg,#b9d7ee,#4a86b8)"  blue
-//   "linear-gradient(135deg,#bfe3c0,#5f9364)"  green
-//   "linear-gradient(135deg,#f0f0f0,#8a8a8a)"  gray
-//   "linear-gradient(135deg,#ffffff,#c4c4c4)"  white
-//   "linear-gradient(135deg,#9f9f9f,#181818)"  black
-
 const TIERS_INTRO = "A boss's tier shows how many players, and how strong, you need to defeat it.";
 const TIERS = [
   {
@@ -687,7 +673,6 @@ const BOSSES = [
     id: "ignathos",
     realm: "Monster Expansion",
     name: "Ignathos",
-    art: "linear-gradient(135deg,#ffdab9,#ff9f43)",
     image: "img/bosses/monsterexpansion/ignathos.webp",
     health: "5000 HP",
     armor: 5,
@@ -759,7 +744,6 @@ const BOSSES = [
     id: "rhyza",
     realm: "Monster Expansion",
     name: "Rhyza",
-    art: "linear-gradient(135deg,#ffffff,#c4c4c4)",
     image: "img/bosses/monsterexpansion/rhyza.webp",
     health: "5000 HP",
     armor: 5,
@@ -844,7 +828,6 @@ const BOSSES = [
     id: "skrythe",
     realm: "Monster Expansion",
     name: "Skrythe",
-    art: "linear-gradient(135deg,#b9d7ee,#4a86b8)",
     image: "img/bosses/monsterexpansion/skrythe.webp",
     health: "11250 HP",
     armor: 5,
@@ -915,7 +898,6 @@ const BOSSES = [
     id: "rakoth",
     realm: "Monster Expansion",
     name: "Rakoth",
-    art: "linear-gradient(135deg,#ffdab9,#ff9f43)",
     image: "img/bosses/monsterexpansion/rakoth.webp",
     health: "11250 HP",
     armor: 5,
@@ -979,7 +961,6 @@ const BOSSES = [
     id: "leivekilth",
     realm: "Monster Expansion",
     name: "Leivekilth",
-    art: "linear-gradient(135deg,#cfe3dc,#9fc3bd)",
     image: "img/bosses/monsterexpansion/leivekilth.webp",
     health: "20000 HP",
     armor: 5,
@@ -1056,7 +1037,6 @@ const BOSSES = [
     id: "maledictus",
     realm: "Cataclysm",
     name: "Maledictus",
-    art: "linear-gradient(135deg,#cfe3dc,#9fc3bd)",
     image: "img/bosses/cataclysm/maledictus.webp",
     health: "8280 HP",
     armor: 15,
@@ -1137,7 +1117,6 @@ const BOSSES = [
     id: "ignis",
     realm: "Cataclysm",
     name: "Ignis",
-    art: "linear-gradient(135deg,#ffdab9,#ff9f43)",
     image: "img/bosses/cataclysm/ignis.webp",
     health: "9243 HP",
     armor: 16,
@@ -1219,7 +1198,6 @@ const BOSSES = [
     id: "netherite-monstrosity",
     realm: "Cataclysm",
     name: "Netherite Monstrosity",
-    art: "linear-gradient(135deg,#f1b6b4,#9f3e52)",
     image: "img/bosses/cataclysm/netherite-monstrosity.webp",
     health: "??? HP",
     armor: 0,
@@ -1342,7 +1320,6 @@ const BOSSES = [
   //   id: "ender-guardian",
   //   realm: "Cataclysm",
   //   name: "Ender Guardian",
-  //   art: "linear-gradient(135deg,#cdb4db,#7a4fa3)",
   //   image: "img/bosses/cataclysm/ender-guardian.webp",
   //   health: "??? HP",
   //   armor: 0,
@@ -1445,7 +1422,6 @@ const BOSSES = [
   //   id: "the-harbinger",
   //   realm: "Cataclysm",
   //   name: "The Harbinger",
-  //   art: "linear-gradient(135deg,#f0f0f0,#8a8a8a)",
   //   image: "img/bosses/cataclysm/the-harbinger.webp",
   //   health: "??? HP",
   //   armor: 0,
@@ -1555,7 +1531,6 @@ const BOSSES = [
   //   id: "the-leviathan",
   //   realm: "Cataclysm",
   //   name: "The Leviathan",
-  //   art: "linear-gradient(135deg,#b9d7ee,#4a86b8)",
   //   image: "img/bosses/cataclysm/the-leviathan.webp",
   //   health: "??? HP",
   //   armor: 0,
@@ -1644,7 +1619,6 @@ const BOSSES = [
   //   id: "ancient-remnant",
   //   realm: "Cataclysm",
   //   name: "Ancient Remnant",
-  //   art: "linear-gradient(135deg,#f3d9a4,#e6a15a)",
   //   image: "img/bosses/cataclysm/ancient-remnant.webp",
   //   health: "??? HP",
   //   armor: 0,
@@ -1768,7 +1742,6 @@ const BOSSES = [
     id: "scylla",
     realm: "Cataclysm",
     name: "Scylla",
-    art: "linear-gradient(135deg,#cfe3dc,#9fc3bd)",
     image: "img/bosses/cataclysm/scylla.webp",
     health: "10656 HP",
     armor: 21,
@@ -1852,7 +1825,6 @@ const BOSSES = [
     id: "ancient-guardian",
     realm: "Legendary Monsters",
     name: "Ancient Guardian",
-    art: "linear-gradient(135deg,#b9d7ee,#4a86b8)",
     image: "img/bosses/legendary-monsters/ancient-guardian.webp",
     health: "323 HP",
     armor: 14,
@@ -1882,7 +1854,6 @@ const BOSSES = [
     id: "overgrown-colossus",
     realm: "Legendary Monsters",
     name: "Overgrown Colossus",
-    art: "linear-gradient(135deg,#c9e4c5,#5f8d5b)",
     image: "img/bosses/legendary-monsters/overgrown-colossus.webp",
     health: "323 HP",
     armor: 10,
@@ -1913,7 +1884,6 @@ const BOSSES = [
     id: "frostbitten-golem",
     realm: "Legendary Monsters",
     name: "Frostbitten Golem",
-    art: "linear-gradient(135deg,#cfe3dc,#9fc3bd)",
     image: "img/bosses/legendary-monsters/frostbitten-golem.webp",
     health: "418 HP",
     armor: 10,
@@ -1944,7 +1914,6 @@ const BOSSES = [
     id: "cloud-golem",
     realm: "Legendary Monsters",
     name: "Cloud Golem",
-    art: "linear-gradient(135deg,#ffffff,#c4c4c4)",
     image: "img/bosses/legendary-monsters/cloud-golem.webp",
     health: "4095 HP",
     armor: 12,
@@ -2003,7 +1972,6 @@ const BOSSES = [
     id: "possessed-paladin",
     realm: "Legendary Monsters",
     name: "Possessed Paladin",
-    art: "linear-gradient(135deg,#cdb4db,#7a4fa3)",
     image: "img/bosses/legendary-monsters/possessed-paladin.webp",
     health: "10680 HP",
     armor: 21,
@@ -2111,7 +2079,6 @@ const BOSSES = [
     id: "skeletosaurus",
     realm: "Legendary Monsters",
     name: "Skeletosaurus",
-    art: "linear-gradient(135deg,#e8e4d9,#9e9684)",
     image: "img/bosses/legendary-monsters/skeletosaurus.webp",
     health: "150 HP",
     armor: 15,
@@ -2140,7 +2107,6 @@ const BOSSES = [
     id: "lava-eater",
     realm: "Legendary Monsters",
     name: "Lava Eater",
-    art: "linear-gradient(135deg,#ffdab9,#ff9f43)",
     image: "img/bosses/legendary-monsters/lava-eater.webp",
     health: "493 HP",
     armor: 17,
@@ -2169,7 +2135,6 @@ const BOSSES = [
     id: "withered-abomination",
     realm: "Legendary Monsters",
     name: "Withered Abomination",
-    art: "linear-gradient(135deg,#9f9f9f,#181818)",
     image: "img/bosses/legendary-monsters/withered-abomination.webp",
     health: "551 HP",
     armor: 14,
@@ -2202,65 +2167,63 @@ const BOSSES = [
       },
     ],
   },
-  {
-    id: "obliterator",
-    realm: "Legendary Monsters",
-    name: "The Obliterator",
-    art: "linear-gradient(135deg,#f1b6b4,#9f3e52)",
-    image: "img/bosses/legendary-monsters/obliterator.webp",
-    health: "24526 HP",
-    armor: 25,
-    tier: 5,
-    lore: "The endgame machine sealed inside an End space station. Constantly teleports around the room while firing lasers across three phases.",
-    location: "Summoned inside the **Space Station** in the **Outer End** by placing an **Eye Crystal** into the **Teleport Machine**.",
-    notes: [
-      "Fights across **three phases** while constantly **teleporting** around the station.",
-      "Blocks careless swings; only vulnerable **during and right after** its own attack animations.",
-      "Teleports away to fire high-damage **laser beams**.",
-    ],
-    recommendations: [
-      "Wear full **netherite** armor enchanted with **Prot IV** and prioritize mobility.",
-      "==Punish== it right after its attacks instead of swinging while it can block.",
-      "Use its **laser beam** teleport window to ==heal== with golden apples or close the distance.",
-    ],
-    loot: [
-      {
-        item: "Portal Shard",
-        quantity: "2-4",
-        chance: "100%",
-        note: "Used to craft the Atom Splitter, The Tesseract, and Annihilator armor.",
-        image: "img/icons/legendary-monsters/obliterator/portal-shard.png",
-      },
-      {
-        item: "Boss Chest",
-        quantity: "5",
-        chance: "100%",
-        note: "Placeable chest filled with Stronghold Library loot.",
-        image: "img/icons/misc/chest.png",
-      },
-      {
-        item: "Crystal Heart",
-        quantity: "1",
-        chance: "100%",
-        note: "Permanently increases max health by 1 heart.",
-        image: "img/icons/misc/heart-container.png",
-      },
-      {
-        item: "Moon Crystal",
-        quantity: "0-4",
-        chance: "50% (×4)",
-        note: "Upgrade requirement for netherite armor (4 rolls at 50% each).",
-        image: "img/icons/misc/moon-crystal.png",
-      },
-    ],
-  },
+  // {
+  //   id: "obliterator",
+  //   realm: "Legendary Monsters",
+  //   name: "The Obliterator",
+  //   image: "img/bosses/legendary-monsters/obliterator.webp",
+  //   health: "24526 HP",
+  //   armor: 25,
+  //   tier: 5,
+  //   lore: "The endgame machine sealed inside an End space station. Constantly teleports around the room while firing lasers across three phases.",
+  //   location: "Summoned inside the **Space Station** in the **Outer End** by placing an **Eye Crystal** into the **Teleport Machine**.",
+  //   notes: [
+  //     "Fights across **three phases** while constantly **teleporting** around the station.",
+  //     "Blocks careless swings; only vulnerable **during and right after** its own attack animations.",
+  //     "Teleports away to fire high-damage **laser beams**.",
+  //   ],
+  //   recommendations: [
+  //     "Wear full **netherite** armor enchanted with **Prot IV** and prioritize mobility.",
+  //     "==Punish== it right after its attacks instead of swinging while it can block.",
+  //     "Use its **laser beam** teleport window to ==heal== with golden apples or close the distance.",
+  //   ],
+  //   loot: [
+  //     {
+  //       item: "Portal Shard",
+  //       quantity: "2-4",
+  //       chance: "100%",
+  //       note: "Used to craft the Atom Splitter, The Tesseract, and Annihilator armor.",
+  //       image: "img/icons/legendary-monsters/obliterator/portal-shard.png",
+  //     },
+  //     {
+  //       item: "Boss Chest",
+  //       quantity: "5",
+  //       chance: "100%",
+  //       note: "Placeable chest filled with Stronghold Library loot.",
+  //       image: "img/icons/misc/chest.png",
+  //     },
+  //     {
+  //       item: "Crystal Heart",
+  //       quantity: "1",
+  //       chance: "100%",
+  //       note: "Permanently increases max health by 1 heart.",
+  //       image: "img/icons/misc/heart-container.png",
+  //     },
+  //     {
+  //       item: "Moon Crystal",
+  //       quantity: "0-4",
+  //       chance: "50% (×4)",
+  //       note: "Upgrade requirement for netherite armor (4 rolls at 50% each).",
+  //       image: "img/icons/misc/moon-crystal.png",
+  //     },
+  //   ],
+  // },
 
   // ---- Mowzies Mobs --------------------------------------------------------
   {
     id: "frostmaw",
     realm: "Mowzies Mobs",
     name: "Frostmaw",
-    art: "linear-gradient(135deg,#cfe3dc,#9fc3bd)",
     image: "img/bosses/mowzies-mobs/frostmaw.webp",
     health: "66750 HP",
     armor: 0,
@@ -2304,7 +2267,6 @@ const BOSSES = [
     id: "umvuthi",
     realm: "Mowzies Mobs",
     name: "Umvuthi",
-    art: "linear-gradient(135deg,#f3d9a4,#e6a15a)",
     image: "img/bosses/mowzies-mobs/umvuthi.webp",
     health: "13350 HP",
     armor: 0,
@@ -2356,7 +2318,6 @@ const BOSSES = [
     id: "ferrous-wroughtnaut",
     realm: "Mowzies Mobs",
     name: "Ferrous Wroughtnaut",
-    art: "linear-gradient(135deg,#f0f0f0,#8a8a8a)",
     image: "img/bosses/mowzies-mobs/ferrous-wroughtnaut.webp",
     health: "3560 HP",
     armor: 0,
@@ -2408,7 +2369,6 @@ const BOSSES = [
     id: "tongbi",
     realm: "Mowzies Mobs",
     name: "Tongbi, the Sculptor",
-    art: "linear-gradient(135deg,#d8c3a5,#8e735b)",
     image: "img/bosses/mowzies-mobs/tongbi.webp",
     health: "140 HP",
     armor: 0,
@@ -2447,7 +2407,6 @@ const BOSSES = [
     id: "twisted-warden",
     realm: "Other Bosses",
     name: "Twisted Warden",
-    art: "linear-gradient(135deg,#9f9f9f,#181818)",
     image: "img/bosses/other-bosses/twisted-warden.webp",
     health: "5451 HP",
     armor: 19,
@@ -2555,7 +2514,6 @@ const BOSSES = [
     id: "dead-king",
     realm: "Other Bosses",
     name: "Dead King",
-    art: "linear-gradient(135deg,#f1b6b4,#9f3e52)",
     image: "img/bosses/other-bosses/dead-king.webp",
     health: "7900 HP",
     armor: 25,
@@ -2628,7 +2586,6 @@ const BOSSES = [
     id: "fire-boss",
     realm: "Other Bosses",
     name: "Echo of Tyros",
-    art: "linear-gradient(135deg,#ffdab9,#ff9f43)",
     image: "img/bosses/other-bosses/fire-boss.webp",
     health: "20540 HP",
     armor: 25,
@@ -2693,7 +2650,6 @@ const BOSSES = [
     id: "lich",
     realm: "Other Bosses",
     name: "Night Lich",
-    art: "linear-gradient(135deg,#b9d7ee,#4a86b8)",
     image: "img/bosses/bomd/lich.webp",
     health: "8010 HP",
     armor: 0,
@@ -2774,7 +2730,6 @@ const BOSSES = [
     id: "void-blossom",
     realm: "Other Bosses",
     name: "Void Blossom",
-    art: "linear-gradient(135deg,#cdb4db,#7a4fa3)",
     image: "img/bosses/bomd/void-blossom.webp",
     health: "9345 HP",
     armor: 20,
@@ -2833,7 +2788,6 @@ const BOSSES = [
     id: "nether-gauntlet",
     realm: "Other Bosses",
     name: "Nether Gauntlet",
-    art: "linear-gradient(135deg,#ffdab9,#ff9f43)",
     image: "img/bosses/bomd/nether-gauntlet.webp",
     health: "6675 HP",
     armor: 24,
@@ -2862,7 +2816,6 @@ const BOSSES = [
     id: "obsidilith",
     realm: "Other Bosses",
     name: "Obsidilith",
-    art: "linear-gradient(135deg,#9f9f9f,#4a2c6b)",
     image: "img/bosses/bomd/obsidilith.webp",
     health: "8010 HP",
     armor: 24,
@@ -2962,7 +2915,7 @@ function renderContents() {
   $("contents-list").innerHTML = shown.map((b) => {
     return `<li>
       <button class="contents-item" type="button" data-boss="${esc(b.id)}" aria-current="${b.id === state.selected}">
-        <span class="thumb" aria-hidden="true"${b.art ? ` style="--art:${esc(b.art)}"` : ""}><img src="${esc(bossImg(b))}" alt="" loading="lazy" onerror="this.hidden=true"></span>
+        <span class="thumb" aria-hidden="true"><img src="${esc(bossImg(b))}" alt="" loading="lazy" onerror="${BOSS_IMG_ERR}"></span>
         <span><b>${esc(b.name)}</b><em><span class="sr">Tier </span>${roman(b.tier)}</em></span>
       </button>
       <!-- tick box: saved in the visitor's browser -->
@@ -3065,7 +3018,7 @@ function bossImagePopup(key) {
   if (!b) return "";
   // Just the picture, zoomed (same style as Photos). Click the picture, click outside it, or press Esc to close.
   // (The title is kept for screen readers only.)
-  return `<h3 id="modal-title" class="sr">${esc(b.name)}</h3><img class="lb-img" data-close src="${esc(bossImg(b))}" alt="${esc(b.name)}">`;
+  return `<h3 id="modal-title" class="sr">${esc(b.name)}</h3><img class="lb-img" data-close src="${esc(bossImg(b))}" alt="${esc(b.name)}" onerror="${BOSS_IMG_ERR}">`;
 }
 
 /* ============================================================================
@@ -3111,42 +3064,44 @@ const PLAYER_SORTS = [
   { id: "mana", label: "Mana" },
 ];
 
-// All player Classes in priority order (first matching rule determines a player's Class)
-const PLAYER_CLASSES = [
-  { key: "novice", name: "Novice", rule: "Passives < 30", desc: "Early-game player still leveling core passives." },
-  { key: "archmage", name: "Archmage", rule: "Max Mana > 1,000, or Magic ≥ 35 with majority damage spells in Spell Books (≥ 3 spells)", desc: "Supreme spellcaster built around massive mana pools or offensive spellbooks." },
-  { key: "gunslinger", name: "Gunslinger", rule: "Gunsmith > 20", desc: "Firearms specialist with high armor-piercing Gunsmith mastery." },
-  { key: "tank", name: "Tank", rule: "Max HP ≥ 100, or Vigor ≥ 45 & Defense ≥ 45", desc: "Frontline juggernaut built to absorb punishing boss hits." },
-  { key: "ranger", name: "Ranger", rule: "Archery ≥ 40", desc: "Long-range marksman focused on bow and arrow damage." },
-  { key: "spellsword", name: "Spellsword", rule: "(Magic ≥ 45 & Attack ≥ 45), (Attack ≥ 40 & Magic ≥ 35), or Attack ≥ 40 with majority damage spells in Spell Books", desc: "Hybrid combatant blending melee strikes with offensive magic." },
-  { key: "mage", name: "Mage", rule: "Magic ≥ 45, or majority damage spells in Spell Books (≥ 3 spells)", desc: "Dedicated caster relying on spells and arcane power." },
-  { key: "berserker", name: "Berserker", rule: "Lifesteal ≥ 40 & Attack ≥ 40", desc: "Aggressive melee fighter sustaining through heavy lifesteal." },
-  { key: "duelist", name: "Duelist", rule: "Attack ≥ 40, Agility ≥ 40 & Haste ≥ 40", desc: "High-speed melee fighter focused on attack speed and mobility." },
-  { key: "knight", name: "Knight", rule: "Defense ≥ 40 & Attack ≥ 40", desc: "Balanced armored fighter pairing strong melee with high defense." },
-  { key: "warrior", name: "Warrior", rule: "Attack ≥ 40", desc: "Melee-focused combatant specializing in physical strikes." },
-  { key: "vanguard", name: "Vanguard", rule: "Vigor ≥ 30 & Defense ≥ 25", desc: "Durable bruiser investing in health and survivability." },
-  { key: "adventurer", name: "Adventurer", rule: "Default / balanced build", desc: "Well-rounded player without a single specialized stat threshold." },
+// Class ranks (best first). Within a rank, rules are checked top to bottom; the highest rank that matches wins.
+const CLASS_RANKS = [
+  { key: "S", label: "S-Rank" },
+  { key: "A", label: "A-Rank" },
+  { key: "B", label: "B-Rank" },
+  { key: "C", label: "C-Rank" },
 ];
 
+// High skill = 40+ (max 50) · Moderate skill = 25+ · High crit = 25%+ crit chance
+// Buff magic = Magic 30+ with low Magic Damage and more self-buff spells than damage spells
+const PLAYER_CLASSES = [
+  { key: "prodigy", name: "Prodigy", rank: "S", rule: "All passives at level 50", desc: "A master of every discipline." },
+
+  { key: "spellsword", name: "Spellsword", rank: "A", rule: "High attack, buff magic (Attack ≥ 40, Magic ≥ 30 with self-buff spells instead of damage spells)", desc: "Melee fighter who uses magic to buff themselves." },
+  { key: "archmage", name: "Archmage", rank: "A", rule: "High mana, high magic damage (Max Mana ≥ 800 & Magic Damage ≥ 400)", desc: "Supreme spellcaster with a huge mana pool and offensive spells." },
+  { key: "duelist", name: "Duelist", rank: "A", rule: "High attack, high attack speed (Attack ≥ 40 & Haste ≥ 40)", desc: "Fast, precise melee fighter." },
+  { key: "arcane-archer", name: "Arcane Archer", rank: "A", rule: "High archery, buff magic (Archery ≥ 40, Magic ≥ 30 with self-buff spells instead of damage spells)", desc: "Bowman empowered by self-buff magic." },
+  { key: "berserker", name: "Berserker", rank: "A", rule: "High attack, high lifesteal, low defense (Attack ≥ 40, Lifesteal ≥ 40, Defense ≤ 35)", desc: "Reckless melee fighter who heals by dealing damage." },
+  { key: "gunslinger", name: "Gunslinger", rank: "A", rule: "High gunsmith (Gunsmith ≥ 30)", desc: "Firearms specialist." },
+  { key: "juggernaut", name: "Juggernaut", rank: "A", rule: "High HP, high attack (Max HP ≥ 100 & Attack ≥ 40)", desc: "Massive health pool backed by heavy melee." },
+  { key: "sharpshooter", name: "Sharpshooter", rank: "A", rule: "High archery, high crit (Archery ≥ 40 & Crit ≥ 25%)", desc: "Marksman whose arrows hit critically." },
+  { key: "guardian", name: "Guardian", rank: "A", rule: "High defense, high HP (Defense ≥ 40 & Max HP ≥ 100)", desc: "Frontline protector built to absorb punishing hits." },
+
+  { key: "mage", name: "Mage", rank: "B", rule: "Moderate mana, moderate magic damage (Max Mana ≥ 250 & Magic Damage ≥ 100, or Magic ≥ 45 without high Attack)", desc: "Dedicated caster relying on spells." },
+  { key: "assassin", name: "Assassin", rank: "B", rule: "Moderate attack, high crit/burst (Attack ≥ 25 & Crit ≥ 25%)", desc: "Burst-damage fighter built on critical hits." },
+  { key: "ranger", name: "Ranger", rank: "B", rule: "Moderate archery, moderate speed (Archery ≥ 25 & Agility or Haste ≥ 20)", desc: "Mobile bow fighter." },
+  { key: "gunner", name: "Gunner", rank: "B", rule: "Moderate gunsmith (Gunsmith ≥ 15)", desc: "Competent with firearms." },
+  { key: "warrior", name: "Warrior", rank: "B", rule: "Moderate HP, moderate attack (Max HP ≥ 50 & Attack ≥ 25)", desc: "Solid all-round melee combatant." },
+  { key: "knight", name: "Knight", rank: "B", rule: "Moderate defense, moderate HP (Defense ≥ 25 & Max HP ≥ 50)", desc: "Armored fighter with decent staying power." },
+
+  { key: "adventurer", name: "Adventurer", rank: "C", rule: "Passives > 30", desc: "Has started to grow, but with no specialty yet." },
+  { key: "novice", name: "Novice", rank: "C", rule: "No special attributes", desc: "Just starting out." },
+];
+
+const playerRank = (p) => String(p.roleRank || PLAYER_CLASSES.find((c) => c.key === (p.roleKey || slug(p.role || "")))?.rank || "C").toLowerCase();
+
 function playerClassReason(p) {
-  if (p.classReason) return p.classReason;
-  const s = p.skills || {};
-  const key = p.roleKey || slug(p.role || "adventurer");
-  switch (key) {
-    case "novice": return `Passives ${p.totalPassives || 0} (< 30)`;
-    case "archmage": return `${fmtNum(p.maxMana)} Max Mana (> 1,000)`;
-    case "gunslinger": return `Gunsmith ${s.Gunsmith || 0} (> 20)`;
-    case "tank": return (p.maxHp || 0) >= 100 ? `${p.maxHp} Max HP (≥ 100)` : `Vigor ${s.Vigor || 0} & Defense ${s.Defense || 0}`;
-    case "ranger": return `Archery ${s.Archery || 0} (≥ 40)`;
-    case "spellsword": return `Attack ${s.Attack || 0} & Magic ${s.Magic || 0}`;
-    case "mage": return `Magic ${s.Magic || 0} (≥ 45)`;
-    case "berserker": return `Attack ${s.Attack || 0} & Lifesteal ${s.Lifesteal || 0} (≥ 40)`;
-    case "duelist": return `Attack ${s.Attack || 0}, Agility ${s.Agility || 0} & Haste ${s.Haste || 0}`;
-    case "knight": return `Attack ${s.Attack || 0} & Defense ${s.Defense || 0} (≥ 40)`;
-    case "warrior": return `Attack ${s.Attack || 0} (≥ 40)`;
-    case "vanguard": return `Vigor ${s.Vigor || 0} & Defense ${s.Defense || 0}`;
-    default: return "Balanced all-rounder build";
-  }
+  return p.classReason || PLAYER_CLASSES.find((c) => c.key === p.roleKey)?.rule || "No special attributes";
 }
 
 const playerById = (uuid) => playerState.list.find((p) => p.uuid === uuid);
@@ -3297,7 +3252,7 @@ function renderPlayerEntry(animate = false) {
           ${p.displayedTitle ? `<p class="player-title">${esc(p.displayedTitle)}</p>` : ""}
         </div>
         <div class="player-class-wrap">
-          <button class="rank-badge class-btn role-${esc(classKey)}" type="button" data-open="classes" data-key="${esc(p.uuid)}" aria-haspopup="dialog" title="View all classes &amp; requirements">
+          <button class="rank-badge class-btn cls-${esc(playerRank(p))}" type="button" data-open="classes" data-key="${esc(p.uuid)}" aria-haspopup="dialog" title="View all classes &amp; requirements">
             <span>${esc(className)}</span><span class="class-q" aria-hidden="true">?</span>
           </button>
           <span class="class-reason">${esc(classReason)}</span>
@@ -3496,25 +3451,29 @@ function classesPopup(uuid) {
     ? ` · Spell Books: ${sb.damageSpells}/${sb.totalSpells} damage spells`
     : "";
 
-  const rows = PLAYER_CLASSES.map((c) => {
-    const isCurrent = c.key === activeKey;
-    return `
-      <li class="class-row${isCurrent ? " is-current-class" : ""}">
+  const rows = CLASS_RANKS.map((r) => {
+    const rk = r.key.toLowerCase();
+    const items = PLAYER_CLASSES.filter((c) => c.rank === r.key).map((c) => {
+      const isCurrent = c.key === activeKey;
+      return `
+      <li class="class-row cls-${rk}${isCurrent ? " is-current-class" : ""}">
         <div class="class-row-head">
-          <span class="rank-badge role-${esc(c.key)}">${esc(c.name)}</span>
+          <span class="rank-badge cls-${rk}">${esc(c.name)}</span>
           ${isCurrent ? `<span class="class-current-tag">Current Class</span>` : ""}
         </div>
         <p class="class-row-rule"><strong>Requirement:</strong> ${esc(c.rule)}</p>
         <p class="class-row-desc">${esc(c.desc)}</p>
       </li>`;
+    }).join("");
+    return `<li class="class-tier cls-${rk}"><h4 class="class-tier-title">${esc(r.label)}</h4><ul class="class-list">${items}</ul></li>`;
   }).join("");
 
   return `
     <div class="m-head"><h3 id="modal-title">Player Classes</h3></div>
     <div class="detail">
       ${p ? `<p class="class-summary"><strong>${esc(p.name)}</strong> is a <strong>${esc(activeName)}</strong> — ${esc(reason)}${esc(sbLine)}.</p>` : ""}
-      <p class="class-intro">Classes are assigned in priority order based on each player's stats, passive skills, and inscribed Spell Book spells.</p>
-      <ul class="class-list">${rows}</ul>
+      <p class="class-intro">Classes are ranked S to C. A player gets the highest-ranked class they qualify for, based on their skills, stats, and Spell Book spells.</p>
+      <ul class="class-tiers">${rows}</ul>
     </div>`;
 }
 
@@ -3966,12 +3925,14 @@ function richBlocks(lines, defaultKind = "p") {
   return out.join("");
 }
 
-// BOSS PICTURES: a boss uses its `image` path if it has one, otherwise img/<category>/<boss id>.png (e.g. img/cataclysm/ignis.png).
-const bossImg = (b) => b.image || `img/${slug(b.realm)}/${slug(b.id)}.png`;
+// BOSS PICTURES: a boss uses its `image` path. With no `image`, or if the file fails to load, img/structures/placeholder3.webp is shown instead.
+const BOSS_PLACEHOLDER = "img/structures/placeholder3.webp";
+const bossImg = (b) => b.image || BOSS_PLACEHOLDER;
+const BOSS_IMG_ERR = `if(!this.dataset.fb){this.dataset.fb='1';this.src='${BOSS_PLACEHOLDER}';}else{this.hidden=true;}`;
 // Loot icon: img/icons/<boss id>/<item name>.png
 const lootImg = (b, l) => l.image || `img/icons/${slug(b.id)}/${slug(l.item)}.png`;
 const lootIcon = (b, l, cls) => `<img class="${cls}" src="${esc(lootImg(b, l))}" alt="" onerror="this.hidden=true">`;
-const art = (b) => `<div class="art"${b.art ? ` style="--art:${esc(b.art)}"` : ""}><img src="${esc(bossImg(b))}" alt="${esc(b.name)}" loading="lazy" onerror="this.hidden=true"></div>`;
+const art = (b) => `<div class="art"><img src="${esc(bossImg(b))}" alt="${esc(b.name)}" loading="lazy" onerror="${BOSS_IMG_ERR}"></div>`;
 
 // CARD PICTURES (Structures, Mechanics, Updates, Photos). A card uses its `image` path if it has one.
 // If it has none, the default is  img/<tab id>/<card name, lowercase with dashes>.png
