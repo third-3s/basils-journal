@@ -1,6 +1,6 @@
 {
   "source": "pebblehost-sftp",
-  "updatedAt": "2026-12-09T08:28:48.168Z",
+  "updatedAt": "2026-12-09T23:38:06.915Z",
   "liveSynced": 7,
   "players": [
     {
@@ -10,7 +10,7 @@
       "avatar": "https://mc-heads.net/avatar/cabea03c-1a80-4e8f-b7bb-e9176ad9f331/128",
       "body": "https://mc-heads.net/body/cabea03c-1a80-4e8f-b7bb-e9176ad9f331/right",
       "displayedTitle": "❧ Knaves slayer ❧",
-      "power": 4659,
+      "power": 4492,
       "role": "Duelist",
       "roleKey": "duelist",
       "roleRank": "A",
@@ -40,9 +40,9 @@
         {
           "key": "melee",
           "label": "Melee Damage",
-          "num": 677,
-          "value": "677",
-          "detail": "22.4 Atk Dmg · Attack lv50 (+50% melee) · 25% Crit (170% dmg) · 1% Lifesteal · Rage Mind, Power Glove, Belt Of Beginner, Devils Eyeball"
+          "num": 510,
+          "value": "510",
+          "detail": "10.5 Atk Dmg · Attack lv50 (+50% melee) · 25% Crit (170% dmg) · 1% Lifesteal · Rage Mind, Power Glove, Belt Of Beginner, Devils Eyeball"
         },
         {
           "key": "magic",
@@ -105,7 +105,7 @@
         "armor": 834,
         "mana": 540,
         "artifacts": 220,
-        "melee": 677,
+        "melee": 510,
         "magic": 269,
         "magicUtility": 0,
         "ranged": 4,
@@ -124,7 +124,7 @@
         ],
         "mana": "(1,300 − 100) ×0.45 (+540)",
         "artifacts": "Cross Necklace (+35), Fractured Nullstone (+35), Thermal Resistance Ring (+15), 2× Unbreakable Skull (+80), Shiny Stone (+20), Still Beating Heart (+35)",
-        "melee": "Attack lv50 (+147) + Stamina lv30 (+29) + 22.4 Atk (+300) + 25% Crit (+80) + 170% Crit Dmg (+24) + 1% Lifesteal (+2) + Rage Mind (+40), Belt of Beginner (+20), Devil's Eyeball (+35)",
+        "melee": "Attack lv50 (+147) + Stamina lv30 (+29) + 10.5 Atk (+133) + 25% Crit (+80) + 170% Crit Dmg (+24) + 1% Lifesteal (+2) + Rage Mind (+40), Belt of Beginner (+20), Devil's Eyeball (+35)",
         "magic": "1/1 damage spells (+10) + Spell Power +79% (+198) + Scroll damage (+16) + Betrayer Signet (+45)",
         "magicUtility": "None",
         "ranged": "Arrow Dmg +2% (+4)",
@@ -133,7 +133,7 @@
       "maxHp": 97,
       "armorPoints": 87,
       "maxMana": 1300,
-      "attackDamage": 22.4,
+      "attackDamage": 10.5,
       "stamina": 1024,
       "hasLiveStats": true,
       "totalPassives": 272,
@@ -1038,7 +1038,7 @@
       "avatar": "https://mc-heads.net/avatar/dee90261-b90b-4fd4-a716-e813480f78db/128",
       "body": "https://mc-heads.net/body/dee90261-b90b-4fd4-a716-e813480f78db/right",
       "displayedTitle": "",
-      "power": 4072,
+      "power": 3835,
       "role": "Spellsword",
       "roleKey": "spellsword",
       "roleRank": "A",
@@ -1068,9 +1068,9 @@
         {
           "key": "melee",
           "label": "Melee Damage",
-          "num": 1185,
-          "value": "1185",
-          "detail": "37.9 Atk Dmg · Attack lv50 (+50% melee) · Lifesteal lv20 · 45% Crit (170% dmg) · 20% Lifesteal · Ring Of Grudged, Power Glove, Devils Eyeball · Best weapon: Netherite Longsword"
+          "num": 948,
+          "value": "948",
+          "detail": "21 Atk Dmg · Attack lv50 (+50% melee) · Lifesteal lv20 · 45% Crit (170% dmg) · 20% Lifesteal · Ring Of Grudged, Power Glove, Devils Eyeball · Best weapon: Netherite Longsword"
         },
         {
           "key": "magic",
@@ -1143,7 +1143,7 @@
         "armor": 928,
         "mana": 171,
         "artifacts": 120,
-        "melee": 1185,
+        "melee": 948,
         "magic": 90,
         "magicUtility": 150,
         "ranged": 44,
@@ -1162,7 +1162,7 @@
         ],
         "mana": "(480 − 100) ×0.45 (+171)",
         "artifacts": "Cross Necklace (+35), Antidote Vessel (+25), Still Beating Heart (+35), Sun Stone (+25)",
-        "melee": "Attack lv50 (+147) + Lifesteal lv20 (+38) + Stamina lv20 (+19) + 37.9 Atk (+517) + 45% Crit (+160) + 170% Crit Dmg (+24) + 20% Lifesteal (+40) + Ring of Grudged (+35), Devil's Eyeball (+35) + Netherite Longsword (+170)",
+        "melee": "Attack lv50 (+147) + Lifesteal lv20 (+38) + Stamina lv20 (+19) + 21 Atk (+280) + 45% Crit (+160) + 170% Crit Dmg (+24) + 20% Lifesteal (+40) + Ring of Grudged (+35), Devil's Eyeball (+35) + Netherite Longsword (+170)",
         "magic": "1/10 damage spells (+90)",
         "magicUtility": "9 utility spells (+90) + Concentration Amulet (+20), Cooldown Ring (+25), Villager Spell Book (+15)",
         "ranged": "Arrow Dmg +22% (+44)",
@@ -1171,7 +1171,7 @@
       "maxHp": 68,
       "armorPoints": 104,
       "maxMana": 480,
-      "attackDamage": 37.9,
+      "attackDamage": 21,
       "stamina": 65,
       "hasLiveStats": true,
       "totalPassives": 253,
@@ -2038,11 +2038,6 @@
           "slot": "Endeye",
           "id": "endrem:nether_eye",
           "name": "Nether Eye"
-        },
-        {
-          "slot": "Glider",
-          "id": "vc_gliders:paraglider_netherite",
-          "name": "Paraglider Netherite"
         }
       ],
       "position": 6
