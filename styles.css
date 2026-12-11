@@ -56,6 +56,8 @@
 :root[data-theme="dark"] .tool,
 :root[data-theme="dark"] .tab,
 :root[data-theme="dark"] .seg button,
+:root[data-theme="dark"] .seg-primary button,
+:root[data-theme="dark"] .realm-select-wrap select,
 :root[data-theme="dark"] .check,
 :root[data-theme="dark"] .mark,
 :root[data-theme="dark"] .card,
@@ -258,10 +260,19 @@ nav { position: relative; z-index: 1; order: -1; }
 .search { display: block; margin-bottom: .6rem; }
 .search input { width: 100%; min-height: 42px; padding: .3rem .8rem; font: inherit; color: var(--slate); background: var(--paper-hi); border: 1px solid var(--ink); border-radius: 6px; }
 .search input::placeholder { color: var(--ink-soft); }
-.seg { display: flex; flex-wrap: wrap; margin: 0 0 .9rem; padding: 0 1px 1px 0; }   /* category buttons touch each other; add more and they wrap to a new row */
-.seg button { position: relative; flex: 1 1 auto; min-width: 0; min-height: 38px; margin: 0 -1px -1px 0; padding: .2rem .8rem; font-size: .88rem; line-height: 1.2; cursor: pointer; color: var(--slate); background: var(--paper-hi); border: 1px solid var(--ink); border-radius: 0; transition: background .2s; }   /* -1px margins overlap neighbouring borders so every line stays 2px thick */
-@media (hover: hover) { .seg button:hover { z-index: 1; background: var(--tan); } }
-.seg button[aria-pressed="true"] { z-index: 2; color: var(--on-honey); background: var(--honey); }   /* no bold here: bold text is wider, which re-wraps the row and made "All" stretch */
+.boss-filters { display: flex; flex-direction: column; gap: .45rem; margin: 0 0 .85rem; }
+.seg-primary { display: grid; grid-template-columns: 1fr 1fr; gap: .45rem; }
+.seg-primary button { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-height: 36px; padding: .25rem .65rem; font-size: .86rem; font-weight: 600; line-height: 1.2; cursor: pointer; color: var(--slate); background: var(--paper-hi); border: 1px solid var(--ink); border-radius: 8px; transition: background .2s, border-color .2s; }
+@media (hover: hover) { .seg-primary button:hover { background: var(--tan); } }
+.seg-primary button[aria-pressed="true"] { color: var(--on-honey); background: var(--honey); }
+.pill-count { display: inline-flex; align-items: center; justify-content: center; min-width: 1.35rem; padding: .05rem .35rem; font-size: .74rem; font-weight: 700; line-height: 1.2; color: var(--ink-soft); background: var(--paper); border-radius: 999px; }
+.seg-primary button[aria-pressed="true"] .pill-count { color: var(--on-honey); background: rgba(255, 255, 255, .35); }
+.realm-select-wrap { position: relative; display: block; }
+.realm-select-wrap::after { content: "\25BE"; position: absolute; right: .75rem; top: 50%; transform: translateY(-50%); font-size: .85rem; color: var(--ink-soft); pointer-events: none; }
+.realm-select-wrap select { display: block; width: 100%; min-height: 36px; padding: .25rem 2rem .25rem .75rem; font: inherit; font-size: .86rem; color: var(--slate); background: var(--paper-hi); border: 1px solid var(--ink); border-radius: 8px; cursor: pointer; -webkit-appearance: none; appearance: none; transition: background .2s; }
+@media (hover: hover) { .realm-select-wrap select:hover { background: var(--tan); } }
+.realm-select-wrap select.is-filtered { color: var(--on-honey); background: var(--honey); font-weight: 600; }
+.realm-select-wrap select.is-filtered option { color: var(--slate); background: var(--paper-hi); font-weight: 400; }
 .contents-list { flex: 1; min-height: 0; margin: 0; padding: 0 .3rem .3rem 0; list-style: none; display: flex; flex-direction: column; gap: .6rem; overflow-y: auto; }
 .contents-item { display: flex; align-items: center; gap: .7rem; width: 100%; padding: .5rem; text-align: left; cursor: pointer; background: var(--paper-hi); border: 1px solid var(--ink); border-radius: 10px; transition: background .2s, transform .15s; }
 @media (hover: hover) { .contents-item:hover { transform: translateX(2px); } }
