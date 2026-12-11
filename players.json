@@ -1,7 +1,7 @@
 {
   "source": "pebblehost-sftp",
-  "updatedAt": "2026-12-11T04:46:04.897Z",
-  "liveSynced": 7,
+  "updatedAt": "2026-12-11T21:34:33.956Z",
+  "liveSynced": 8,
   "players": [
     {
       "uuid": "cabea03c-1a80-4e8f-b7bb-e9176ad9f331",
@@ -2730,7 +2730,7 @@
       "avatar": "https://mc-heads.net/avatar/f8e47680-ac54-4f3a-a8a1-092beacd917c/128",
       "body": "https://mc-heads.net/body/f8e47680-ac54-4f3a-a8a1-092beacd917c/right",
       "displayedTitle": "",
-      "power": 1914,
+      "power": 1891,
       "role": "Gunslinger",
       "roleKey": "gunslinger",
       "roleRank": "A",
@@ -2746,9 +2746,9 @@
         {
           "key": "armor",
           "label": "Armor",
-          "num": 65,
-          "value": "65",
-          "detail": "4 armor pieces (~26 base) × Defense lv27 (×2.5)"
+          "num": 50,
+          "value": "50",
+          "detail": "4 armor pieces (~20 base) × Defense lv27 (×2.5)"
         },
         {
           "key": "mana",
@@ -2760,9 +2760,9 @@
         {
           "key": "melee",
           "label": "Melee Damage",
-          "num": 180,
-          "value": "180",
-          "detail": "4 Atk Dmg · Attack lv20 (+20% melee) · Lifesteal lv2 · Best weapon: Uchigatana"
+          "num": 165,
+          "value": "165",
+          "detail": "4.8 Atk Dmg · Attack lv20 (+20% melee) · Lifesteal lv2 · 2% Lifesteal · Best weapon: Uchigatana"
         },
         {
           "key": "magic",
@@ -2774,9 +2774,9 @@
         {
           "key": "ranged",
           "label": "Ranged Damage",
-          "num": 311,
-          "value": "311",
-          "detail": "Archery lv8 · Gunsmith lv32 · 18 Pierce · Modern Kinetic Gun"
+          "num": 341,
+          "value": "341",
+          "detail": "Archery lv8 · Gunsmith lv32 · 18 Pierce · +15% Arrow Dmg · Modern Kinetic Gun"
         },
         {
           "key": "mobility",
@@ -2797,8 +2797,8 @@
       "combatAttrs": {
         "critChance": 0.05,
         "critDamage": 1.5,
-        "lifestealAttr": 0,
-        "arrowDamage": 1,
+        "lifestealAttr": 0.02,
+        "arrowDamage": 1.15,
         "drawSpeed": 1,
         "armorPierce": 18,
         "spellPowerBonus": 0,
@@ -2820,20 +2820,20 @@
         "passives": 365,
         "combatPassives": 140,
         "vitality": 248,
-        "armor": 507,
+        "armor": 469,
         "mana": 0,
         "artifacts": 50,
-        "melee": 180,
+        "melee": 165,
         "magic": 0,
         "magicUtility": 0,
-        "ranged": 311,
+        "ranged": 341,
         "mobility": 113
       },
       "breakdownNotes": {
         "passives": "168 combat (+336) + 29 utility (+29)",
         "combatPassives": "14 nodes ×10 (+140)",
         "vitality": "62 HP ×4 (+248)",
-        "armor": "300 tier + 44 enchants = 344 gear + 163 Armor (65×2.5)",
+        "armor": "300 tier + 44 enchants = 344 gear + 125 Armor (50×2.5)",
         "armorPieces": [
           "Helmet 75",
           "Chestplate 91 (75+16)",
@@ -2842,18 +2842,18 @@
         ],
         "mana": "Base 100 mana (+0)",
         "artifacts": "Cross Necklace (+35), Cold Resistance Ring (+15)",
-        "melee": "(Attack lv20 (+57) + Lifesteal lv2 (+2) + Stamina lv20 (+19) + 4 Atk (+42) + Uchigatana (+30)) ×1.20 Attack perk",
+        "melee": "Attack lv20 (+57) + Lifesteal lv2 (+2) + Stamina lv20 (+19) + 4.8 Atk (+53) + 2% Lifesteal (+4) + Uchigatana (+30)",
         "magic": "None",
         "magicUtility": "None",
-        "ranged": "Archery lv8 (+35) + Gunsmith lv32 (+124) + 18 Pierce (+72) + Modern Kinetic Gun (+80)",
+        "ranged": "Archery lv8 (+35) + Gunsmith lv32 (+124) + 18 Pierce (+72) + Arrow Dmg +15% (+30) + Modern Kinetic Gun (+80)",
         "mobility": "Haste lv10 (+27) + Agility lv23 (+66) + Durable Spring (+20)"
       },
       "maxHp": 62,
-      "armorPoints": 65,
+      "armorPoints": 50,
       "maxMana": 100,
-      "attackDamage": 4,
-      "stamina": 25,
-      "hasLiveStats": false,
+      "attackDamage": 4.8,
+      "stamina": 31,
+      "hasLiveStats": true,
       "totalPassives": 197,
       "epicNodesUnlocked": 14,
       "skills": {
