@@ -296,9 +296,12 @@ const CARDS = {
 };
 
 const renderCard = (item, tabId, i) => `
-  <button class="card" type="button" data-open="card" data-key="${esc(tabId)}:${i}" aria-haspopup="dialog">
-    ${cardBanner(cardImg(item, tabId, item.title), item.title)}
-    <div class="card-body"><h3>${esc(item.title)}</h3><p>${rich(item.teaser)}</p></div>
+  <button class="index-entry" type="button" data-open="card" data-key="${esc(tabId)}:${i}" aria-haspopup="dialog">
+    <div class="entry-thumb">${cardBanner(cardImg(item, tabId, item.title), item.title)}</div>
+    <div class="entry-copy">
+      <h3>${esc(item.title)}</h3>
+      <p>${rich(item.teaser)}</p>
+    </div>
   </button>`;
 
 // Pop-up for a Mechanics / Updates card: picture banner (skipped on Mechanics), summary, then the content or bullet list.

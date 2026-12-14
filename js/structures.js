@@ -189,11 +189,18 @@ const STRUCTURES = [
 ];
 
 // ---- Structures render & pop-up --------------------------------------------
-const renderStructure = (s) => `
-  <button class="card" type="button" data-open="structure" data-key="${esc(s.id)}" aria-haspopup="dialog">
-    ${cardBanner(cardImg(s, "structures", s.name), s.name)}
-    <div class="card-body"><h3>${esc(s.name)}</h3><p>${rich(s.teaser)}</p><span class="badge">${(s.npcs || []).length} NPCs</span></div>
+const renderStructure = (s) => {
+  const npcCount = (s.npcs || []).length;
+  const npcLabel = `${npcCount} ${npcCount === 1 ? "NPC" : "NPCs"}`;
+  return `
+  <button class="index-entry" type="button" data-open="structure" data-key="${esc(s.id)}" aria-haspopup="dialog">
+    <div class="entry-thumb">${cardBanner(cardImg(s, "structures", s.name), s.name)}</div>
+    <div class="entry-copy">
+      <div class="entry-head"><h3>${esc(s.name)}</h3><span class="entry-meta">${npcLabel}</span></div>
+      <p>${rich(s.teaser)}</p>
+    </div>
   </button>`;
+};
 
 // One NPC row (click to open). `featured: true` highlights the row; `location` shows a separate tag on the right.
 const npcHTML = (n) => `

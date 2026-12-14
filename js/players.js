@@ -110,15 +110,25 @@ function visiblePlayers() {
 }
 
 function renderPlayersPanel() {
-  const sortBtns = PLAYER_SORTS.map(
-    (s) => `<button type="button" data-player-sort="${esc(s.id)}" aria-pressed="${s.id === playerState.sort}">${esc(s.label)}</button>`
+  const primary = PLAYER_SORTS.slice(0, 2);
+  const primaryBtns = primary.map(
+    (s) => `<button type="button" data-player-sort="${esc(s.id)}" aria-pressed="${s.id === playerState.sort}"><span>${esc(s.label)}</span></button>`
+  ).join("");
+  const sortOpts = PLAYER_SORTS.map(
+    (s) => `<option value="${esc(s.id)}">Sort by: ${esc(s.label)}</option>`
   ).join("");
   return `
   <div class="boss-browser player-browser">
     <aside class="contents" aria-label="Player rankings">
       <h2 class="col-title">Players</h2>
+      <div class="boss-filters">
+        <div class="seg-primary" role="group" aria-label="Quick sort">${primaryBtns}</div>
+        <label class="realm-select-wrap">
+          <span class="sr">Sort players by</span>
+          <select id="player-sort-select" aria-label="Sort players by">${sortOpts}</select>
+        </label>
+      </div>
       <p class="progress" id="player-meta">Loading player data…</p>
-      <div class="seg" role="group" aria-label="Sort players by">${sortBtns}</div>
       <ul class="contents-list" id="player-list"></ul>
     </aside>
     <section class="boss-page" aria-label="Player profile">
@@ -250,11 +260,9 @@ function renderPlayerEntry(animate = false) {
   const combatStats = getPlayerCombatStats(p);
   const combatStatBars = combatStats.map((s) => `
     <div class="combat-stat-row">
-      <div class="combat-stat-top">
-        <span class="combat-stat-label">${esc(s.label)}</span>
-        <b class="combat-stat-val${s.num === 0 ? " is-zero" : ""}">${esc(s.displayVal)}</b>
-      </div>
+      <span class="combat-stat-label">${esc(s.label)}</span>
       <div class="pwr-track combat-stat-track"><i style="width:${s.pct}%"></i></div>
+      <b class="combat-stat-val${s.num === 0 ? " is-zero" : ""}">${esc(s.displayVal)}</b>
     </div>`).join("");
 
   const portraitSrc = playerImg(p);
@@ -320,6 +328,11 @@ function applyPlayerFilters() {
 function setPlayerSort(sortId) {
   playerState.sort = sortId;
   main.querySelectorAll("[data-player-sort]").forEach((x) => x.setAttribute("aria-pressed", x.dataset.playerSort === sortId));
+  const sel = $("player-sort-select");
+  if (sel) {
+    sel.value = sortId;
+    sel.classList.toggle("is-filtered", sortId !== "power" && sortId !== "passives");
+  }
   applyPlayerFilters();
 }
 

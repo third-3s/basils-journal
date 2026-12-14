@@ -141,9 +141,9 @@ function build() {
     tablist.appendChild(btn);
 
     const body = (TAB_TYPES[tab.type] || TAB_TYPES.cards)(tab);
-    const hasHeading = !["home", "bosses", "players", "photos"].includes(tab.type);   // title + intro above the cards / photos
+    const hasHeading = !["home", "bosses", "players", "photos", "updates"].includes(tab.type);   // title + intro above the cards
     const panel = document.createElement("section");
-    panel.className = "panel" + (tab.type === "bosses" || tab.type === "players" ? " fit" : "") + (tab.type === "photos" ? " nb-panel" : "") + (tab.type === "home" ? " home-panel" : "");
+    panel.className = "panel" + (tab.type === "bosses" || tab.type === "players" || tab.type === "updates" ? " fit" : "") + (tab.type === "photos" || tab.type === "updates" ? " nb-panel" : "") + (tab.type === "home" ? " home-panel" : "");
     panel.id = `panel-${tab.id}`;
     panel.setAttribute("role", "tabpanel"); panel.setAttribute("aria-labelledby", btn.id);
     panel.tabIndex = 0; panel.hidden = true;
@@ -153,6 +153,7 @@ function build() {
   if (BOSSES.length) setRealm("All");
   loadPlayers();
   showPhotoSpread();   // first photo spread
+  showUpdatePage();    // latest update notebook page
 }
 
 function activate(id, { focus = false, updateHash = true } = {}) {
@@ -178,8 +179,10 @@ tablist.addEventListener("keydown", (e) => {
 });
 
 main.addEventListener("click", (e) => {
-  const turn = e.target.closest("[data-photo-turn]");   // notebook Previous / Next
+  const turn = e.target.closest("[data-photo-turn]");   // photo notebook Previous / Next
   if (turn) return turnPhotoPage(Number(turn.dataset.photoTurn));
+  const updTurn = e.target.closest("[data-update-turn]");   // updates notebook Previous / Next
+  if (updTurn) return turnUpdatePage(Number(updTurn.dataset.updateTurn));
   const chk = e.target.closest("[data-check]");       // tick boxes (Contents list and entry page)
   if (chk) return toggleDefeated(chk.dataset.check);
   const open = e.target.closest("[data-open]");
@@ -205,14 +208,17 @@ main.addEventListener("input", (e) => {   // boss search box
   applyFilters();
 });
 
-main.addEventListener("change", (e) => {   // notebook page jump & boss category dropdown
+main.addEventListener("change", (e) => {   // notebook page jump & category dropdowns
   if (e.target.id === "photo-jump") jumpPhotoPage(e.target.value);
+  if (e.target.id === "update-jump") jumpUpdatePage(e.target.value);
   if (e.target.id === "boss-realm-select") setRealm(e.target.value);
+  if (e.target.id === "player-sort-select") setPlayerSort(e.target.value);
 });
 main.addEventListener("keydown", (e) => {   // notebook: left / right arrow keys turn the page
   if (e.altKey || e.ctrlKey || e.metaKey || e.target.closest("select") || !["ArrowLeft", "ArrowRight"].includes(e.key)) return;
-  if (!e.target.closest(".panel")?.querySelector(".notebook")) return;
-  turnPhotoPage(e.key === "ArrowRight" ? 1 : -1);
+  const panel = e.target.closest(".panel");
+  if (panel?.querySelector(".notebook")) return turnPhotoPage(e.key === "ArrowRight" ? 1 : -1);
+  if (panel?.querySelector(".updates-notebook")) return turnUpdatePage(e.key === "ArrowRight" ? 1 : -1);
 });
 window.addEventListener("hashchange", () => activate(location.hash.slice(1), { updateHash: false }));
 

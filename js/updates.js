@@ -190,30 +190,75 @@ const UPDATES = [
   },
 ];
 
-const renderUpdate = (u) => {
+// ---- Updates notebook (1 ruled page per update) ----------------------------
+const updateBook = { page: Math.max(0, UPDATES.length - 1) };   // opens to the latest update page
+
+function renderUpdates() {
+  if (!UPDATES.length) return `<p class="empty">No updates yet.</p>`;
+  const options = UPDATES.map((u, i) => `<option value="${i}">Page ${i + 1} · ${esc(u.title)}</option>`).join("");
+  return `
+  <div class="updates-notebook">
+    <div class="upd-stage" id="update-stage" aria-live="polite"></div>
+    <div class="nb-nav upd-nav">
+      <button class="btn nb-turn" type="button" data-update-turn="-1" aria-label="Previous update"><span aria-hidden="true">&larr;</span><span class="nb-word" aria-hidden="true"> Previous</span></button>
+      <label class="nb-count upd-count"><span class="sr">Jump to update page</span><select id="update-jump">${options}</select></label>
+      <button class="btn nb-turn" type="button" data-update-turn="1" aria-label="Next update"><span class="nb-word" aria-hidden="true">Next </span><span aria-hidden="true">&rarr;</span></button>
+    </div>
+  </div>`;
+}
+
+function renderUpdatePage(u) {
   const dls = [].concat(u.download || []).filter((d) => d?.label);
-  const dl = dls.length
-    ? `<h4>Download</h4><div class="update-dls">${dls.map((d) =>
-        d.url
-          ? `<a class="btn update-dl" href="${esc(d.url)}" target="_blank" rel="noopener">${esc(d.label)}</a>`
-          : `<span class="update-dl-note">${esc(d.label)}</span>`
-      ).join("")}</div>`
+  const dlItems = dls.map((d) =>
+    d.url
+      ? `<a href="${esc(d.url)}" target="_blank" rel="noopener">${esc(d.label)}</a>`
+      : esc(d.label)
+  );
+  const dl = dlItems.length
+    ? `<h4>Download</h4>${dlItems.length > 1 ? `<ul>${dlItems.map((x) => `<li>${x}</li>`).join("")}</ul>` : `<p>${dlItems[0]}</p>`}`
     : "";
   const topics = (u.topics || []).map((p) => `<li>${rich(p)}</li>`).join("");
   const body = u.content ? richBlocks(u.content, "p") : (topics ? `<h4>What's inside</h4><ul>${topics}</ul>` : "");
   return `
-    <details class="update-card">
-      <summary>
-        <span class="update-head">
-          <h3>${esc(u.title)}</h3>
-          ${u.teaser ? `<p>${rich(u.teaser)}</p>` : ""}
-        </span>
-      </summary>
-      <div class="update-body rich">
+    <article class="upd-page">
+      <header class="upd-header">
+        <h2 class="upd-title">${esc(u.title)}</h2>
+        ${u.teaser ? `<p class="upd-teaser">${rich(u.teaser)}</p>` : ""}
+      </header>
+      <div class="upd-body rich">
         ${dl}
         ${body}
       </div>
-    </details>`;
-};
+    </article>`;
+}
 
-const renderUpdates = () => `<div class="updates-list">${UPDATES.map(renderUpdate).join("")}</div>`;
+function showUpdatePage(dir = 0) {
+  const el = $("update-stage");
+  if (!el || !UPDATES.length) return;
+  const i = Math.max(0, Math.min(UPDATES.length - 1, updateBook.page));
+  updateBook.page = i;
+  el.innerHTML = renderUpdatePage(UPDATES[i]);
+  el.scrollTop = 0;
+  el.classList.remove("turn-next", "turn-prev");
+  if (dir) { void el.offsetWidth; el.classList.add(dir > 0 ? "turn-next" : "turn-prev"); }
+  const sel = $("update-jump");
+  if (sel) sel.value = String(i);
+  const buttons = [...main.querySelectorAll("[data-update-turn]")];
+  buttons.forEach((b) => { b.disabled = Number(b.dataset.updateTurn) < 0 ? i === 0 : i === UPDATES.length - 1; });
+  if (document.activeElement?.disabled) buttons.find((b) => !b.disabled)?.focus();
+}
+
+function jumpUpdatePage(target) {
+  const to = Math.max(0, Math.min(UPDATES.length - 1, Number(target) || 0));
+  if (to === updateBook.page) return;
+  const dir = to > updateBook.page ? 1 : -1;
+  updateBook.page = to;
+  showUpdatePage(dir);
+}
+
+function turnUpdatePage(dir) {
+  const next = updateBook.page + dir;
+  if (next < 0 || next >= UPDATES.length) return;
+  updateBook.page = next;
+  showUpdatePage(dir);
+}

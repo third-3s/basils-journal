@@ -703,7 +703,7 @@ const BOSSES = [
       {
         item: "Moon Crystal",
         quantity: "0-4",
-        chance: "20% (Ã—4)",
+        chance: "20% (×4)",
         note: "Upgrade requirement for netherite armor (4 rolls at 20% each).",
         image: "img/icons/misc/moon-crystal.png",
       },
@@ -727,7 +727,7 @@ const BOSSES = [
   //   lore: "A massive void golem guarding the bottom of the Ruined Citadel. Uses gravity pulls to yank you in and smashes straight through the arena floor halfway through the fight.",
   //   location: "Lowest chamber of the **Ruined Citadel** in the **Outer End Islands** (track with an **Eye of Void**). Stepping within **6 blocks** of the **Altar of the Void** triggers the fight with no summoning item required.",
   //   notes: [
-  //     "**Phase 1 (100%â€“50% HP):** Its heavy helmet **deflects arrows, tridents, and projectiles**, so don't bother shooting it yet.",
+  //     "**Phase 1 (100%–50% HP):** Its heavy helmet **deflects arrows, tridents, and projectiles**, so don't bother shooting it yet.",
   //     "Uses wide sweeping punches, **gravity pulls** that drag you inward, and explosive **void runes** on the floor.",
   //     "**Phase 2 (below 50% HP):** Its **helmet shatters**, cutting its armor in half while **breaking the floor** into a lower room.",
   //     "Gains heavy **uppercut combos** and attacks that scale off your max health in Phase 2.",
@@ -812,7 +812,7 @@ const BOSSES = [
   //     {
   //       item: "Moon Crystal",
   //       quantity: "0-4",
-  //       chance: "20% (Ã—4)",
+  //       chance: "20% (×4)",
   //       note: "Upgrade requirement for netherite armor (4 rolls at 20% each).",
   //       image: "img/icons/misc/moon-crystal.png",
   //     },
@@ -839,7 +839,7 @@ const BOSSES = [
       "==Clear out== **The Prowler** and **The Watcher** guards in the factory before turning the boss on.",
       "==Lure== it near an **EMP block** and ==pull== the lever to stun it for free melee damage.",
       "Keep strafing, use the arena pillars as **cover** against tracking missiles, and ==jump or dodge== over the sweeping Death Laser.",
-      "Wear at least late-**diamond** or **netherite** gearâ€”don't try to facetank its missile barrage.",
+      "Wear at least late-**diamond** or **netherite** gear—don't try to facetank its missile barrage.",
     ],
     loot: [
       {
@@ -922,7 +922,7 @@ const BOSSES = [
       {
         item: "Moon Crystal",
         quantity: "0-4",
-        chance: "20% (Ã—4)",
+        chance: "20% (×4)",
         note: "Upgrade requirement for netherite armor (4 rolls at 20% each).",
         image: "img/icons/misc/moon-crystal.png",
       },
@@ -948,7 +948,7 @@ const BOSSES = [
     location: "Flooded arena at the bottom of the **Sunken City** in **Deep Ocean** biomes (track with an **Eye of Abyss**). ==Right-click== the **Altar of Abyss** with an **Abyssal Sacrifice** to summon it.",
     notes: [
       "**Cannot be damaged out of water**, so you have to fight it inside the flooded arena.",
-      "Has a **per-hit damage cap**, meaning slow, heavy-hitting weapons aren't great hereâ€”fast attacks work much better.",
+      "Has a **per-hit damage cap**, meaning slow, heavy-hitting weapons aren't great here—fast attacks work much better.",
       "Inflicts **Abyssal Burn** and **Abyssal Fear** while swinging its **tentacles** and firing **Abyss Blasts**.",
       "Enters a faster, more aggressive **second phase** at lower health; summoning it also clears a **7x7 area** above the altar after 6 seconds.",
     ],
@@ -1149,7 +1149,7 @@ const BOSSES = [
       {
         item: "Moon Crystal",
         quantity: "0-4",
-        chance: "20% (Ã—4)",
+        chance: "20% (×4)",
         note: "Upgrade requirement for netherite armor (4 rolls at 20% each).",
         image: "img/icons/misc/moon-crystal.png",
       },
@@ -1523,7 +1523,7 @@ const BOSSES = [
       {
         item: "Moon Crystal",
         quantity: "0-4",
-        chance: "50% (Ã—4)",
+        chance: "50% (×4)",
         note: "Upgrade requirement for netherite armor (4 rolls at 50% each).",
         image: "img/icons/misc/moon-crystal.png",
       },
@@ -1673,7 +1673,7 @@ const BOSSES = [
   //     {
   //       item: "Moon Crystal",
   //       quantity: "0-4",
-  //       chance: "50% (Ã—4)",
+  //       chance: "50% (×4)",
   //       note: "Upgrade requirement for netherite armor (4 rolls at 50% each).",
   //       image: "img/icons/misc/moon-crystal.png",
   //     },
@@ -1933,14 +1933,14 @@ const BOSSES = [
       {
         item: "Spell Scroll",
         quantity: "1-2",
-        chance: "50% (Ã—2)",
+        chance: "50% (×2)",
         note: "High-quality random spell scroll (shared 2-roll pool with Blank Rune).",
         image: "img/icons/other-bosses/dead-king/scroll.png",
       },
       {
         item: "Blank Rune",
         quantity: "1-2",
-        chance: "50% (Ã—2)",
+        chance: "50% (×2)",
         note: "Base rune for crafting elemental runes (shared 2-roll pool with Spell Scroll).",
         image: "img/icons/other-bosses/dead-king/blank-rune.png",
       },
@@ -3119,7 +3119,7 @@ function renderContents() {
         <span><b>${esc(b.name)}</b><em>${state.realm === "Eye Holders" && b.eye ? `${esc(b.eye)} · ` : ""}<span class="sr">Tier </span>${roman(b.tier)}</em></span>
       </button>
       <!-- tick box: saved in the visitor's browser -->
-      <button class="check" type="button" data-check="${esc(b.id)}" aria-pressed="${defeated.has(b.id)}" aria-label="Defeated: ${esc(b.name)}"><span aria-hidden="true">âœ“</span></button>
+      <button class="check" type="button" data-check="${esc(b.id)}" aria-pressed="${defeated.has(b.id)}" aria-label="Defeated: ${esc(b.name)}"><span aria-hidden="true">&#10003;</span></button>
     </li>`;
   }).join("");
 }
@@ -3152,7 +3152,7 @@ function renderBossEntry(animate = false) {
         <div class="boss-left">
           <figure class="photo"><button class="zoom" type="button" data-open="image" data-key="${esc(b.id)}" aria-haspopup="dialog" aria-label="Enlarge image of ${esc(b.name)}">${art(b)}</button><span class="done-stamp" aria-hidden="true">Defeated</span></figure>
           <p class="note">${rich(b.lore)}</p>
-          <button class="mark" type="button" data-check="${esc(b.id)}" aria-pressed="${done}"><span class="box" aria-hidden="true">âœ“</span><span class="mark-label">${done ? "Defeated" : "Mark as defeated"}</span></button>
+          <button class="mark" type="button" data-check="${esc(b.id)}" aria-pressed="${done}"><span class="box" aria-hidden="true">&#10003;</span><span class="mark-label">${done ? "Defeated" : "Mark as defeated"}</span></button>
         </div>
         <div class="more-details">
           <h4>Information</h4>${notes}
