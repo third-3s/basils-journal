@@ -33,12 +33,19 @@
     <audio id="theme-audio" loop autoplay preload="auto"></audio>
 
     <div class="book-area">
-      <div class="frame">
+      <div class="frame" id="book-frame">
         <span class="corner tl" aria-hidden="true"></span>
         <span class="corner tr" aria-hidden="true"></span>
         <span class="corner bl" aria-hidden="true"></span>
         <span class="corner br" aria-hidden="true"></span>
         <main id="main"></main>
+        <div class="book-flap" id="book-flap" aria-hidden="true" hidden>
+          <span class="corner tl"></span>
+          <span class="corner tr"></span>
+          <span class="corner bl"></span>
+          <span class="corner br"></span>
+          <div class="book-flap-inner" id="book-flap-inner"></div>
+        </div>
       </div>
 
       <nav aria-label="journal sections">

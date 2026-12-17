@@ -150,13 +150,35 @@ function build() {
     panel.innerHTML = (hasHeading ? `<div class="panel-head"><h2 class="col-title">${esc(tab.title)}</h2><p>${esc(tab.intro)}</p></div>` : "") + body;
     main.appendChild(panel);
   });
+  const flapInner = $("book-flap-inner");
+  if (flapInner) flapInner.innerHTML = renderHome();
+  const leaf = document.createElement("div");
+  leaf.className = "page-leaf"; leaf.id = "page-leaf"; leaf.setAttribute("aria-hidden", "true"); leaf.hidden = true;
+  main.appendChild(leaf);
   if (BOSSES.length) setRealm("All");
   loadPlayers();
   showPhotoSpread();   // first photo spread
   showUpdatePage();    // latest update notebook page
 }
 
-function activate(id, { focus = false, updateHash = true } = {}) {
+let activeTabId = null;
+let bookAnimTimer = null;
+
+function clearBookAnim() {
+  if (bookAnimTimer) { clearTimeout(bookAnimTimer); bookAnimTimer = null; }
+  const flap = $("book-flap"), leaf = $("page-leaf");
+  if (flap) { flap.hidden = true; flap.classList.remove("is-opening", "is-closing"); }
+  if (leaf) { leaf.hidden = true; leaf.classList.remove("flip-next", "flip-prev"); }
+  main.querySelectorAll(".panel.is-entering").forEach((p) => p.classList.remove("is-entering"));
+}
+
+function showOnlyPanel(id) {
+  const frame = $("book-frame");
+  if (frame) frame.classList.toggle("is-closed", id === "home");
+  main.querySelectorAll(".panel").forEach((p) => (p.hidden = p.id !== `panel-${id}`));
+}
+
+function activate(id, { focus = false, updateHash = true, animate = true } = {}) {
   const tabs = [...tablist.querySelectorAll(".tab")];
   if (!tabs.some((t) => t.dataset.tab === id)) id = TABS[0].id;
   tabs.forEach((t) => {
@@ -165,8 +187,68 @@ function activate(id, { focus = false, updateHash = true } = {}) {
     t.tabIndex = on ? 0 : -1;
     if (on && focus) t.focus();
   });
-  main.querySelectorAll(".panel").forEach((p) => (p.hidden = p.id !== `panel-${id}`));
   if (updateHash) history.replaceState(null, "", `#${id}`);
+
+  const prevId = activeTabId;
+  if (prevId === id) {
+    clearBookAnim();
+    showOnlyPanel(id);
+    return;
+  }
+
+  clearBookAnim();
+  activeTabId = id;
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const shouldAnim = animate && prevId !== null && !reduced;
+  const flap = $("book-flap"), leaf = $("page-leaf"), frame = $("book-frame");
+
+  if (!shouldAnim) {
+    showOnlyPanel(id);
+    window.scrollTo({ top: 0 });
+    return;
+  }
+
+  if (id === "home" && flap) {
+    // Keep the open page visible underneath while the leather cover swings shut
+    if (frame) frame.classList.remove("is-closed");
+    flap.hidden = false;
+    void flap.offsetWidth;
+    flap.classList.add("is-closing");
+    bookAnimTimer = setTimeout(() => {
+      bookAnimTimer = null;
+      showOnlyPanel("home");
+      flap.hidden = true;
+      flap.classList.remove("is-closing");
+    }, 520);
+  } else if (prevId === "home" && flap) {
+    // Unveil the destination page underneath while the leather cover swings open
+    showOnlyPanel(id);
+    flap.hidden = false;
+    void flap.offsetWidth;
+    flap.classList.add("is-opening");
+    bookAnimTimer = setTimeout(() => {
+      bookAnimTimer = null;
+      flap.hidden = true;
+      flap.classList.remove("is-opening");
+    }, 560);
+  } else {
+    // Flip a paper leaf forward or backward between open pages
+    const prevIdx = TABS.findIndex((t) => t.id === prevId);
+    const nextIdx = TABS.findIndex((t) => t.id === id);
+    showOnlyPanel(id);
+    const panel = $(`panel-${id}`);
+    if (panel) panel.classList.add("is-entering");
+    if (leaf) {
+      leaf.hidden = false;
+      void leaf.offsetWidth;
+      leaf.classList.add(nextIdx >= prevIdx ? "flip-next" : "flip-prev");
+    }
+    bookAnimTimer = setTimeout(() => {
+      bookAnimTimer = null;
+      if (leaf) { leaf.hidden = true; leaf.classList.remove("flip-next", "flip-prev"); }
+      if (panel) panel.classList.remove("is-entering");
+    }, 460);
+  }
   window.scrollTo({ top: 0 });
 }
 tablist.addEventListener("click", (e) => { const t = e.target.closest(".tab"); if (t) activate(t.dataset.tab); });
@@ -187,9 +269,10 @@ main.addEventListener("click", (e) => {
   if (chk) return toggleDefeated(chk.dataset.check);
   const open = e.target.closest("[data-open]");
   if (open) {
-    if (open.dataset.open === "image") {   // only enlarge when the picture actually loaded
+    if (open.disabled) return;
+    if (open.dataset.open === "image") {   // only enlarge when a real picture loaded (not placeholder4)
       const im = open.querySelector("img");
-      if (!im || im.hidden || !im.complete || !im.naturalWidth) return;
+      if (!im || im.hidden || !im.complete || !im.naturalWidth || im.dataset.fb) return;
     }
     return openModal(open.dataset.open, open.dataset.key);
   }
@@ -223,4 +306,4 @@ main.addEventListener("keydown", (e) => {   // notebook: left / right arrow keys
 window.addEventListener("hashchange", () => activate(location.hash.slice(1), { updateHash: false }));
 
 build();
-activate(location.hash.slice(1) || TABS[0].id, { updateHash: false });
+activate(location.hash.slice(1) || TABS[0].id, { updateHash: false, animate: false });

@@ -135,14 +135,43 @@ img[hidden] { display: none !important; }
    ========================================================== */
 /* .frame = leather cover · main = the paper pages · .corner = brass corner guards. */
 .book-area { flex: 1; display: flex; flex-direction: column; min-width: 0; }
-.frame { position: relative; z-index: 2; flex: 1; display: flex; padding: 16px; border-radius: 6px; background: linear-gradient(135deg, var(--leather-1), var(--leather-2)); box-shadow: 5px 7px 0 rgba(75, 58, 40, .4); }  /* leather: change --leather-1 / --leather-2 at the top */
-.frame::before { content: ""; position: absolute; inset: 7px; border: 2px dashed rgba(240, 214, 160, .55); border-radius: 4px; pointer-events: none; }  /* stitching */
-.corner { position: absolute; z-index: 1; width: 34px; height: 34px; pointer-events: none; background: linear-gradient(135deg, #f6d878, #c98a12); }
+.frame { position: relative; z-index: 2; flex: 1; display: flex; padding: 16px; border-radius: 6px; perspective: 2200px; background: linear-gradient(135deg, var(--leather-1), var(--leather-2)); box-shadow: 5px 7px 0 rgba(75, 58, 40, .4); transition: box-shadow .3s ease; }  /* leather: change --leather-1 / --leather-2 at the top */
+.frame::before { content: ""; position: absolute; inset: 7px; z-index: 1; border: 2px dashed rgba(240, 214, 160, .55); border-radius: 4px; pointer-events: none; }  /* stitching */
+.frame.is-closed { background: linear-gradient(135deg, var(--leather-1), var(--leather-2)); box-shadow: 2px 3px 0 rgba(75, 58, 40, .2); }
+.corner { position: absolute; z-index: 2; width: 34px; height: 34px; pointer-events: none; background: linear-gradient(135deg, #f6d878, #c98a12); }
 .corner.tl { top: 0; left: 0; clip-path: polygon(0 0, 100% 0, 0 100%); }
 .corner.tr { top: 0; right: 0; clip-path: polygon(0 0, 100% 0, 100% 100%); }
 .corner.bl { bottom: 0; left: 0; clip-path: polygon(0 0, 0 100%, 100% 100%); }
 .corner.br { bottom: 0; right: 0; clip-path: polygon(100% 0, 100% 100%, 0 100%); }
-main { position: relative; flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; background: var(--paper-hi); border-radius: 3px; box-shadow: 0 0 0 1px var(--edge-0), 4px 4px 0 -1px var(--edge-1), 8px 8px 0 -2px var(--edge-2); }  /* last two shadows = stacked page edges */
+main { position: relative; flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; perspective: 2000px; background: var(--paper-hi); border-radius: 3px; box-shadow: 0 0 0 1px var(--edge-0), 4px 4px 0 -1px var(--edge-1), 8px 8px 0 -2px var(--edge-2); }  /* last two shadows = stacked page edges */
+.frame.is-closed > main { background: transparent; box-shadow: none; }
+
+/* 3D leather cover flap (swings open from Home / closes back onto Home) */
+.book-flap {
+  position: absolute; inset: 0; z-index: 6; display: flex; padding: 16px; border-radius: 6px;
+  pointer-events: none; transform-origin: left center; backface-visibility: hidden;
+  background: linear-gradient(135deg, var(--leather-1), var(--leather-2));
+}
+.book-flap[hidden] { display: none; }
+.book-flap::before { content: ""; position: absolute; inset: 7px; z-index: 1; border: 2px dashed rgba(240, 214, 160, .55); border-radius: 4px; pointer-events: none; }
+.book-flap-inner { position: relative; flex: 1; display: flex; min-width: 0; min-height: 0; }
+.book-flap.is-opening { animation: book-open .56s cubic-bezier(.32, .05, .22, 1) forwards; }
+.book-flap.is-closing { animation: book-close .52s cubic-bezier(.22, .61, .36, 1) forwards; }
+
+/* 3D paper leaf overlay when flipping between open tabs */
+.page-leaf {
+  position: absolute; inset: 0; z-index: 5; pointer-events: none; border-radius: 3px;
+  transform-origin: left center; backface-visibility: hidden;
+  background: linear-gradient(to right, var(--paper) 0%, var(--paper-hi) 14%, var(--paper-hi) 86%, var(--tan) 100%);
+  box-shadow: inset 18px 0 24px -12px rgba(75, 58, 40, .28), 8px 0 22px rgba(75, 58, 40, .24);
+}
+.page-leaf[hidden] { display: none; }
+.page-leaf.flip-next { animation: page-flip-next .46s cubic-bezier(.36, .08, .24, 1) forwards; }
+.page-leaf.flip-prev { animation: page-flip-prev .46s cubic-bezier(.22, .61, .36, 1) forwards; }
+:root[data-theme="dark"] .page-leaf {
+  box-shadow: inset 18px 0 24px -12px rgba(0, 0, 0, .48), 8px 0 24px rgba(0, 0, 0, .45);
+}
+.panel.is-entering { animation: fade .24s ease; }
 nav { position: relative; z-index: 1; order: -1; }
 .tablist { display: flex; flex-direction: column; gap: 10px; }
 .tab {
@@ -194,7 +223,7 @@ nav { position: relative; z-index: 1; order: -1; }
 .art img { width: 100%; height: 100%; object-fit: cover; }
 .zoom { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
 .zoom .art img { transition: transform .25s; }
-.zoom:hover .art img { transform: scale(1.04); }
+.zoom:not(:disabled):hover .art img { transform: scale(1.04); }
 .zoom-hit { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }   /* click-to-enlarge cover over a pop-up banner */
 .zoom-hit:disabled { display: none; }
 .zoom:disabled { cursor: default; }                                    /* photo with no picture yet: not clickable */
@@ -251,15 +280,40 @@ nav { position: relative; z-index: 1; order: -1; }
 }
 
 /* ==========================================================
-   6. HOME TAB
+   6. HOME TAB (Closed Leather Book Cover)
    ========================================================== */
-/* .home = the intro text, sitting straight on the page (no card). .card = topic cards (banner colours in .card-banner). */
-.home-panel:not([hidden]) { display: flex; align-items: flex-start; justify-content: flex-start; min-height: 50vh; }
-.home { width: 100%; max-width: none; padding: clamp(.4rem, 2vw, 2rem); text-align: left; }
-.home h2 { font-size: clamp(2.2rem, 1rem + 4.6vw, 5rem); line-height: 1.08; overflow-wrap: anywhere; }
-.home h2::after { content: ""; display: block; width: clamp(7rem, 30%, 16rem); height: 3px; margin: 1.1rem 0 1.4rem; background: linear-gradient(to right, var(--amber), transparent); }  /* divider under the title */
-.home p { max-width: 46ch; font-size: clamp(1.15rem, .85rem + 1.2vw, 2rem); line-height: 1.55; }
-.home p + p { margin-top: 1rem; }
+.home-panel:not([hidden]) { display: flex; flex-direction: column; padding: 0; min-height: 54vh; overflow: visible; }
+.book-cover {
+  position: relative; flex: 1; display: grid; place-items: center; min-height: 100%;
+  padding: clamp(2.2rem, 5vw, 4rem) clamp(1.8rem, 5vw, 4.2rem);
+}
+.cover-emblem {
+  position: relative; width: 100%; max-width: 34rem; text-align: center;
+  padding: clamp(1.8rem, 4vw, 3rem) clamp(1.4rem, 4vw, 2.8rem);
+  border: 1.5px solid rgba(246, 216, 120, .5); border-radius: 4px;
+  background: rgba(24, 12, 4, .12);
+}
+.cover-emblem h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 1.2rem + 2.8vw, 3.5rem);
+  line-height: 1.15; color: #f8de8e;
+}
+.cover-rule {
+  display: flex; align-items: center; justify-content: center; gap: .75rem;
+  max-width: 14rem; margin: 1rem auto 1.1rem; color: #f0c451; font-size: .9rem; line-height: 1;
+}
+.cover-rule::before, .cover-rule::after {
+  content: ""; flex: 1; height: 1.5px;
+  background: linear-gradient(to right, transparent, rgba(246, 216, 120, .65), transparent);
+}
+.cover-emblem p {
+  max-width: 38ch; margin: 0 auto;
+  font-size: clamp(1rem, .9rem + .35vw, 1.18rem); line-height: 1.6;
+  color: #f3e6c8;
+}
+:root[data-theme="dark"] .cover-emblem h2 { color: #ebc368; }
+:root[data-theme="dark"] .cover-emblem p { color: #dfd0ae; }
+:root[data-theme="dark"] .cover-emblem { border-color: rgba(218, 174, 84, .42); }
 
 /* ==========================================================
    7. BOSS BROWSER: Contents page (left) + boss page (right)
@@ -700,6 +754,27 @@ body.modal-open { overflow: hidden; }
 @keyframes nb-flip { from { opacity: .2; transform: rotateY(-80deg); background-color: var(--paper-hi); } }
 @keyframes nb-flip-back { from { opacity: .2; transform: rotateY(80deg); background-color: var(--paper-hi); } }
 @keyframes nb-fade { from { opacity: .2; transform: translateY(8px); } }
+@keyframes book-open {
+  0%   { transform: rotateY(0deg); opacity: 1; box-shadow: 2px 3px 8px rgba(30, 16, 5, .2); }
+  58%  { transform: rotateY(-78deg); opacity: .96; box-shadow: 8px 4px 14px rgba(30, 16, 5, .24); }
+  100% { transform: rotateY(-112deg); opacity: 0; box-shadow: none; }
+}
+@keyframes book-close {
+  0%   { transform: rotateY(-112deg); opacity: 0; box-shadow: none; }
+  38%  { transform: rotateY(-74deg); opacity: .96; box-shadow: 8px 4px 14px rgba(30, 16, 5, .24); }
+  100% { transform: rotateY(0deg); opacity: 1; box-shadow: 2px 3px 0 rgba(75, 58, 40, .2); }
+}
+@keyframes page-flip-next {
+  0%   { transform: rotateY(0deg); opacity: .96; }
+  65%  { transform: rotateY(-78deg); opacity: .88; }
+  100% { transform: rotateY(-110deg); opacity: 0; }
+}
+@keyframes page-flip-prev {
+  0%   { transform: rotateY(-110deg); opacity: 0; }
+  35%  { transform: rotateY(-72deg); opacity: .88; }
+  82%  { transform: rotateY(-8deg); opacity: .65; }
+  100% { transform: rotateY(0deg); opacity: 0; }
+}
 
 /* ==========================================================
    12. RESPONSIVE: tablets and phones (desktop is the default above)
@@ -776,6 +851,8 @@ body.modal-open { overflow: hidden; }
 @media (max-width: 480px) {
   .sheet { padding-inline: .6rem; }
   .frame { padding: 12px; }
+  .book-flap { padding: 12px; }
+  .book-cover { padding: 2rem 1.2rem; }
   .panel { padding: 1rem .8rem; }
   .contents, .boss-page { padding: .9rem .7rem; }
   .tool { width: 42px; height: 42px; }

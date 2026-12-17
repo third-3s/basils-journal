@@ -148,7 +148,7 @@ const MECHANICS = [
       "# When starting out..",
       "==Avoid== **hot** and **cold** biomes because it will easily affect your body temperature.",
       "# How to prevent freezing/heatstroke",
-      "- Eat hot or cold foods",
+      "- Drink temperature resistant potions",
       "- Use campfires when cold, submerge in water when hot",
       "- Apply **coat upgrades** to armor pieces using a **sewing table**",
       "- Wear **ring artifacts** that increase temperature resistance",

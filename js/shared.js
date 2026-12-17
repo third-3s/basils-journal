@@ -64,14 +64,18 @@ function richBlocks(lines, defaultKind = "p") {
   return out.join("");
 }
 
-// BOSS PICTURES: a boss uses its `image` path. With no `image`, or if the file fails to load, img/structures/placeholder3.webp is shown instead.
+// BOSS PICTURES: small Contents icon falls back to placeholder3; large boss display falls back to placeholder4 (unclickable).
 const BOSS_PLACEHOLDER = "img/structures/placeholder3.webp";
+const BOSS_DISPLAY_PLACEHOLDER = "img/structures/placeholder4.webp";
+const isBossPlaceholder = (b) => !b.image || b.image === BOSS_PLACEHOLDER || b.image === BOSS_DISPLAY_PLACEHOLDER;
 const bossImg = (b) => b.image || BOSS_PLACEHOLDER;
+const bossDisplayImg = (b) => (isBossPlaceholder(b) ? BOSS_DISPLAY_PLACEHOLDER : b.image);
 const BOSS_IMG_ERR = `if(!this.dataset.fb){this.dataset.fb='1';this.src='${BOSS_PLACEHOLDER}';}else{this.hidden=true;}`;
+const BOSS_DISPLAY_ERR = `if(!this.dataset.fb){this.dataset.fb='1';this.src='${BOSS_DISPLAY_PLACEHOLDER}';var btn=this.closest('button.zoom');if(btn)btn.disabled=true;}else{this.hidden=true;}`;
 // Loot icon: img/icons/<boss id>/<item name>.png
 const lootImg = (b, l) => l.image || `img/icons/${slug(b.id)}/${slug(l.item)}.png`;
-const lootIcon = (b, l, cls) => `<img class="${cls}" src="${esc(lootImg(b, l))}" alt="" onerror="this.hidden=true">`;
-const art = (b) => `<div class="art"><img src="${esc(bossImg(b))}" alt="${esc(b.name)}" loading="lazy" onerror="${BOSS_IMG_ERR}"></div>`;
+const lootIcon = (b, l, cls) => (l.quantity === "—" ? "" : `<img class="${cls}" src="${esc(lootImg(b, l))}" alt="" onerror="this.hidden=true">`);
+const art = (b) => `<div class="art"><img src="${esc(bossDisplayImg(b))}" alt="${esc(b.name)}" loading="lazy" onerror="${BOSS_DISPLAY_ERR}"></div>`;
 
 // CARD PICTURES (Structures, Mechanics, Updates, Photos). A card uses its `image` path if it has one.
 // If it has none, the default is  img/<tab id>/<card name, lowercase with dashes>.png

@@ -1,16 +1,21 @@
 /* ============================================================================
    HOME
-   The Home tab: a heading and a few short paragraphs. Add or remove strings in `paragraphs` freely.
+   The Home tab: the closed leather cover of BASIL's Journal.
    ============================================================================ */
 
 const HOME = {
-  title: "Welcome to my journal!",
-  paragraphs: [
-    "I've made notes to keep track of things I found in my adventures, and other useful stuff that might help other players who picked up this journal.",
-  ],
+  title: "Property of BASIL",
+  subtitle: "A journal of survival notes, locations, bosses, and memories from adventures across the realm.",
 };
 
 const renderHome = () => {
   const h = HOME;
-  return `<div class="home"><h2>${esc(h.title)}</h2>${h.paragraphs.map((p) => `<p>${rich(p)}</p>`).join("")}</div>`;
+  return `
+    <div class="book-cover">
+      <div class="cover-emblem">
+        <h2>${esc(h.title)}</h2>
+        <span class="cover-rule" aria-hidden="true"><span>&#10022;</span></span>
+        <p>${rich(h.subtitle)}</p>
+      </div>
+    </div>`;
 };
