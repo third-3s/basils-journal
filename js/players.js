@@ -512,25 +512,34 @@ function classesPopup(uuid) {
   const p = playerById(uuid);
   const activeKey = p ? (p.roleKey || slug(p.role || "adventurer")) : "";
 
-  const rows = CLASS_RANKS.map((r) => {
+  const tiers = CLASS_RANKS.map((r) => {
     const rk = r.key.toLowerCase();
-    const items = PLAYER_CLASSES.filter((c) => c.rank === r.key).map((c) => {
+    const list = PLAYER_CLASSES.filter((c) => c.rank === r.key);
+    const items = list.map((c) => {
       const isCurrent = c.key === activeKey;
       return `
       <li class="class-row cls-${rk}${isCurrent ? " is-current-class" : ""}">
-        <div class="class-row-head">
-          <span class="rank-badge cls-${rk}">${esc(c.name)}</span>
-          ${isCurrent ? `<span class="class-current-tag">Current Class</span>` : ""}
+        <div class="class-row-name">
+          <span class="class-row-title">${esc(c.name)}</span>
+          ${isCurrent ? `<span class="class-current-tag">Current</span>` : ""}
         </div>
-        <p class="class-row-rule"><strong>Requirements:</strong> ${esc(c.rule)}</p>
+        <p class="class-row-rule">${esc(c.rule)}</p>
       </li>`;
     }).join("");
-    return `<li class="class-tier cls-${rk}"><h4 class="class-tier-title">${esc(r.label)}</h4><ul class="class-list">${items}</ul></li>`;
+    return `
+      <section class="class-tier cls-${rk}">
+        <div class="class-tier-head">
+          <h4 class="class-tier-title">${esc(r.label)}</h4>
+          <span class="class-tier-count">${list.length} ${list.length === 1 ? "class" : "classes"}</span>
+        </div>
+        <ul class="class-list">${items}</ul>
+      </section>`;
   }).join("");
 
   return `
-    <div class="m-head"><h3 id="modal-title">Player Classes</h3></div>
-    <div class="detail">
-      <ul class="class-tiers">${rows}</ul>
+    <div class="modal-text classes-modal">
+      <h3 id="modal-title">Player Classes</h3>
+      <p class="class-intro">Classes are assigned automatically from the highest matching rank, checked from top to bottom.</p>
+      <div class="class-tiers">${tiers}</div>
     </div>`;
 }

@@ -5,7 +5,7 @@
 
 const HOME = {
   title: "Property of BASIL",
-  subtitle: "A journal for guides and notes from our server.",
+  subtitle: "A journal for guides and notes for our server.",
 };
 
 const renderHome = () => {

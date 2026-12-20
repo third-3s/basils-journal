@@ -4647,7 +4647,8 @@ function refreshChecks() {
 }
 
 // ---- Boss browser: search, category buttons, Contents list, boss page ------
-const state = { realm: "All", query: "", selected: BOSSES[0]?.id };
+const BOSSES_BY_TIER = [...BOSSES].sort((a, b) => (a.tier || 0) - (b.tier || 0));
+const state = { realm: "All", query: "", selected: BOSSES_BY_TIER[0]?.id };
 const bossById = (id) => BOSSES.find((b) => b.id === id);
 // A note can be a plain string (free-form, with your own formatting) or { name, tell } (a bold name + text).
 const noteLine = (n) => (typeof n === "string" ? n : `**${n.name}:** ${n.tell}`);
@@ -4663,7 +4664,7 @@ const matchesQuery = (b) => {
   const hay = [b.name, b.realm, b.eye || "", ...(b.notes || []).map((n) => noteLine(n).replace(/[*=#>]/g, "")), ...(b.loot || []).map((l) => l.item)].join(" ").toLowerCase();
   return words.filter((w) => !w.startsWith("@")).every((w) => hay.includes(w));
 };
-const visibleBosses = () => BOSSES.filter((b) => matchesRealm(b, state.realm) && matchesQuery(b));
+const visibleBosses = () => BOSSES_BY_TIER.filter((b) => matchesRealm(b, state.realm) && matchesQuery(b));
 
 function renderBossPanel() {
   const realms = [...new Set(BOSSES.map((b) => b.realm).filter(Boolean))];
@@ -4724,7 +4725,7 @@ let shownBossId = null;   // id of the boss currently drawn on the right page
 function renderBossEntry(animate = false) {
   const b = bossById(state.selected), el = $("boss-detail");
   if (!b || !visibleBosses().includes(b)) { shownBossId = null; el.innerHTML = `<p class="empty">${state.query ? "No bosses match your search." : "No bosses in this realm yet."}</p>`; return; }
-  const page = BOSSES.indexOf(b) + 1;   // page numbers: first boss = 1, second = 2 ...
+  const page = BOSSES_BY_TIER.indexOf(b) + 1;   // page numbers follow Tier I to V order
   const done = defeated.has(b.id);
   shownBossId = b.id;
   el.classList.remove("turning");
