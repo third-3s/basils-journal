@@ -19,5 +19,6 @@ module.exports = {
   // Add a line to hide/remove a player.
   hiddenPlayers: [
     "Miki",
+    "Klye",
   ],
 };

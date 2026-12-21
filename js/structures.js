@@ -76,7 +76,7 @@ const STRUCTURES = [
         name: "Harrison",
         category: "Gear & Equipment",
         location: "Outdoor Stall",
-        description: "Sells **gunsmith** related items and equipment.",
+        description: "Sells **tinkering** related items and equipment.",
       },
       {
         name: "Lucy",

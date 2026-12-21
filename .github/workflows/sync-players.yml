@@ -7,12 +7,17 @@ on:
   #   - cron: "*/15 * * * *"
   workflow_dispatch:
 
+concurrency:
+  group: sync-players
+  cancel-in-progress: false
+
 permissions:
   contents: write
 
 jobs:
   sync:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - name: Checkout repo
         uses: actions/checkout@v4
@@ -21,9 +26,10 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "20"
+          cache: "npm"
 
       - name: Install dependencies
-        run: npm install --omit=dev
+        run: npm ci --omit=dev
 
       - name: Sync playerdata & scoreboard from PebbleHost SFTP
         env:
@@ -44,4 +50,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add players.json
           git commit -m "chore: sync players.json from PebbleHost"
+          git pull --rebase origin "${GITHUB_REF_NAME:-main}"
           git push

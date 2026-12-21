@@ -4,6 +4,11 @@ const path = require("path");
 const { parsePlayer, parseScoreboardDat, overlayLiveScores, matchesPlayerList, sortAndRankPlayers } = require("../lib/parse-players");
 const playersConfig = require("../players-config");
 
+const UUID_DAT_RE = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}\.dat$/i;
+const IN_MEMORY_TTL_MS = 30000;
+let memCache = { expiresAt: 0, payload: null };
+let inflightOverlay = null;
+
 function cleanHostPort(rawHost, rawPort) {
   let host = String(rawHost || "").trim();
   let port = Number(rawPort || 2022);
@@ -17,18 +22,36 @@ function cleanHostPort(rawHost, rawPort) {
 }
 
 async function downloadBuffer(sftp, remotePath, tmpFile) {
-  await sftp.fastGet(remotePath, tmpFile, { concurrency: 16, chunkSize: 32768 });
+  await sftp.fastGet(remotePath, tmpFile, { concurrency: 1, chunkSize: 32768 });
   const buf = fs.readFileSync(tmpFile);
   try { fs.unlinkSync(tmpFile); } catch (_) { /* ignore */ }
   return buf;
 }
 
 function loadLocalStaticPlayers(rootDir, knownMcNames = {}) {
-  const pdDir = path.join(rootDir, "playerdata");
   const byUuid = {};
+
+  // 1. Load sanitized pre-parsed static player profiles (committed, no coordinates/inventories)
+  const staticJsonPath = path.join(rootDir, "static-players.json");
+  if (fs.existsSync(staticJsonPath)) {
+    try {
+      const parsed = JSON.parse(fs.readFileSync(staticJsonPath, "utf8"));
+      for (const [uuid, p] of Object.entries(parsed || {})) {
+        if (p && typeof p === "object") {
+          const cleanUuid = String(uuid).toLowerCase();
+          byUuid[cleanUuid] = { ...p, mcName: p.mcName || knownMcNames[cleanUuid] || p.name, isStatic: true };
+        }
+      }
+    } catch (_) {
+      /* ignore malformed static-players.json */
+    }
+  }
+
+  // 2. Overlay any local ./playerdata/<uuid>.dat files when running locally
+  const pdDir = path.join(rootDir, "playerdata");
   if (!fs.existsSync(pdDir)) return byUuid;
   for (const file of fs.readdirSync(pdDir)) {
-    if (!/\.dat$/i.test(file)) continue;
+    if (!UUID_DAT_RE.test(file)) continue;
     const uuid = file.replace(/\.dat$/i, "").toLowerCase();
     try {
       const datBuf = fs.readFileSync(path.join(pdDir, file));
@@ -71,7 +94,6 @@ function applyRosterOverrides(players, localByUuid, userMap = {}) {
     seen.add(uuid);
   }
 
-  // Include any static players that exist in ./playerdata/ even if they aren't in players.json yet
   for (const [uuid, local] of Object.entries(localByUuid)) {
     if (seen.has(uuid)) continue;
     if (matchesPlayerList(hidden, local)) continue;
@@ -87,8 +109,7 @@ function applyRosterOverrides(players, localByUuid, userMap = {}) {
 
 // Fast live sync: downloads ONLY usercache.json (~1 KB) + world/data/scoreboard.dat (~5 KB)
 // and overlays exact live in-game attributes onto the players.json roster (~1-2 seconds total).
-// Full .dat roster sync (gear, passives, new players) runs via scripts/sync-sftp.js / GitHub Actions.
-async function fetchLiveOverlay(basePlayers, localByUuid, trace) {
+async function fetchLiveOverlay(basePlayers, localByUuid, timeoutMs = 15000) {
   const started = Date.now();
   const { host, port } = cleanHostPort(process.env.PEBBLE_SFTP_HOST, process.env.PEBBLE_SFTP_PORT);
   const username = (process.env.PEBBLE_SFTP_USER || "").trim();
@@ -96,27 +117,28 @@ async function fetchLiveOverlay(basePlayers, localByUuid, trace) {
   const rawWorld = (process.env.PEBBLE_WORLD_DIR || "world").trim().replace(/^\/+|\/+$/g, "");
 
   if (!host || !username || !password) {
-    trace.stage = "missing-env";
     return null;
   }
 
   const SftpClient = require("ssh2-sftp-client");
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "bj-sftp-"));
   const sftp = new SftpClient();
-  trace.stage = `connect(${host}:${port})`;
-  await sftp.connect({
-    host,
-    port,
-    username,
-    password,
-    readyTimeout: 8000,
-    retries: 0,
-  });
+  let stage = "connect";
+  let timer = null;
 
-  try {
+  const work = (async () => {
+    await sftp.connect({
+      host,
+      port,
+      username,
+      password,
+      readyTimeout: 8000,
+      retries: 0,
+    });
+
     const userMap = {};
     let prefix = "/";
-    trace.stage = "fastGet(usercache.json)";
+    stage = "usercache";
     try {
       let ucBuf;
       try {
@@ -136,14 +158,13 @@ async function fetchLiveOverlay(basePlayers, localByUuid, trace) {
     }
 
     let scoreboardMap = {};
+    stage = "scoreboard";
     const sbRemote = `${prefix}${rawWorld}/data/scoreboard.dat`;
-    trace.stage = `fastGet(${sbRemote})`;
     try {
       const sbBuf = await downloadBuffer(sftp, sbRemote, path.join(tmpDir, "scoreboard.dat"));
       scoreboardMap = parseScoreboardDat(sbBuf);
     } catch (_) {
       const altRemote = prefix === "/" ? `${rawWorld}/data/scoreboard.dat` : `/${rawWorld}/data/scoreboard.dat`;
-      trace.stage = `fastGet(${altRemote})`;
       const sbBuf = await downloadBuffer(sftp, altRemote, path.join(tmpDir, "scoreboard.dat"));
       scoreboardMap = parseScoreboardDat(sbBuf);
     }
@@ -158,35 +179,47 @@ async function fetchLiveOverlay(basePlayers, localByUuid, trace) {
           })
     );
 
-    trace.stage = "done";
+    stage = "done";
     return {
       source: "pebblehost-sftp",
       updatedAt: new Date().toISOString(),
       elapsedMs: Date.now() - started,
       liveSynced: updated.filter((p) => p.hasLiveStats && !p.isStatic).length,
-      scoreboardPlayers: Object.keys(scoreboardMap),
       players: sortAndRankPlayers(updated),
     };
+  })();
+
+  const timeoutPromise = new Promise((_, reject) => {
+    timer = setTimeout(() => {
+      sftp.end().catch(() => {});
+      reject(new Error(`SFTP timed out after ${timeoutMs}ms at stage: ${stage}`));
+    }, timeoutMs);
+  });
+
+  try {
+    return await Promise.race([work, timeoutPromise]);
   } finally {
+    if (timer) clearTimeout(timer);
     await sftp.end().catch(() => {});
     try { fs.rmSync(tmpDir, { recursive: true, force: true }); } catch (_) { /* ignore */ }
   }
 }
 
-function withTimeout(promise, ms, trace) {
-  let timer;
-  return Promise.race([
-    promise.finally(() => clearTimeout(timer)),
-    new Promise((_, reject) => {
-      timer = setTimeout(() => reject(new Error(`SFTP timed out after ${ms}ms at stage: ${trace.stage}`)), ms);
-    }),
-  ]);
+function setCacheHeaders(res, maxAgeSec, swrSec) {
+  const value = `public, s-maxage=${maxAgeSec}, stale-while-revalidate=${swrSec}`;
+  res.setHeader("Cache-Control", value);
+  res.setHeader("CDN-Cache-Control", value);
 }
 
 module.exports = async function handler(req, res) {
+  if (req.method !== "GET" && req.method !== "HEAD") {
+    res.setHeader("Allow", "GET, HEAD");
+    return res.status(405).json({ error: "Method not allowed" });
+  }
+
   res.setHeader("Content-Type", "application/json; charset=utf-8");
 
-  const rootDir = process.cwd();
+  const rootDir = path.resolve(__dirname, "..");
   let snap = null;
   try {
     const snapPath = path.join(rootDir, "players.json");
@@ -207,20 +240,20 @@ module.exports = async function handler(req, res) {
   // Temporary pause mode: serve the saved players.json snapshot without connecting to PebbleHost SFTP
   if (playersConfig.pauseLiveSync) {
     const pausedPlayers = sortAndRankPlayers(applyRosterOverrides(basePlayers, localByUuid));
-    res.setHeader("Cache-Control", "public, s-maxage=300, stale-while-revalidate=600");
+    setCacheHeaders(res, 300, 600);
     return res.status(200).json({
-      ...(snap || {}),
       source: "snapshot-paused",
       updatedAt: snap?.updatedAt || new Date().toISOString(),
+      liveSynced: snap?.liveSynced || 0,
       players: pausedPlayers,
     });
   }
 
-  // Global local-only mode: bypass SFTP completely and serve directly from ./playerdata/
+  // Global local-only mode: bypass SFTP completely and serve directly from static/local playerdata
   if (playersConfig.useLocalPlayerdataOnly) {
     const hidden = playersConfig.hiddenPlayers || [];
     const localList = Object.values(localByUuid).filter((p) => !matchesPlayerList(hidden, p));
-    res.setHeader("Cache-Control", "public, s-maxage=60, stale-while-revalidate=300");
+    setCacheHeaders(res, 60, 300);
     return res.status(200).json({
       source: "local-playerdata",
       updatedAt: snap?.updatedAt || new Date().toISOString(),
@@ -229,36 +262,48 @@ module.exports = async function handler(req, res) {
     });
   }
 
-  const trace = { stage: "init" };
-  let sftpError = "";
+  // Serve warm in-memory cache if fresh (prevents query-string cache-busting from opening SFTP floods)
+  if (memCache.payload && Date.now() < memCache.expiresAt) {
+    setCacheHeaders(res, 60, 300);
+    return res.status(200).json(memCache.payload);
+  }
 
   if (basePlayers.length) {
     try {
-      const live = await withTimeout(fetchLiveOverlay(basePlayers, localByUuid, trace), 18000, trace);
+      if (!inflightOverlay) {
+        inflightOverlay = fetchLiveOverlay(basePlayers, localByUuid, 15000).finally(() => {
+          inflightOverlay = null;
+        });
+      }
+      const live = await inflightOverlay;
       if (live && live.players.length) {
-        res.setHeader("Cache-Control", "public, s-maxage=60, stale-while-revalidate=300");
+        memCache = { expiresAt: Date.now() + IN_MEMORY_TTL_MS, payload: live };
+        setCacheHeaders(res, 60, 300);
         return res.status(200).json(live);
       }
     } catch (err) {
-      sftpError = err?.message || String(err);
-      console.error("PebbleHost SFTP fetch failed:", sftpError);
+      // Log internal SFTP error server-side only; never expose host/port/errors in public JSON
+      console.error("PebbleHost SFTP fetch failed:", err?.message || String(err));
     }
   }
 
   if (snap) {
     const fallbackPlayers = sortAndRankPlayers(applyRosterOverrides(basePlayers, localByUuid));
-    res.setHeader("Cache-Control", "public, s-maxage=60, stale-while-revalidate=300");
-    return res.status(200).json(
-      sftpError
-        ? { ...snap, players: fallbackPlayers, sftpError }
-        : { ...snap, players: fallbackPlayers }
-    );
+    const fallbackPayload = {
+      source: snap.source || "snapshot",
+      updatedAt: snap.updatedAt || new Date().toISOString(),
+      liveSynced: snap.liveSynced || 0,
+      players: fallbackPlayers,
+    };
+    memCache = { expiresAt: Date.now() + 15000, payload: fallbackPayload };
+    setCacheHeaders(res, 60, 300);
+    return res.status(200).json(fallbackPayload);
   }
 
+  setCacheHeaders(res, 30, 120);
   return res.status(200).json({
     source: "none",
     updatedAt: new Date().toISOString(),
-    sftpError: sftpError || undefined,
     players: [],
   });
 };

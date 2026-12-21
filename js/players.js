@@ -16,12 +16,18 @@ const ENABLE_LIVE_PLAYER_SYNC = false;
 const PLAYER_IMAGES = {
 };
 
+const safeImgUrl = (u) => {
+  const s = String(u || "").trim();
+  return /^(https?:\/\/|img\/)/i.test(s) ? s : "";
+};
+
 const playerImg = (p) => {
   const mcSlug = slug(p.mcName || p.name);
   const mcRaw = String(p.mcName || "").toLowerCase();
   const nameSlug = slug(p.name);
   const nameRaw = String(p.name || "").toLowerCase();
-  return PLAYER_IMAGES[mcRaw] || PLAYER_IMAGES[mcSlug] || PLAYER_IMAGES[nameRaw] || PLAYER_IMAGES[nameSlug] || `img/players/${mcSlug}.webp`;
+  const chosen = PLAYER_IMAGES[mcRaw] || PLAYER_IMAGES[mcSlug] || PLAYER_IMAGES[nameRaw] || PLAYER_IMAGES[nameSlug] || `img/players/${mcSlug}.webp`;
+  return safeImgUrl(chosen) || `img/players/${mcSlug}.webp`;
 };
 
 const playerState = {
@@ -61,7 +67,7 @@ const PLAYER_CLASSES = [
   { key: "duelist", name: "Duelist", rank: "A", rule: "Attack ≥ 40, Haste ≥ 40" },
   { key: "arcane-archer", name: "Arcane Archer", rank: "A", rule: "Archery ≥ 40, Magic Utility" },
   { key: "berserker", name: "Berserker", rank: "A", rule: "Attack ≥ 40, Lifesteal ≥ 40, Defense ≤ 35" },
-  { key: "gunslinger", name: "Gunslinger", rank: "A", rule: "Gunsmith ≥ 30" },
+  { key: "gunslinger", name: "Gunslinger", rank: "A", rule: "Tinkering ≥ 30" },
   { key: "juggernaut", name: "Juggernaut", rank: "A", rule: "Max HP ≥ 100, Defense ≥ 40" },
   { key: "sharpshooter", name: "Sharpshooter", rank: "A", rule: "Archery ≥ 40, Crit ≥ 25%" },
   { key: "champion", name: "Champion", rank: "A", rule: "Max HP ≥ 100, Attack ≥ 40" },
@@ -69,7 +75,7 @@ const PLAYER_CLASSES = [
   { key: "mage", name: "Mage", rank: "B", rule: "Max Mana ≥ 250 & Magic Damage ≥ 100 (or Magic ≥ 45)" },
   { key: "assassin", name: "Assassin", rank: "B", rule: "Attack ≥ 25, Crit ≥ 25%" },
   { key: "ranger", name: "Ranger", rank: "B", rule: "Archery ≥ 25, Agility or Haste ≥ 20" },
-  { key: "gunner", name: "Gunner", rank: "B", rule: "Gunsmith ≥ 15" },
+  { key: "gunner", name: "Gunner", rank: "B", rule: "Tinkering ≥ 15" },
   { key: "warrior", name: "Warrior", rank: "B", rule: "Max HP ≥ 50, Attack ≥ 25" },
   { key: "knight", name: "Knight", rank: "B", rule: "Defense ≥ 25, Max HP ≥ 50" },
 
@@ -174,13 +180,14 @@ function renderPlayerList() {
     }
   };
   ul.innerHTML = shown.map((p, idx) => {
+    const avatarSrc = safeImgUrl(p.avatar) || `https://mc-heads.net/avatar/${encodeURIComponent(p.uuid)}/128`;
     const faceBackup = `https://vzge.me/face/128/${encodeURIComponent(p.uuid)}.png`;
     return `
     <li>
       <button class="contents-item player-item" type="button" data-player="${esc(p.uuid)}" aria-current="${p.uuid === playerState.selected}">
         <span class="player-pos" aria-hidden="true">#${idx + 1}</span>
         <span class="thumb player-head" aria-hidden="true">
-          <img src="${esc(p.avatar)}" alt="" loading="lazy" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='${esc(faceBackup)}';}else{this.remove();}">
+          <img src="${esc(avatarSrc)}" data-fb1="${esc(faceBackup)}" alt="" loading="lazy" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src=this.dataset.fb1;}else{this.remove();}">
           <span class="avatar-fallback">${esc((p.name || "?").slice(0, 1).toUpperCase())}</span>
         </span>
         <span class="player-item-text">
@@ -250,7 +257,7 @@ function renderPlayerEntry(animate = false) {
   shownPlayerId = p.uuid;
   el.classList.remove("turning");
 
-  const combatSkillOrder = ["Attack", "Defense", "Vigor", "Lifesteal", "Agility", "Magic", "Gunsmith", "Stamina", "Haste", "Archery", "Luck"];
+  const combatSkillOrder = ["Attack", "Defense", "Vigor", "Lifesteal", "Agility", "Magic", "Tinkering", "Stamina", "Haste", "Archery", "Luck"];
   const topSkills = combatSkillOrder
     .filter((k) => p.skills && p.skills[k] !== undefined)
     .sort((a, b) => (p.skills[b] || 0) - (p.skills[a] || 0))
@@ -268,8 +275,9 @@ function renderPlayerEntry(animate = false) {
     </div>`).join("");
 
   const portraitSrc = playerImg(p);
-  const modelSrc = p.body || `https://mc-heads.net/body/${encodeURIComponent(p.uuid)}/right`;
+  const modelSrc = safeImgUrl(p.body) || `https://mc-heads.net/body/${encodeURIComponent(p.uuid)}/right`;
   const modelBackup = `https://vzge.me/full/384/${encodeURIComponent(p.uuid)}.png`;
+  const avatarSrc = safeImgUrl(p.avatar) || `https://mc-heads.net/avatar/${encodeURIComponent(p.uuid)}/128`;
   const faceBackup = `https://vzge.me/face/128/${encodeURIComponent(p.uuid)}.png`;
   const className = p.role || "Adventurer";
   const rk = playerRank(p);
@@ -296,9 +304,9 @@ function renderPlayerEntry(animate = false) {
       <div class="boss-body player-body">
         <div class="boss-left player-left">
           <div class="player-portrait">
-            <img src="${esc(portraitSrc)}" alt="${esc(p.name)}" loading="lazy"
+            <img src="${esc(portraitSrc)}" data-fb1="${esc(modelSrc)}" data-fb2="${esc(modelBackup)}" data-fb3="${esc(avatarSrc)}" data-fb4="${esc(faceBackup)}" alt="${esc(p.name)}" loading="lazy"
               onload="this.parentNode.classList.add('has-img')"
-              onerror="if(!this.dataset.fb){this.dataset.fb='1';this.classList.add('is-model-fallback');this.src='${esc(modelSrc)}';}else if(this.dataset.fb==='1'){this.dataset.fb='2';this.src='${esc(modelBackup)}';}else if(this.dataset.fb==='2'){this.dataset.fb='3';this.src='${esc(p.avatar)}';}else if(this.dataset.fb==='3'){this.dataset.fb='4';this.src='${esc(faceBackup)}';}else{this.remove();}">
+              onerror="var n=Number(this.dataset.fb||0)+1,u=this.dataset['fb'+n];if(u){this.dataset.fb=String(n);this.classList.add('is-model-fallback');this.src=u;}else{this.remove();}">
           </div>
         </div>
         <div class="more-details player-details-col">
@@ -451,7 +459,7 @@ function playerPopup(uuid) {
     ["melee", "Melee Damage", "Melee skills, stats, curios & best weapon"],
     ["magic", "Magic Damage", "Damage spells, spell power & magic weapons"],
     ["magicUtility", "Magic Utility", "Buff/debuff spells & casting curios"],
-    ["ranged", "Ranged Damage", "Archery, Gunsmith, pierce, arrow dmg & weapon"],
+    ["ranged", "Ranged Damage", "Archery, Tinkering, pierce, arrow dmg & weapon"],
     ["mobility", "Mobility", "Haste ×3 + Agility ×3 + speed curios"],
   ];
   const maxBd = Math.max(...bdDefs.map(([key]) => Number(bd[key] || 0)), 1);

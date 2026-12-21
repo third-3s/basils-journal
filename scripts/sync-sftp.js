@@ -23,12 +23,29 @@ async function downloadBuffer(sftp, remotePath, tmpFile) {
   return buf;
 }
 
+const UUID_DAT_RE = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}\.dat$/i;
+
 function loadLocalPlayerdata(rootDir, knownMcNames = {}) {
-  const pdDir = path.join(rootDir, "playerdata");
   const byUuid = {};
+  const staticJsonPath = path.join(rootDir, "static-players.json");
+  if (fs.existsSync(staticJsonPath)) {
+    try {
+      const parsed = JSON.parse(fs.readFileSync(staticJsonPath, "utf8"));
+      for (const [uuid, p] of Object.entries(parsed || {})) {
+        if (p && typeof p === "object") {
+          const cleanUuid = String(uuid).toLowerCase();
+          byUuid[cleanUuid] = { ...p, mcName: p.mcName || knownMcNames[cleanUuid] || p.name, isStatic: true };
+        }
+      }
+    } catch (err) {
+      console.warn(`static-players.json skipped (${err.message})`);
+    }
+  }
+
+  const pdDir = path.join(rootDir, "playerdata");
   if (!fs.existsSync(pdDir)) return byUuid;
   for (const file of fs.readdirSync(pdDir)) {
-    if (!/\.dat$/i.test(file)) continue;
+    if (!UUID_DAT_RE.test(file)) continue;
     const uuid = file.replace(/\.dat$/i, "").toLowerCase();
     try {
       const datBuf = fs.readFileSync(path.join(pdDir, file));
@@ -114,7 +131,7 @@ async function main() {
     }
 
     const pdDir = `${worldDir}/playerdata`;
-    const datFiles = entries.filter((f) => f.type !== "d" && /\.dat$/i.test(f.name));
+    const datFiles = entries.filter((f) => f.type !== "d" && UUID_DAT_RE.test(f.name));
     console.log(`Found ${datFiles.length} playerdata files in ${pdDir}`);
 
     const userMap = { ...prevMcNames };

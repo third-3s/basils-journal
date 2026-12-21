@@ -4,6 +4,7 @@ node_modules/
 !.env.example
 .vercel/
 datapacks/
+playerdata/
 .DS_Store
 Thumbs.db
 *.log

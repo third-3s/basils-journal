@@ -1,10 +1,20 @@
 {
   "functions": {
     "api/players.js": {
-      "maxDuration": 25,
-      "includeFiles": "playerdata/*.dat"
+      "maxDuration": 20,
+      "includeFiles": "{players.json,static-players.json}"
     }
   },
+  "rewrites": [
+    {
+      "source": "/(lib|scripts|playerdata|datapacks)/(.*)",
+      "destination": "/404"
+    },
+    {
+      "source": "/(players-config\\.js|static-players\\.json|package\\.json|package-lock\\.json)",
+      "destination": "/404"
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",

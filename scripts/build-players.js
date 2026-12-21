@@ -8,6 +8,7 @@ const pdDir = path.join(rootDir, "playerdata");
 const usercachePath = path.join(rootDir, "usercache.json");
 const scoreboardPath = path.join(rootDir, "scoreboard.dat");
 const outPath = path.join(rootDir, "players.json");
+const staticOutPath = path.join(rootDir, "static-players.json");
 
 const userMap = {};
 if (fs.existsSync(outPath)) {
@@ -47,10 +48,12 @@ if (!fs.existsSync(pdDir)) {
   process.exit(1);
 }
 
+const UUID_DAT_RE = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}\.dat$/i;
 const hidden = playersConfig.hiddenPlayers || [];
 const statics = playersConfig.staticPlayers || [];
-const datFiles = fs.readdirSync(pdDir).filter((f) => f.endsWith(".dat"));
+const datFiles = fs.readdirSync(pdDir).filter((f) => UUID_DAT_RE.test(f));
 const players = [];
+const staticMap = {};
 
 for (const file of datFiles) {
   const uuid = file.replace(/\.dat$/i, "").toLowerCase();
@@ -60,9 +63,10 @@ for (const file of datFiles) {
     scoreboardMap: null,
   });
   if (matchesPlayerList(hidden, raw)) continue;
+  staticMap[uuid] = { ...raw, isStatic: true };
   const isStatic = Boolean(playersConfig.useLocalPlayerdataOnly || matchesPlayerList(statics, raw));
   const p = isStatic
-    ? { ...raw, isStatic: true }
+    ? staticMap[uuid]
     : parsePlayer(uuid, datBuf, {
         usercacheName: userMap[uuid] || "",
         scoreboardMap,
@@ -76,6 +80,7 @@ const output = {
   players: sortAndRankPlayers(players),
 };
 
+fs.writeFileSync(staticOutPath, JSON.stringify(staticMap, null, 2) + "\n", "utf8");
 fs.writeFileSync(outPath, JSON.stringify(output, null, 2) + "\n", "utf8");
 console.log(`Generated ${outPath} with ${output.players.length} players:`);
 for (const p of output.players) {
