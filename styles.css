@@ -506,8 +506,7 @@ nav { position: relative; z-index: 1; order: -1; }
 /* Classes modal */
 .classes-modal .class-intro { margin: .45rem 0 0; font-size: .92rem; color: var(--ink-soft); }
 .class-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
-.class-row { display: grid; grid-template-columns: minmax(9.5rem, 11.5rem) minmax(0, 1fr); gap: .35rem 1rem; align-items: baseline; padding: .68rem .65rem; background: transparent; border: 0; border-bottom: 1px dashed rgba(138, 118, 88, .42); transition: background .16s ease; }
-@media (hover: hover) { .class-row:hover { background: var(--paper); } }
+.class-row { display: grid; grid-template-columns: minmax(9.5rem, 11.5rem) minmax(0, 1fr); gap: .35rem 1rem; align-items: baseline; padding: .68rem .65rem; background: transparent; border: 0; border-bottom: 1px dashed rgba(138, 118, 88, .42); }
 .class-row.is-current-class { background: var(--paper); box-shadow: inset 3px 0 0 var(--role-accent); }
 .class-row-name { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; min-width: 0; }
 .class-row-title { font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; color: var(--role-fg); line-height: 1.3; }

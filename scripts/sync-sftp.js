@@ -45,6 +45,11 @@ function loadLocalPlayerdata(rootDir, knownMcNames = {}) {
 }
 
 async function main() {
+  if (playersConfig.pauseLiveSync) {
+    console.log("Live playerdata sync is temporarily paused (pauseLiveSync: true in players-config.js). Skipping SFTP sync.");
+    return;
+  }
+
   const rootDir = path.resolve(__dirname, "..");
   const outPath = path.join(rootDir, "players.json");
   const hidden = playersConfig.hiddenPlayers || [];

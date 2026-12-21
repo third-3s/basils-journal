@@ -204,6 +204,18 @@ module.exports = async function handler(req, res) {
   }
   const localByUuid = loadLocalStaticPlayers(rootDir, knownMcNames);
 
+  // Temporary pause mode: serve the saved players.json snapshot without connecting to PebbleHost SFTP
+  if (playersConfig.pauseLiveSync) {
+    const pausedPlayers = sortAndRankPlayers(applyRosterOverrides(basePlayers, localByUuid));
+    res.setHeader("Cache-Control", "public, s-maxage=300, stale-while-revalidate=600");
+    return res.status(200).json({
+      ...(snap || {}),
+      source: "snapshot-paused",
+      updatedAt: snap?.updatedAt || new Date().toISOString(),
+      players: pausedPlayers,
+    });
+  }
+
   // Global local-only mode: bypass SFTP completely and serve directly from ./playerdata/
   if (playersConfig.useLocalPlayerdataOnly) {
     const hidden = playersConfig.hiddenPlayers || [];

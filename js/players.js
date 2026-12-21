@@ -6,6 +6,8 @@
 
 const PLAYERS_API = "/api/players";
 const PLAYERS_FALLBACK = "players.json";
+// TEMPORARILY PAUSED: Set to true when the server returns to resume live /api/players fetching.
+const ENABLE_LIVE_PLAYER_SYNC = false;
 
 // Optional custom portrait overrides (key = lowercase Minecraft username, slug, or display name).
 // By default every player looks for img/players/<slug(mcName)>.webp (e.g. img/players/third-iii.webp)
@@ -390,7 +392,19 @@ async function loadPlayers() {
     applyPlayerData(snap);
   }
 
-  // 2. Fetch live PebbleHost data in the background and swap it in when ready
+  // 2. Skip live PebbleHost polling while server player collection is temporarily paused
+  if (!ENABLE_LIVE_PLAYER_SYNC) {
+    playerState.loading = false;
+    playerState.loaded = true;
+    if (!snap) {
+      playerState.error = "Unable to load player data.";
+      shownPlayerId = null;
+      applyPlayerFilters();
+    }
+    return;
+  }
+
+  // 3. Fetch live PebbleHost data in the background and swap it in when ready
   const live = await fetchJsonWithTimeout(PLAYERS_API, 22000);
   playerState.loading = false;
   playerState.loaded = true;

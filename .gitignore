@@ -1,5 +1,9 @@
 node_modules/
 .env
-.env.local
+.env.*
+!.env.example
 .vercel/
 datapacks/
+.DS_Store
+Thumbs.db
+*.log

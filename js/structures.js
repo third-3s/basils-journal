@@ -159,33 +159,6 @@ const STRUCTURES = [
     location: "???",
     npcs: [],
   },
-  {
-    id: "sunwalkers",
-    name: "Sunwalkers",
-    image: "img/structures/placeholder1.webp",
-    teaser: "There's no information about this location.",
-    info: "",
-    location: "???",
-    npcs: [],
-  },
-  {
-    id: "knaves",
-    name: "Knaves",
-    image: "img/structures/placeholder2.webp",
-    teaser: "There's no information about this location.",
-    info: "",
-    location: "???",
-    npcs: [],
-  },
-  {
-    id: "tyr",
-    name: "Tyr's Academy",
-    image: "img/structures/placeholder1.webp",
-    teaser: "There's no information about this location.",
-    info: "",
-    location: "???",
-    npcs: [],
-  },
 ];
 
 // ---- Structures render & pop-up --------------------------------------------

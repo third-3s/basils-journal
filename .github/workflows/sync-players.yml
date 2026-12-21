@@ -1,9 +1,10 @@
 name: Sync Playerdata from PebbleHost
 
 on:
-  schedule:
-    # Runs every 15 minutes to sync full playerdata/*.dat (gear, passives, new players) + scoreboard.dat
-    - cron: "*/15 * * * *"
+  # PAUSED: Uncomment the schedule block below when the Minecraft server returns to resume 15-minute syncs.
+  # schedule:
+  #   # Runs every 15 minutes to sync full playerdata/*.dat (gear, passives, new players) + scoreboard.dat
+  #   - cron: "*/15 * * * *"
   workflow_dispatch:
 
 permissions:

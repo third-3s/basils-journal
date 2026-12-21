@@ -1,9 +1,15 @@
 {
   "name": "basils-journal",
   "version": "1.0.0",
+  "description": "Journal-themed Minecraft server wiki, boss tracker, and player leaderboard.",
   "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
-    "build:players": "node scripts/build-players.js"
+    "build:players": "node scripts/build-players.js",
+    "sync:players": "node scripts/sync-sftp.js"
   },
   "dependencies": {
     "ssh2-sftp-client": "^11.0.0"

@@ -3588,36 +3588,6 @@ const BOSSES = [
     ],
   },
   {
-    id: "mahoraga",
-    realm: "Other Bosses",
-    name: "Divine General Mahoraga",
-    image: "img/bosses/other-bosses/mahoraga.webp",
-    health: "13189-65509 HP",
-    armor: 15,
-    tier: 5,
-    lore: "The Eight-Handled Sword Divergent Sila Divine General. Turns its golden wheel to adapt to every type of damage you deal until it becomes immune.",
-    location: "Summoned at a **Shibuya Ritual Altar** in the **Ruined City** across three difficulties: **Grade 1**, **Special Grade**, and **Divine General**.",
-    notes: [
-      "Has a **per-hit and per-second damage cap**, preventing one-shots.",
-      "Each time its **Wheel turns**, it **adapts** to the damage types hitting it, drastically reducing future damage from that source.",
-      "On **Divine General** difficulty, unleashes the **World Cutting Slash**, dealing massive percent max-HP damage.",
-    ],
-    recommendations: [
-      "Bring **multiple damage types** (melee, magic, elemental, ranged) and ==rotate weapons/spells== so it cannot fully adapt to one source.",
-      "Coordinate with a **party** — Mahoraga adapts to each player independently.",
-      "==Dodge immediately== when you see the telegraph for **World Cutting Slash**.",
-    ],
-    loot: [
-      {
-        item: "Divine General Wheel",
-        quantity: "1",
-        chance: "Ritual Pouch",
-        note: "Head curio dropped from Mahoraga's Ritual Spoils pouch; grants adaptation and healing.",
-        image: "img/icons/dlc/mahoraga-wheel.png",
-      },
-    ],
-  },
-  {
     id: "ant-king",
     realm: "Other Bosses",
     name: "Ant King",
